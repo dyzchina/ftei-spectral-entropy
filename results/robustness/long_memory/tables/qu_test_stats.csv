@@ -1,0 +1,4 @@
+index,T,m,d_hat,W_qu,cv_90,cv_95,cv_99,reject_5pct,reject_10pct,decision
+S&P 500,6285,294,0.4849052507165248,5.577993386468221,1.118,1.252,1.517,True,True,REJECT H0 at 1% (evidence of spurious LM)
+NASDAQ Composite,6285,294,0.43998474269665194,2.268049054828703,1.118,1.252,1.517,True,True,REJECT H0 at 1% (evidence of spurious LM)
+Dow Jones,6285,294,0.46330438786112155,6.278672908419741,1.118,1.252,1.517,True,True,REJECT H0 at 1% (evidence of spurious LM)

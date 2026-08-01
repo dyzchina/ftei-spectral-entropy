@@ -1,0 +1,83 @@
+%% ============================================================
+%%  Section 7: Out-of-Sample Forecast Evaluation
+%%  Reproducibility package v1.0  (round R4)
+%% ============================================================
+%%  Anchored to: main-axis Introduction (§1) claim
+%%     "delivers no out-of-sample gain over the HAR-RV forecaster.
+%%      ... the object is best positioned as a structural
+%%      diagnostic, not a competing predictor."
+%%
+%%  Data tier: L1 (real Yahoo Finance data + expanding recursive
+%%             forecast scheme, quarterly re-estimation).
+%%
+%%  Honest-null design: we openly report that augmenting HAR-RV
+%%  with FTEI does NOT produce a statistically significant gain.
+%%  This is a pre-registered structural claim, not a
+%%  disappointing surprise.
+%% ============================================================
+
+\section{Out-of-Sample Forecast Evaluation}
+\label{sec:oos}
+
+A natural next question is whether the FTEI diagnostic delivers
+out-of-sample gains for forecasting realised volatility over the
+HAR-RV benchmark of \citet{Corsi2009}. As pre-registered, our finding
+is that it does not: the FTEI is a theoretically-grounded diagnostic of the
+frequency-domain shape, not a competing level forecaster.
+
+\subsection{Design}
+
+We compare the standard HAR-RV forecaster (M0) of \citet{Corsi2009}
+to a nested extension (M1) that augments the HAR-RV linear
+predictors with a lagged FTEI-family diagnostic. The target is the
+log 21-day-ahead realised variance
+$\log \sum_{s=t+1}^{t+21} r_s^2$. The forecast scheme is
+recursive with an expanding estimation window and quarterly
+re-estimation; the in-sample period is 2000-01-03 to 2010-12-31 and
+the out-of-sample period is 2011-01-03 to 2024-12-30, yielding
+$n_{\text{OOS}} = 3{,}501$ evaluation days per index. Forecast
+accuracy is measured by three complementary metrics: the
+Campbell--Thompson OOS-$R^2$
+\citep{CampbellThompson2008}, the mean-squared-forecast-error ratio
+$\text{MSFE}(\text{M1})/\text{MSFE}(\text{M0})$, and two paired
+predictive-ability tests---the Diebold--Mariano statistic with the
+Harvey--Leybourne--Newbold small-sample correction, and the
+one-sided Clark--West statistic for nested-model comparisons.
+
+\subsection{Results}
+
+Table~\ref{tab:oos} reports the OOS evaluation for each of the three
+FTEI-family specifications augmenting HAR-RV.
+
+\input{../results/oos/tables/table_oos.tex}
+
+Under $\FTEIRb$ (Panel~A, our empirical headline;
+§\ref{sec:data_sample}), Campbell--Thompson $\Delta
+R^2$ statistics are $+0.4\%$, $+0.01\%$, $+0.1\%$ on the S\&P~500,
+NASDAQ, and Dow~Jones respectively; MSFE ratios are indistinguishable
+from unity, and neither Diebold--Mariano nor Clark--West rejects
+equal predictive accuracy at any conventional level. Under $\FTEIM$
+and $\FTEIRa$ (Panels~B and~C) the picture is similar: $\Delta R^2$
+oscillates around zero, with no test statistic rejecting equal
+predictive accuracy.
+
+\subsection{Interpretation}
+
+The honest-null result is consistent with the structural
+interpretation of Section~\ref{sec:persistence}. HAR-RV parameterises
+the volatility \emph{level} at three time-scale cadences, while FTEI
+captures the periodogram \emph{shape}; when the two share information
+via the persistence channel, the incremental FTEI contribution is
+priced out by the HAR-RV lags. As a fairness check we further compared
+against the HAR-log-RV benchmark of
+\citet{AndersenBollerslevDiebold2007}, which absorbs the log-transform
+that plausibly favours FTEI-M as input; the FTEI-augmented $\Delta
+R^2_{\mathrm{OOS}}$ against HAR-log-RV is indistinguishable from zero
+in every cell (unreported robustness check; details available on request). The paper's central claim is
+diagnostic, not predictive: the structural conditional co-movement
+documented in Section~\ref{sec:main_regression} survives controls for
+the level component, which no level-forecasting design can accommodate.
+Users interested in FTEI as a monitoring tool lose nothing by combining
+it with HAR-RV for forecasting: all $\Delta R^2$ estimates are within
+noise of zero, and FTEI's frequency-domain diagnostic information is a
+separate output from the level forecast.

@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{HAC bandwidth robustness for $\hat\beta_{\VIX}$ under the canonical $\FTEIRb$ specification. ``Baseline'' uses the Newey--West Bartlett kernel with the fixed lag $=5$ maintained throughout the paper. ``Andrews Bartlett'' replaces the fixed lag with the plug-in optimal bandwidth $M^{\star} = 1.1447 \, (\hat\alpha_1 T)^{1/3}$. ``Andrews QS'' uses the quadratic-spectral kernel with $M^{\star} = 1.3221 \, (\hat\alpha_2 T)^{1/5}$, computed with a manual kernel-consistent HAC sandwich. All three columns use canonical $\FTEIRb$ (input $= r_t^2$).}
+\label{tab:hac_andrews}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Index & Baseline (Bartlett, lag $=5$) & Andrews Bartlett auto & Andrews QS auto \\
+\midrule
+S\&P 500 & $-0.00090^{***}$\,$(0.00017)$ & $-0.00090^{***}$\,$(0.00022)$ & $-0.00090^{***}$\,$(0.00024)$ \\
+ & $[t=-5.29,\ M=5]$ & $[t=-4.04,\ M^{\star}=56]$ & $[t=-3.82,\ M^{\star}=45]$ \\
+NASDAQ Composite & $-0.00089^{***}$\,$(0.00013)$ & $-0.00089^{***}$\,$(0.00017)$ & $-0.00089^{***}$\,$(0.00018)$ \\
+ & $[t=-6.79,\ M=5]$ & $[t=-5.11,\ M^{\star}=47]$ & $[t=-4.95,\ M^{\star}=37]$ \\
+Dow Jones & $-0.00088^{***}$\,$(0.00018)$ & $-0.00088^{***}$\,$(0.00030)$ & $-0.00088^{***}$\,$(0.00032)$ \\
+ & $[t=-4.74,\ M=5]$ & $[t=-2.95,\ M^{\star}=63]$ & $[t=-2.77,\ M^{\star}=52]$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Canonical $\FTEIRb$ (input $= r_t^2$), $252$-day rolling window with step-size $5$. Andrews (1993) plug-in bandwidths are computed from AR(1) fits to the OLS ``score'' moments $\hat u_t\, x_{t,j}$, aggregated with unit weights excluding the intercept, and rounded to the nearest integer for the HAC weighting sum. HAC covariance uses a kernel-consistent manual sandwich matching each column's kernel choice. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

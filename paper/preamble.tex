@@ -1,0 +1,87 @@
+%% ============================================================
+%%  Shared LaTeX preamble for the main manuscript
+%%  (v1.0 reproducibility package)
+%% ============================================================
+%%  Loaded by:      paper/ftei_econometrica.tex
+%%  Not loaded by:  paper/online_supplement.tex   (has own preamble)
+%%                  paper/additional_online_material.tex (own preamble)
+%%
+%%  Compile: xelatex -interaction=nonstopmode ftei_econometrica.tex
+%% ============================================================
+
+%% Fonts & encoding (xelatex-friendly)
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+
+%% Layout (Econometrica hard-format compliance)
+\usepackage[margin=1.25in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+
+%% Math & symbols (amssymb removed: unicode-math already provides these)
+\usepackage{amsmath, amsthm}
+\usepackage{bm}
+
+%% Tables & floats
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\usepackage{threeparttable}
+\usepackage{float}
+
+%% Graphics: primary lookup in ../figures/ (curated manuscript-order
+%% specialty folder); ../results/**/figures/ retained as fallback.
+\usepackage{graphicx}
+\graphicspath{{../figures/}%
+              {../results/main/figures/}%
+              {../results/identification/figures/}%
+              {../results/persistence/figures/}%
+              {../results/persistence/symmetric/figures/}%
+              {../results/robustness/figures/}%
+              {../results/robustness/subsample_gfc/figures/}%
+              {../results/oos/figures/}%
+              {../results/theory_mc/figures/}}
+
+%% Bibliography (natbib author-year with inline thebibliography via
+%% references.tex; see paper/references.tex)
+\usepackage[round, authoryear]{natbib}
+\bibliographystyle{plainnat}
+
+%% Hyperlinks (Econometrica submission style: all-black, no coloring)
+\usepackage[hidelinks, colorlinks=true, allcolors=black,
+            citecolor=black, linkcolor=black, urlcolor=black,
+            filecolor=black, menucolor=black, anchorcolor=black,
+            runcolor=black]{hyperref}
+
+%% Cross-document references to the Online Supplement (xr package)
+%% Reads online_supplement.aux at compile time; OS must be compiled first.
+\usepackage{xr}
+\externaldocument[OS-]{online_supplement}
+
+%% Theorem environments (uniform across main + §3 + Online Supp.)
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{assumption}{Assumption}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+%% ------- FTEI custom commands (must precede any input) ------
+\newcommand{\FTEI}{\mathrm{FTEI}}
+\newcommand{\FTEIM}{\mathrm{FTEI\text{-}M}}
+\newcommand{\FTEIRa}{\mathrm{FTEI\text{-}R1}}
+\newcommand{\FTEIRb}{\mathrm{FTEI\text{-}R2}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\OVX}{\mathrm{OVX}}
+\newcommand{\GVZ}{\mathrm{GVZ}}
+\newcommand{\EVZ}{\mathrm{EVZ}}
+\newcommand{\RV}{\mathrm{RV}}
+\newcommand{\Liq}{\mathrm{Liq}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\VRP}{\mathrm{VRP}}

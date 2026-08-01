@@ -1,0 +1,50 @@
+{
+  "utc_completed": "2026-07-27T10:33:47Z",
+  "spec": "r_t^2, Qu 2011 score-based spurious LM test",
+  "response_to_referee": "M1(b) H1: level-shift spurious LM alternative",
+  "whittle_alpha": 0.65,
+  "epsilon": 0.05,
+  "qu_critical_values": {
+    "90": 1.118,
+    "95": 1.252,
+    "99": 1.517
+  },
+  "results": {
+    "S&P 500": {
+      "T": 6285,
+      "m": 294,
+      "d_hat": 0.4849052507165248,
+      "W_qu": 5.577993386468221,
+      "cv_90": 1.118,
+      "cv_95": 1.252,
+      "cv_99": 1.517,
+      "decision": "REJECT H0 at 1% (evidence of spurious LM)",
+      "reject_5pct": true,
+      "reject_10pct": true
+    },
+    "NASDAQ Composite": {
+      "T": 6285,
+      "m": 294,
+      "d_hat": 0.43998474269665194,
+      "W_qu": 2.268049054828703,
+      "cv_90": 1.118,
+      "cv_95": 1.252,
+      "cv_99": 1.517,
+      "decision": "REJECT H0 at 1% (evidence of spurious LM)",
+      "reject_5pct": true,
+      "reject_10pct": true
+    },
+    "Dow Jones": {
+      "T": 6285,
+      "m": 294,
+      "d_hat": 0.46330438786112155,
+      "W_qu": 6.278672908419741,
+      "cv_90": 1.118,
+      "cv_95": 1.252,
+      "cv_99": 1.517,
+      "decision": "REJECT H0 at 1% (evidence of spurious LM)",
+      "reject_5pct": true,
+      "reject_10pct": true
+    }
+  }
+}

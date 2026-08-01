@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Alternative volatility proxies under the canonical $\FTEIRb$ specification. Each row replaces the baseline squared log-return control with a Yang--Zhang or Garman--Klass OHLC-based daily-variance estimator; $\hat\beta_{\VIX}$ point estimates are qualitatively identical up to a scale factor absorbed by $\hat\beta_{\mathrm{vol}}$.}
+\label{tab:alt_proxies}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Index & Proxy & $\hat\beta_{\VIX}$ & $t_{\VIX}$ & $R^{2}$ \\
+\midrule
+S\&P 500 & Baseline (log-return $^2$) & $-0.00106^{***}$\,$(0.00016)$ & $-6.77$ & $0.153$ \\
+S\&P 500 & Yang--Zhang (2000) & $-0.00116^{***}$\,$(0.00016)$ & $-7.12$ & $0.152$ \\
+S\&P 500 & Garman--Klass (1980) & $-0.00108^{***}$\,$(0.00017)$ & $-6.38$ & $0.141$ \\
+\midrule
+NASDAQ Composite & Baseline (log-return $^2$) & $-0.00116^{***}$\,$(0.00012)$ & $-10.04$ & $0.181$ \\
+NASDAQ Composite & Yang--Zhang (2000) & $-0.00117^{***}$\,$(0.00014)$ & $-8.23$ & $0.154$ \\
+NASDAQ Composite & Garman--Klass (1980) & $-0.00117^{***}$\,$(0.00012)$ & $-9.80$ & $0.174$ \\
+\midrule
+Dow Jones & Baseline (log-return $^2$) & $-0.00096^{***}$\,$(0.00018)$ & $-5.47$ & $0.132$ \\
+Dow Jones & Yang--Zhang (2000) & $-0.00100^{***}$\,$(0.00017)$ & $-5.96$ & $0.175$ \\
+Dow Jones & Garman--Klass (1980) & $-0.00097^{***}$\,$(0.00018)$ & $-5.33$ & $0.129$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Canonical $\FTEIRb$ spec (input $= r_t^2$), $252$-day rolling window with step-size $5$. Yang--Zhang variance uses $k = 0.34/(1.34+(n+1)/(n-1))$ at $n = 252$. HAC standard errors (Newey--West, lag $= 5$) in parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

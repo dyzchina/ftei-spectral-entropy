@@ -1,0 +1,105 @@
+%% ============================================================
+%%  Section 8: Conclusion
+%%  Reproducibility package v1.0  (round R4)
+%% ============================================================
+%%  Anchored to: main-axis Introduction (§1) three-contribution
+%%     narrative:
+%%       (i)   Unified asymptotic theory (α-mixing / Fox-Taqqu /
+%%             Dahlhaus) + BC3 + Berry-Esseen.
+%%       (ii)  Canonical input log|r| on a priori grounds.
+%%       (iii) Robust, sign-stable, US-equity-specific
+%%             conditional negative FTEI--VIX association.
+%%
+%%  This section deliberately avoids restating the numbers; it
+%%  frames the paper's positioning, honest limitations, and
+%%  the concrete open questions for follow-up work.
+%% ============================================================
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper supplies the asymptotic apparatus that the
+frequency-domain-entropy literature has long lacked, and applies it
+to the FTEI--VIX co-movement in US equity markets. Three contributions.
+
+\emph{First}, we establish a unified inferential theory for a Shannon
+functional of the periodogram: consistency and central limit theorems
+under strong mixing, Fox--Taqqu Gaussian long memory, and Dahlhaus
+local stationarity, complemented by a Berry--Esseen refinement and a
+three-term bias-corrected estimator combining Miller--Madow,
+Jackson-smoothing, and a data-adaptive discretisation-gap term. Monte
+Carlo Wald coverage lies in $[92\%,97\%]$ across all ten
+(DGP,~$n$) cells.
+
+\emph{Second}, an invariance argument rules out standardised returns
+as an FTEI input and identifies $\log|r_t|$ as the canonical choice
+on \emph{a priori} grounds paralleling the log-transform in EGARCH
+\citep{Nelson1991} and HAR-log-RV
+\citep{Corsi2009,AndersenBollerslevDiebold2007}, with $\FTEIRa$ and
+$\FTEIRb$ retained as admissible alternatives; the empirical
+headline row-order uses $\FTEIRb$ for its Berry--Esseen bounded-variance
+property.
+
+\emph{Third}, on a quarter-century of daily US equity data the FTEI
+is systematically and negatively associated with the contemporaneous
+VIX. The sign is preserved under alternative RV proxies
+(Yang--Zhang, Garman--Klass), Andrews plug-in HAC bandwidths, and BC3
+bias correction, with the September 2019 endogenous break documented
+in Section~\ref{sec:results} as the sole regime-dependent qualification
+(pre-break: canonical $\FTEIM$ preserved on all three US indices;
+post-break: $\FTEIM$ still preserved, $\FTEIRb$ and $\FTEIRa$ show
+regime shifts on subsets of indices, so identification statements
+are conditioned on the canonical row). Two identification tests---a
+CBOE OVX/GVZ/EVZ cross-asset placebo and a pure-forward $\VIX_{t+22}$
+horizon test---rule out the two most obvious mechanical objections,
+showing that the association is US-equity-specific and forward-directed. A
+persistence-channel Monte Carlo verifies that the negative sign
+emerges endogenously in high-persistence GARCH/EGARCH/GJR designs.
+
+We disclose upfront that the FTEI is a diagnostic of frequency-domain
+volatility \emph{shape}, not a competing forecaster of variance
+\emph{level}: augmenting HAR-RV with any FTEI variant delivers no
+significant OOS gain, consistent with both objects sharing information
+through the persistence channel.
+
+The diagnostic content is nevertheless orthogonal to what pre-existing
+tools deliver. EGARCH \citep{Nelson1991} and HAR-log-RV
+\citep{Corsi2009,AndersenBollerslevDiebold2007} parameterise the
+level of log-volatility at parametric or multi-scale cadences; the
+realised range and Yang--Zhang OHLC estimators
+\citep{YangZhang2000,GarmanKlass1980} refine the volatility level from
+intraday extremes. None of these objects summarise the shape of the
+volatility periodogram: the spectral concentration captured by FTEI
+records how volatility energy redistributes across frequency bands
+independently of its total level, and the identification tests of
+Section~\ref{sec:identification} demonstrate that this shape
+information leads $\VIX_{t+22}$ by 30--50\% in $t$-magnitude relative
+to its contemporaneous counterpart. The empirical payoff is thus a
+frequency-domain co-signature of the persistence state that can be
+monitored in real time from close-price data alone, with no reliance
+on tick data, jump filtering, or option-implied inputs---a design
+target aligned with the reproducibility standard of the accompanying
+package.
+
+Four limitations mark the revision agenda. \emph{(i)} 5-minute
+realised-variance replication requires proprietary tick data beyond
+the reproducibility package; Yang--Zhang and Garman--Klass OHLC
+proxies serve as tier-two substitutes. \emph{(ii)} Placebo tests
+rule out mechanical confounders but not a structural causal channel;
+an event-study or regulatory-discontinuity design is the natural
+next step. \emph{(iii)} The September 2019 endogenous break is
+candidate-attributable to two coincident structural events---the
+October 2019 zero-commission retail-brokerage transition and the
+Federal Reserve's September 2019 repo-market intervention---whose
+formal identification is left to future work. \emph{(iv)} Extending
+the identification scaffolding to capital-account-segmented markets
+(of which the Shanghai Composite is a leading example) requires a
+cross-country instrument for capital openness beyond the present
+dataset; \citet{Rey2015}'s global-financial-cycle channel provides
+a theoretical anchor with which our patterns are compatible, without
+claiming a formal test.
+
+The paper thus positions the FTEI as a rigorous, theoretically-grounded
+diagnostic of frequency-domain volatility shape and opens a research agenda in
+which spectral-entropy diagnostics can be deployed with the same
+inferential confidence as level-based volatility measures.

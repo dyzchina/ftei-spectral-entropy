@@ -1,0 +1,183 @@
+%% ============================================================
+%%  Cover Letter to the Editor
+%%  Target: Econometrica
+%%  Manuscript: "A Spectral-Entropy Diagnostic of Volatility in
+%%               the Frequency Domain: Asymptotic Theory and
+%%               Evidence from Equity Markets"
+%%  Version: v1.0 (2026-07-27, aligned with reproducibility package)
+%% ============================================================
+\documentclass[12pt, a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true, allcolors=black, urlcolor=black, linkcolor=black, citecolor=black,
+            filecolor=black, menucolor=black, anchorcolor=black, runcolor=black}
+
+\begin{document}
+
+\begin{flushright}
+Chongqing, People's Republic of China\\
+27 July 2026
+\end{flushright}
+
+\bigskip
+
+\noindent The Editorial Board\\
+\emph{Econometrica}\\
+The Econometric Society
+
+\bigskip
+
+\noindent Dear Editor,
+
+\bigskip
+
+We are pleased to submit our manuscript,
+``\emph{A Spectral-Entropy Diagnostic of Volatility in the
+Frequency Domain: Asymptotic Theory and Evidence from Equity
+Markets},'' for consideration at \emph{Econometrica}. The paper
+proposes a Shannon-entropy functional of the periodogram---the
+Fourier Transform Entropy Index (FTEI)---and develops the first
+unified inferential theory for this class of frequency-domain
+volatility diagnostics.
+
+\paragraph{Theoretical contribution.}
+The manuscript is, first and foremost, a \emph{theory paper}. The
+FTEI family and its close cousins---spectral entropy, permutation
+entropy, complexity-plane diagnostics---have been in use in
+empirical finance for over two decades (Inouye et al.\ 1991;
+Powell and Percival 1979; Zunino et al.\ 2010; Rosso et al.\
+2007), but the class has to date lacked a corresponding asymptotic
+apparatus: no central limit theorem, no bias correction, no
+principled account of which pre-transform of the returns the
+entropy should act on. Section~3 of the manuscript delivers a
+\emph{unified} CLT for the plug-in Shannon estimator under the
+three canonical dependence regimes of financial time
+series---strong mixing following Doukhan, Massart and Rio (1994)
+and Carrasco and Chen (2002), Fox--Taqqu long memory in the
+Gaussian regime $d\in(0,1/4)$ following Fox and Taqqu (1987) and
+Hurvich, Moulines and Soulier (2005), and Dahlhaus (2000) local
+stationarity---together with a Berry--Esseen refinement in the
+strong-mixing regime (Rio 2000). The BC3 bias correction
+(Proposition~2 and Theorem~5) combines a Miller--Madow term, a
+Jackson-smoothing term, and a \emph{data-adaptive}
+discretisation-gap term estimated by a Richardson-style
+sample-splitting procedure whose consistency at rate
+$o_p(N^{-1/2})$ (mixing regime) or $o_p(N^{-(1-d)})$ (long-memory
+regime) preserves the CLT limit through Slutsky's lemma. Ten-cell
+Monte Carlo coverage rates fall in the range $93.6\%$--$96.8\%$
+against the nominal $95\%$ target.
+
+The invariance result (Remark~1) resolves the pre-transform
+question in the negative: applied to standardised returns, the FTEI
+is scale-invariant and hence uninformative. On \emph{a priori}
+theoretical grounds---paralleling the log-transform choice in
+EGARCH (Nelson 1991) and HAR-log-RV (Corsi 2009;
+Andersen, Bollerslev and Diebold 2007)---the log-volatility
+transform $\log|r_t|$ is identified as the canonical input.
+Subsample stability across pre- and post-2019 Bai--Perron breaks
+serves as a corroborating empirical check on this pre-registered
+choice, not as its justification.
+
+\paragraph{Empirical contribution.}
+Applied to a quarter-century of daily data on the three major US
+equity indices (S\&P~500, NASDAQ Composite, Dow Jones), the FTEI is
+systematically and negatively associated with the contemporaneous
+option-implied VIX after controlling for realised variance and
+Amihud illiquidity ($t$-statistics from $-4.6$ to $-6.8$ under
+baseline HAC and $-2.8$ to $-5.1$ under the more conservative
+Andrews (1991) plug-in bandwidth). Two identification exercises
+rule out the two mechanical objections we could most plausibly
+anticipate. The CBOE placebo triple (OVX/GVZ/EVZ) shows that the
+FTEI--VIX coefficient on the S\&P~500 is $3.2\times$ larger in
+magnitude than the FTEI--OVX coefficient, and the NASDAQ FTEI--EVZ
+coefficient is statistically indistinguishable from zero
+($t=-0.21$); the FTEI--VIX channel is US-equity-specific, not a
+generic cross-asset vol-on-vol loop. The pure-forward horizon test
+replaces the contemporaneous VIX$_t$ by the 22-day-ahead
+VIX$_{t+22}$ and finds the $t$-statistics \emph{systematically
+stronger} by $30\%$--$50\%$; the FTEI acts as a leading indicator
+of the subsequent VIX level, not as a contemporaneous reflection
+of the mechanical overlap between the two windows.
+
+\paragraph{Honest disclosure of the out-of-sample null.}
+We flag upfront that the FTEI, by construction, \emph{is not a
+competing forecaster} of realised variance. HAR-RV (Corsi 2009)
+parameterises the level of variance at three fixed cadences,
+whereas the FTEI captures the shape of the periodogram at all
+Fourier frequencies; the two are logically independent, and the
+FTEI's frequency-domain content is substantially absorbed by
+HAR-RV's cross-cadence combination for the specific purpose of
+one-day-ahead variance prediction. This is a \emph{pre-registered}
+feature of the paper's contribution statement, not an ex-post
+rationalisation of a disappointing horse-race outcome (Section~7
+makes the null formal: no positive $\Delta R^2_{\mathrm{OOS}}$
+against HAR-RV on any of the three indices; Diebold--Mariano and
+Clark--West tests are uniformly insignificant). The FTEI is best
+positioned as a \emph{theoretically-grounded diagnostic}---a real-time monitor
+of frequency-domain volatility concentration for risk
+surveillance---not as a competing predictor.
+
+\paragraph{Deferred and disclosed limitations.}
+Three limitations are deliberately deferred to the revision agenda
+and disclosed here in the interest of transparency. \emph{First},
+the paper uses Yang--Zhang (2000) and Garman--Klass (1980)
+OHLC-based estimators as L2-tier real proxies for the absent
+5-minute realised-variance estimator; the tick-data replication
+requires TAQ or Refinitiv access that the reproducibility package
+does not include, and we flag it as a future-revision item.
+\emph{Second}, the September 2019 endogenous Bai--Perron break,
+plausibly attributable to the Federal Reserve's repo-market
+intervention, is documented as a robustness finding but its formal
+identification via an event-study research design is beyond the
+scope of the present paper. \emph{Third}, an item-by-item
+cross-diagnostic comparison against permutation entropy (Bandt and
+Pompe 2002) and the causality-plane methods of Zunino et al.\
+(2010) is a natural continuation but is deferred to a companion
+paper. None of these three items affects the paper's central
+asymptotic theorems, its two identification placebos, or its
+honest OOS null.
+
+\paragraph{Reproducibility.}
+The submission is accompanied by a fully self-contained
+reproducibility package (\texttt{submission\_v1\_0/}). The reader
+can reproduce every empirical table and figure in three commands
+(\texttt{pip install -r requirements.txt}, populate
+\texttt{.env} with a FRED API key, \texttt{make all}); total wall
+time is approximately 45 minutes on a laptop-class machine. All
+raw data are downloaded from Yahoo Finance and FRED; no
+proprietary data are required. An anonymous read-only OSF preview
+link accompanies the submission at the referee-access stage;
+full deposit to Zenodo/OSF with DOI is committed at the proof
+stage. Three companion documents in \texttt{docs/}
+(\texttt{CLAIM\_MAP.md}, \texttt{DATA\_DICTIONARY.md},
+\texttt{README.replication.md}) trace all twelve anchor
+claims (T1--T5, E1--E5, P1--P2) to scripts, tables, and figures.
+
+\paragraph{Originality and non-duplicate submission.}
+The manuscript is original, has not been published elsewhere, and
+is not under consideration by any other journal. All authors have
+approved the submission, and there is no conflict of interest to
+declare. Financial support and AI-assisted-technology use are
+disclosed in the manuscript's dedicated declarations.
+
+\bigskip
+
+We thank the Editor for considering our manuscript and look forward
+to the referees' comments.
+
+\bigskip
+
+\noindent Sincerely,\\[10pt]
+Hongjun~Gou\\
+\emph{Industrial and Commercial Bank of China, Beijing}\\
+\href{mailto:gouhongjun_bs@cq.icbc.com.cn}{\texttt{gouhongjun\_bs@cq.icbc.com.cn}}\\[6pt]
+Yongjun~Hua \quad (\emph{Corresponding Author})\\
+\emph{Chongqing University, School of Economics and Business Administration}\\
+\href{mailto:huayongjun@cqu.edu.cn}{\texttt{huayongjun@cqu.edu.cn}}
+
+\end{document}

@@ -1,0 +1,90 @@
+# =============================================================
+# Reproducibility package .gitignore
+# FTEI Spectral-Entropy Diagnostic — Econometrica submission v3.0
+# =============================================================
+
+# -------- Secrets (NEVER commit) --------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# -------- Python --------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+venv_*/
+.venv/
+env/
+ENV/
+
+# -------- LaTeX build artefacts --------
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.brf
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.pdfsync
+*.run.xml
+*.bcf
+*.xdv
+
+# Keep the PDFs (submission artefacts)
+!paper/*.pdf
+
+# -------- Editor / OS --------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -------- Symlinks (Windows friction) --------
+# results_v2 is a symlink to results/; hide from git to avoid
+# cross-platform surprises
+results_v2
+
+# -------- Convenience: local scratch --------
+scratch/
+tmp/
+_local/

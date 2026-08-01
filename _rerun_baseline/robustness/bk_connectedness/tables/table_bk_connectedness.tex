@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Frequency-domain spillover between $\FTEIRb_t$ and $\text{VIX}_t$ using the \citet{BarunikKrehlik2018} bivariate GFEVD decomposition of a VAR(5) system. Each cell reports the row-normalized share of forecast-error variance in the destination variable originating from the source variable within the given frequency band, integrating $N=400$ Fourier evaluations per band. Short-, medium-, and long-term bands correspond to 1--5, 5--22, and $>22$ trading-day periods respectively.}
+\label{tab:bk_connectedness}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Index & Direction & Short (1--5d) & Medium (5--22d) & Long (>22d) & All bands \\
+\midrule
+S\&P 500 & VIX $\to$ FTEI & 0.22 & 0.14 & 0.02 & 0.38 \\
+ & FTEI $\to$ VIX & 0.03 & 0.05 & 1.19 & 1.28 \\
+ & NET (F $\to$ V) & -0.19 & -0.09 & +1.17 & +0.89 \\
+\addlinespace[2pt]
+NASDAQ Composite & VIX $\to$ FTEI & 0.23 & 0.20 & 0.01 & 0.44 \\
+ & FTEI $\to$ VIX & 0.18 & 0.17 & 0.82 & 1.17 \\
+ & NET (F $\to$ V) & -0.05 & -0.03 & +0.81 & +0.73 \\
+\addlinespace[2pt]
+Dow Jones & VIX $\to$ FTEI & 0.20 & 0.04 & 0.04 & 0.28 \\
+ & FTEI $\to$ VIX & 0.08 & 0.06 & 1.04 & 1.18 \\
+ & NET (F $\to$ V) & -0.12 & +0.02 & +1.01 & +0.90 \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Bivariate VAR(5) on the standardized pair $(\FTEIRb_t, \text{VIX}_t)$, $252$-day FTEI rolling window with step-size $5$ trading days. Directional spillover $j \to i$ is the row-normalized share of $i$'s forecast-error variance attributable to shocks in $j$ within the frequency band. NET is the difference $\text{FTEI}\!\to\!\text{VIX}$ minus $\text{VIX}\!\to\!\text{FTEI}$; positive values indicate that FTEI is a net transmitter to VIX in the given frequency band. Values in percent.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

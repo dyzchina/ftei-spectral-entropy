@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Orthogonalized Granger test that $\FTEIRb_t$ predicts $\text{VIX}_{t+22}$ beyond the contemporaneous $\text{VIX}_t$. Column (A) is the baseline pure-forward regression of Module~B in Section~\ref{sec:identification} (no $\text{VIX}_t$ control). Column (B) adds $\text{VIX}_t$ as a control, so the reported $\hat\beta_\text{FTEI}$ is the Frisch--Waugh--Lovell projection of $\text{VIX}_{t+22}$ onto $\FTEIRb_t$ after partialling out $\text{VIX}_t$. Column (C) is the lag-3 Granger Wald test that $\FTEIRb_t, \FTEIRb_{t-1}, \FTEIRb_{t-2}$ jointly do not enter, again controlling for $\text{VIX}_t$. HAC (Newey--West) standard errors with $\text{lag} = 22$ matching the forward horizon.}
+\label{tab:orthogonal_granger}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccc}
+\toprule
+Index & (A) $\hat\beta_\text{FTEI}$ [baseline] & (B) $\hat\beta_\text{FTEI}$ [orth.] & (B) $\hat\gamma_{\text{VIX}_t}$ & (C) Wald $F$ [lag-3] \\
+\midrule
+S\&P 500 & -118.7142$^{**}$ & -70.4891$^{**}$ & +0.644 & 3.42$^{*}$ \\
+ & $[t=-3.26]$ & $[t=-2.88]$ & $[t=+8.98]$ & $[p=0.0168]$ \\
+NASDAQ Composite & -143.1901$^{**}$ & -76.2828$^{**}$ & +0.643 & 3.11$^{*}$ \\
+ & $[t=-3.12]$ & $[t=-2.69]$ & $[t=+8.59]$ & $[p=0.0257]$ \\
+Dow Jones & -107.0425$^{**}$ & -59.7334$^{*}$ & +0.655 & 2.48 \\
+ & $[t=-2.83]$ & $[t=-2.55]$ & $[t=+9.74]$ & $[p=0.0593]$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Empirical-headline $\FTEIRb$ (input $=r_t^2$), 252-day rolling window with step-size 5 trading days; $\text{VIX}_{t+22}$ is the VIX evaluated 22 trading days after the FTEI window midpoint. Column (B) reads: FTEI Granger-causes future VIX in the mean (controlling for today's VIX) iff the (B) coefficient is significantly non-zero. Column (C) is the joint HAC-Wald test that all three FTEI lags may be excluded. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

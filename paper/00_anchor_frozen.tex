@@ -1,0 +1,72 @@
+%% ============================================================
+%%  ANCHOR (FROZEN)   —   Title + Abstract + Introduction
+%% ============================================================
+%%  This file holds the frozen main-axis of the manuscript.
+%%  Do NOT edit its logical content. Character-level micro-edits
+%%  are permitted ONLY to align empirical numbers with the
+%%  regenerated results downstream (e.g. updating a t-statistic
+%%  cited in the abstract).
+%%
+%%  All other sections (§2 onwards, appendices, OS, AOM) are
+%%  regenerated in v1.0 to be logically consistent with this
+%%  anchor + the empirical/simulation asset inventory.
+%%
+%%  Provenance: extracted from submission/paper/ftei_econometrica.tex
+%%              (v3.0-γ, 2026-07-27) prior to v1.0 regeneration.
+%% ============================================================
+
+\title{\bfseries A Spectral-Entropy Diagnostic of Volatility in the Frequency Domain: \\
+Asymptotic Theory and Evidence from Equity Markets}
+
+\author{Hongjun Gou\thanks{Industrial and Commercial Bank of China,
+Beijing 100140, China. Email:
+\href{mailto:gouhongjun_bs@cq.icbc.com.cn}{\texttt{gouhongjun\_bs@cq.icbc.com.cn}}.}
+\qquad
+Yongjun Hua\thanks{Corresponding author. School of Economics and
+Business Administration, Chongqing University, Chongqing 400044, China.
+Email: \href{mailto:huayongjun@cqu.edu.cn}{\texttt{huayongjun@cqu.edu.cn}}.}}
+
+\date{2026}
+
+\maketitle
+
+%% ─────────────────────────────────────────────
+\begin{abstract}
+\noindent We develop asymptotic theory for a Shannon-entropy
+functional of the periodogram of a nonlinear return transform,
+establishing consistency and central limit theorems under strong
+mixing, Fox--Taqqu long memory (Gaussian regime), and Dahlhaus
+local stationarity, complemented by a Berry--Esseen refinement
+and a three-term bias correction that attains nominal Monte
+Carlo Wald coverage. An invariance argument rules out
+standardized returns and identifies log-volatility as the
+canonical input, paralleling EGARCH and HAR-log-RV. Applied to
+a quarter-century of daily US equity data, the diagnostic
+exhibits a robust, conditional negative co-movement with the
+VIX. The canonical $\FTEIM$ sign is preserved under
+alternative volatility proxies, cross-asset placebos, a
+pure-forward horizon test, and the 2019 endogenous break. Monte Carlo evidence traces it to
+volatility persistence, and augmenting HAR-RV delivers no
+out-of-sample gain. The FTEI is thus a real-time diagnostic of
+spectral concentration complementing level-based forecasters.
+
+\medskip
+\noindent\textbf{Keywords:} Spectral entropy; frequency-domain
+inference; volatility diagnostics; long memory; local stationarity.
+
+\noindent\textbf{JEL Classification:} C58, C22, C14, G10, G17.
+\end{abstract}
+
+%% ─────────────────────────────────────────────
+\section{Introduction}
+\label{sec:intro}
+
+The frequency-domain shape of realized volatility co-moves conditionally with the option-implied volatility index. The statistic uncovering this fact---a Shannon-entropy functional of the periodogram of squared returns (canonically refined below to $\log|r_t|$; see Section~\ref{sec:method})---belongs to a family of frequency-domain diagnostics \citep{Inouye1991,PowellPercival1979,BandtPompe2002,ZuninoEtAl2010,RossoEtAl2007} that has flourished in empirical finance for over two decades without a corresponding inferential theory: no central limit theorem, no bias correction, no principled account of what preprocessing it should apply to. This paper builds that foundation and, in doing so, interprets the leading relationship the diagnostic uncovers. The channel is invisible to level-based volatility indices and to realized-variance forecasters alike: it lives in the frequency-domain concentration of the variance process, not in its magnitude. Our theoretical contribution supplies the asymptotic apparatus these diagnostics have long lacked; our empirical contribution isolates the channel and rules out the two most obvious identification threats.
+
+Two literatures converge on the object we study. The first is the frequency-domain analysis of financial volatility, from the realized-variance decomposition of \citet{AndersenBollerslevDiebold2003} and the HAR-RV parameterization of \citet{Corsi2009} through jump-robust bipower estimators \citep{BarndorffNielsenShephard2002}, Fourier spot-volatility estimators \citep{MalliavinMancino2009,MancinoMariottiToscano2024}, long-memory Whittle inference \citep{Robinson1995,HurvichMoulinesSoulier2005}, locally-stationary spectra \citep{Dahlhaus2000}, and fractionally integrated volatility \citep{BaillieBollerslevMikkelsen1996}. The second is the information-theoretic measurement of time-series complexity: the entropy calculus of \citet{Shannon1948} and its spectral variants \citep{Inouye1991,PowellPercival1979}, extended by approximate entropy \citep{Pincus1991}, sample entropy \citep{RichmanMoorman2000}, permutation entropy \citep{BandtPompe2002}, and complexity-plane methods \citep{RossoEtAl2007}, applied to finance by \citet{ZuninoEtAl2010} and \citet{PincusKalman2004}. The two have developed in parallel: the first has an asymptotic theory but rarely uses entropy; the second uses entropy but rarely provides one. This paper stands at their intersection.
+
+Three gaps remain. \emph{First}, the plug-in Shannon estimator of spectral entropy is a nonlinear periodogram functional whose limiting distribution has not been derived under standard financial dependence regimes---not strong mixing, not long memory, not locally-stationary volatility. \emph{Second}, it carries an $O((\log K)^{-1})$ discretization bias whose finite-sample impact on Wald inference has not been quantified nor corrected. \emph{Third}, no principled account has been given of the pre-transform of the return series the entropy should act on: existing applications \citep{ZuninoEtAl2010,RossoEtAl2007} freely apply it to raw, absolute, squared, or log-absolute returns without theoretical basis.
+
+We fill these gaps in three steps that deliver three parallel contributions. \emph{Distributional theory}: we establish consistency and central limit theorems under strong mixing \citep{DoukhanMassartRio1994,CarrascoChen2002}, Fox--Taqqu Gaussian long memory \citep{FoxTaqqu1987,HurvichMoulinesSoulier2005}, and Dahlhaus local stationarity \citep{Dahlhaus2000}, plus a Berry--Esseen refinement in the mixing regime \citep{Rio2000}. \emph{Bias correction}: a three-term correction combining Miller--Madow \citep{MillerMadow1955}, Jackson smoothing, and a data-adaptive discretization-gap term \citep{Grassberger2003,CoverThomas2006} whose Richardson-style sample-splitting estimator preserves the CLT limit via Slutsky's lemma. \emph{Canonical input}: an invariance remark rules out standardized returns and identifies $\log|r_t|$ as the canonical input on \emph{a priori} theoretical grounds, paralleling the log-transform choice in EGARCH \citep{Nelson1991} and HAR-log-RV \citep{Corsi2009,AndersenBollerslevDiebold2007}; subsample stability across the 2019 Bai--Perron break serves as a corroborating check. Applied to a quarter-century of daily data on major equity indices, the FTEI exhibits a robust conditional negative association with the contemporaneous VIX---the canonical $\FTEIM$ specification preserves this sign under alternative RV proxies, cross-asset placebos, a pure-forward VIX horizon test, and the endogenous 2019 break; a persistence-channel Monte Carlo traces the sign to the high-persistence volatility regime, and augmenting HAR-RV delivers no OOS gain. The FTEI is thus a diagnostic of frequency-domain volatility \emph{shape}, not a competing forecaster of variance \emph{level}.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:method} defines the FTEI family and proves the invariance remark. Section~\ref{sec:asymptotics} develops the asymptotic theory. Section~\ref{sec:results} reports the empirical results, including identification analysis (Section~\ref{sec:identification}) and the persistence channel (Section~\ref{sec:persistence}). Section~\ref{sec:robustness} collects subsample, proxy, and placebo robustness. Section~\ref{sec:oos} reports the out-of-sample HAR-RV forecast evaluation. Section~\ref{sec:conclusion} concludes. Proofs, Monte Carlo details, and additional robustness analyses are collected in an Online Supplement.

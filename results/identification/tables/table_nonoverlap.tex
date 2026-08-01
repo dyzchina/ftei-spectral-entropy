@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Non-overlapping window robustness (FTEI-M, main regression, HAC lag = NW94 auto). Step size 5 (baseline) versus 252 (fully non-overlapping) and 126 (semi-annual).}
+\label{tab:nonoverlap}
+\begin{tabular}{lccc}
+\hline\hline
+Index & Step 5 (T$\approx$1{,}200) & Step 126 (T$\approx$48) & Step 252 (T$\approx$24) \\
+\hline
+S\&P 500 & -0.00104$^{***}$ & -0.00070 & -0.00205 \\
+        & [t=-4.45, T=1182] & [t=-1.93, T=47] & [t=-1.95, T=23] \\
+NASDAQ Composite & -0.00078$^{***}$ & -0.00048 & -0.00100 \\
+        & [t=-5.12, T=1182] & [t=-1.38, T=47] & [t=-1.79, T=23] \\
+Dow Jones & -0.00096$^{***}$ & -0.00071 & -0.00137 \\
+        & [t=-4.65, T=1182] & [t=-1.87, T=47] & [t=-1.76, T=23] \\
+\hline\hline
+\multicolumn{4}{l}{\footnotesize $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$. All standard errors use Newey--West (1994) automatic bandwidth.}
+\end{tabular}
+\end{table}

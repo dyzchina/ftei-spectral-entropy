@@ -1,0 +1,19 @@
+% D6 lagged/heteroskedastic pseudo-VIX MC
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Persistence Monte Carlo with a \emph{backward-looking} pseudo-VIX construction (D6). Pseudo-VIX follows AR(1) in log form loading on lagged $\log\hat\sigma_{t-1}^2$ with a heteroskedastic Gaussian innovation. GARCH(1,1) DGP, $T=4000$ per replication, $N_{\mathrm{sim}}=200$ per cell.}
+\label{tab:mc_pseudo_vix_lagged}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+$\alpha+\beta$ & $n$ & mean $\hat\beta_{\mathrm{vix}}$ & median & Frac.\ neg. & Frac.\ $<0$ @1\% & Frac.\ $<0$ @5\% & med corr($\hat\sigma$,pvix) \\
+\midrule
+0.900 & 200 & -5.02521 & -3.32211 & 0.55 & 0.04 & 0.09 & 0.22 \\
+0.980 & 200 & -9.96276 & -9.55825 & 0.77 & 0.20 & 0.36 & 0.43 \\
+0.995 & 200 & -6.66736 & -4.43054 & 0.72 & 0.18 & 0.28 & 0.54 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

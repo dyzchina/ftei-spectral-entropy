@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Bai--Perron post-split Local Whittle memory-parameter estimates $\hat d$ on the volatility process.}
+\label{tab:whittle_subsample}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+ & & & \multicolumn{2}{c}{$\hat d_{\mathrm{pre}}$} & \multicolumn{2}{c}{$\hat d_{\mathrm{post}}$} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Index & Transform & Break & Estimate & (SE) & Estimate & (SE) & $p_{\mathrm{Wald}}$ \\
+\midrule
+S\&P 500 & $r_t^{2}$ & 2019-09-12 & $+0.499$ & $(0.031)$ & $+0.495$ & $(0.048)$ & $0.942$ \\
+S\&P 500 & $|r_t|$ & 2019-09-12 & $+0.499$ & $(0.031)$ & $+0.499$ & $(0.048)$ & $1.000$ \\
+S\&P 500 & $\log|r_t|$ & 2019-09-12 & $+0.387$ & $(0.031)$ & $+0.347$ & $(0.048)$ & $0.492$ \\
+NASDAQ Composite & $r_t^{2}$ & 2019-07-02 & $+0.495$ & $(0.032)$ & $+0.393$ & $(0.048)$ & $0.075$ \\
+NASDAQ Composite & $|r_t|$ & 2019-07-02 & $+0.499$ & $(0.032)$ & $+0.499$ & $(0.048)$ & $1.000$ \\
+NASDAQ Composite & $\log|r_t|$ & 2019-07-02 & $+0.407$ & $(0.032)$ & $+0.359$ & $(0.048)$ & $0.399$ \\
+Dow Jones & $r_t^{2}$ & 2019-09-12 & $+0.499$ & $(0.031)$ & $+0.499$ & $(0.048)$ & $1.000$ \\
+Dow Jones & $|r_t|$ & 2019-09-12 & $+0.499$ & $(0.031)$ & $+0.499$ & $(0.048)$ & $1.000$ \\
+Dow Jones & $\log|r_t|$ & 2019-09-12 & $+0.389$ & $(0.031)$ & $+0.303$ & $(0.048)$ & $0.134$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Local Whittle estimator of \citet{Robinson1995} applied to the daily volatility process (squared return $r_t^2$; absolute return $|r_t|$; log-absolute return $\log|r_t|$) over $m=\lfloor T^{0.65}\rfloor$ Fourier frequencies; SEs from the asymptotic $1/(2\sqrt{m})$ variance. Bai--Perron endogenous break dates are from Table~\ref{tab:subsample_endog}. $p_{\mathrm{Wald}}$ is the two-sided Wald $p$-value for $H_0: \hat d_{\mathrm{pre}} = \hat d_{\mathrm{post}}$ assuming cross-subsample independence.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

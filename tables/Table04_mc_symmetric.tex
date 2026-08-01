@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Monte Carlo evidence: FTEI-M under GARCH(1,1) DGP with forward-looking pseudo-VIX}
+\label{tab:mc}
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{lcccccc}
+\toprule
+Panel & $N_{\mathrm{sim}}$ & mean $\beta_{\VIX}$ & median & 5--95\% band & \%$(\beta{<}0)$ & \%$(\beta{<}0,\,p{<}.01)$ \\
+\midrule
+A (baseline) & 300 & $-1.69{\rm e}{-}4$ & $-1.41{\rm e}{-}4$ & $[-7.97{\rm e}{-}4,\;+2.99{\rm e}{-}4]$ & 68.7 & 19.7 \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: parameter sensitivity}} \\
+Low ($\alpha{=}.05$, $\beta{=}.85$) & 100 & $-1.29{\rm e}{-}6$ & $+1.77{\rm e}{-}5$ & $[-5.41{\rm e}{-}4,\;+4.89{\rm e}{-}4]$ & 49.0 & 3.0 \\
+Med ($\alpha{=}.08$, $\beta{=}.9$) & 100 & $-1.58{\rm e}{-}4$ & $-1.34{\rm e}{-}4$ & $[-6.79{\rm e}{-}4,\;+2.92{\rm e}{-}4]$ & 70.0 & 11.0 \\
+High ($\alpha{=}.1$, $\beta{=}.895$) & 100 & $-2.45{\rm e}{-}4$ & $-1.63{\rm e}{-}4$ & $[-1.27{\rm e}{-}3,\;+3.32{\rm e}{-}4]$ & 68.0 & 18.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Each replication simulates $T=2200$ daily returns from GARCH$(1,1)$ with Gaussian innovations. Pseudo-VIX at date $t$ is $100\sqrt{252}\,\hat\sigma_{t,t+21}+\mathrm{VRP}_t$, with $\hat\sigma_{t,t+21}$ the sample standard deviation of $r_{t+1},\dots,r_{t+21}$ and $\mathrm{VRP}_t\sim\mathcal{N}(2.0,\,2.0^2)$ an independent variance risk premium shock. HAC standard errors, lag~$=5$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

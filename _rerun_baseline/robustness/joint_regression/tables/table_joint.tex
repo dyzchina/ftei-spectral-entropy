@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Cross-asset joint FTEI--VIX regression: SUR per-equation estimates, SUR Wald test of $\beta_{\VIX}^{(1)}=\beta_{\VIX}^{(2)}=\beta_{\VIX}^{(3)}$, and pooled Panel-FE estimator.}
+\label{tab:joint_regression}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{SUR per-equation $\hat\beta_{\VIX}$ ($t$-stat)} & Panel FE \\
+\cmidrule(lr){2-4}
+Spec & S\&P 500 & NASDAQ Comp. & Dow Jones & $\hat\beta_{\VIX}^{\mathrm{pooled}}$ ($t$-stat) \\
+\midrule
+FTEI-M & $-0.00103^{***}$ $(-8.57)$ & $-0.00072^{***}$ $(-9.89)$ & $-0.00092^{***}$ $(-9.40)$ & $-0.00088^{***}$ $(-4.98)$ \\
+FTEI-R1 & $-0.00126^{***}$ $(-8.06)$ & $-0.00118^{***}$ $(-10.60)$ & $-0.00122^{***}$ $(-7.69)$ & $-0.00110^{***}$ $(-3.88)$ \\
+FTEI-R2 & $-0.00101^{***}$ $(-12.57)$ & $-0.00097^{***}$ $(-14.05)$ & $-0.00100^{***}$ $(-11.93)$ & $-0.00085^{***}$ $(-5.90)$ \\
+\midrule
+\multicolumn{5}{l}{\textit{SUR Wald test of $H_0:\beta_{\VIX}^{(1)}=\beta_{\VIX}^{(2)}=\beta_{\VIX}^{(3)}$ (df=2):}} \\
+FTEI-M & \multicolumn{4}{c}{$\chi^2 = 16.09$, $p = 0.000$} \\
+FTEI-R1 & \multicolumn{4}{c}{$\chi^2 = 2.07$, $p = 0.356$} \\
+FTEI-R2 & \multicolumn{4}{c}{$\chi^2 = 0.53$, $p = 0.765$} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} SUR per-equation estimates from a three-equation seemingly unrelated regression across the S\&P 500, NASDAQ Composite, and Dow Jones Industrial Average, robust cross-equation covariance. Panel FE is a pooled OLS with entity (index) fixed effects and Bartlett-kernel HAC standard errors (lag~$=5$). $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

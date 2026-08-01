@@ -1,0 +1,21 @@
+%% Table S3 — OOS HAR-RV with FTEI-R2 augmentation (Online Appendix)
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Out-of-sample HAR-RV forecast evaluation augmented with $\FTEIRb$. Recursive expanding-window scheme, quarterly re-estimation, training ends 31~December~2010, evaluation 2011-01 through 2024-12.}
+\label{tab:appendix_s3}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Index & $R^2_{\text{OOS}}$ (\%) & MSFE ratio & DM stat & CW stat & $p_{\text{CW}}$ (one-sided) \\
+\midrule
+S&P 500 & $+0.07$ & $0.9993$ & $+0.02$ & $+2.01$ & $0.022$ \\
+NASDAQ Composite & $+0.40$ & $0.9960$ & $+0.25$ & $+1.29$ & $0.098$ \\
+Dow Jones & $+1.77$ & $0.9823$ & $+0.49$ & $+2.42$ & $0.008$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Baseline M0: standard HAR-RV of \citet{Corsi2009}; M1: HAR-RV augmented by $\FTEIRb_t$. $\FTEIRb$ replication of Table~\ref{tab:oos} in the main paper. Consistent with the FTEI-M results reported in \S~5.7, the $\FTEIRb$-augmented HAR-RV delivers near-zero incremental out-of-sample predictive gain and non-significant Clark--West statistics, reaffirming that the FTEI family is a market-efficiency diagnostic rather than a challenger to HAR-RV for volatility point forecasting.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

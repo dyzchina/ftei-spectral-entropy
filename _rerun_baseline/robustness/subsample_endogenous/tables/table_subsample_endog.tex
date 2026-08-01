@@ -1,0 +1,35 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Subsample robustness at the \textbf{endogenous} Bai--Perron break date: $\hat\beta_{\VIX}$ across the pre- and post-2019 subsamples. The empirical-headline $\FTEIRb$ panel is reported first; the canonical $\FTEIM$ and $\FTEIRa$ panels are robustness cross-checks.}
+\label{tab:subsample_endog}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lccccc}
+\toprule
+Index & Break date & Pre-break $\hat\beta_{\VIX}$ & Post-break $\hat\beta_{\VIX}$ & $\Delta\beta$ & Wald $p$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel: }$\FTEIRb$} \\
+\midrule
+S\&P 500 & 2019-09-12 & $-0.00093^{***}$\,$(0.00017)$ & $+0.00036^{}$\,$(0.00060)$ & $-0.00129$ & 0.038 \\
+NASDAQ Composite & 2019-07-02 & $-0.00100^{***}$\,$(0.00014)$ & $-0.00073^{}$\,$(0.00075)$ & $-0.00028$ & 0.718 \\
+Dow Jones & 2019-09-12 & $-0.00095^{***}$\,$(0.00020)$ & $+0.00092^{*}$\,$(0.00049)$ & $-0.00187$ & 0.000 \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel: }$\FTEIM$} \\
+\midrule
+S\&P 500 & 2019-09-12 & $-0.00089^{***}$\,$(0.00023)$ & $-0.00121^{***}$\,$(0.00032)$ & $+0.00032$ & 0.419 \\
+NASDAQ Composite & 2019-07-02 & $-0.00091^{***}$\,$(0.00016)$ & $-0.00099^{***}$\,$(0.00025)$ & $+0.00008$ & 0.799 \\
+Dow Jones & 2019-09-12 & $-0.00090^{***}$\,$(0.00021)$ & $-0.00026^{}$\,$(0.00028)$ & $-0.00064$ & 0.068 \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel: }$\FTEIRa$} \\
+\midrule
+S\&P 500 & 2019-09-12 & $-0.00118^{***}$\,$(0.00025)$ & $-0.00008^{}$\,$(0.00064)$ & $-0.00109$ & 0.110 \\
+NASDAQ Composite & 2019-07-02 & $-0.00137^{***}$\,$(0.00022)$ & $-0.00108^{}$\,$(0.00087)$ & $-0.00029$ & 0.748 \\
+Dow Jones & 2019-09-12 & $-0.00122^{***}$\,$(0.00027)$ & $+0.00073^{}$\,$(0.00049)$ & $-0.00195$ & 0.000 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Break dates are the argmax of the Bai--Perron 2003 supF statistic under Andrews-1993 trim $\pi = 0.15$; see Online Supplement S.4.2. Sub-periods: 2000-01-03 up to the day before the break (Pre-break); break date to 2024-12-30 (Post-break). HAC standard errors (Newey--West, lag $=5$) in parentheses next to each estimate. The Wald test on $\Delta\beta$ treats the two sub-sample HAC estimators as independent. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

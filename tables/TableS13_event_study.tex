@@ -1,0 +1,32 @@
+% Event-study of exogenous spectral-shape shocks (P0-2)
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Event-study of exogenous spectral-shape shocks. Pre-window: $[T_{\mathrm{event}}-2\mathrm{y}, T_{\mathrm{event}}-0.5\mathrm{y}]$; post-window: $[T_{\mathrm{event}}+0.5\mathrm{y}, T_{\mathrm{event}}+2\mathrm{y}]$. HAC standard errors (Newey--West, 5 lags). A shock that alters spectral shape without altering fundamental persistence should yield significant $\Delta\FTEI$ while $\Delta\log\VIX$ and $\Delta\log\RV$ remain small.}
+\label{tab:event_study_spectral_shape}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Index & Spec & $\Delta\FTEI$ & $t_{\FTEI}$ & $\Delta\log\VIX$ & $t_{\log\VIX}$ & $\Delta\log\RV$ & $t_{\log\RV}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel A: Decimalisation (NYSE), 2001-04-09}} \\
+\multicolumn{2}{@{}l}{All (S\&P/NASDAQ/DJI $\times$ M/R1/R2)} & NA & NA & $+0.199$ & $+5.69$ & NA & NA \\
+\multicolumn{8}{@{}l}{\emph{Note: pre-window (1999-04 to 2000-10) precedes the earliest FTEI midpoint (2000-07); $\Delta\FTEI$, $\Delta\log\RV$ unavailable.}} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel B: Reg NMS full implementation, 2007-10-08}} \\
+\multirow{3}{*}{S\&P 500}  & FTEI-M  & $-0.0553$ & $-6.29$ & \multirow{3}{*}{$+0.938$} & \multirow{3}{*}{$+18.71$} & \multirow{3}{*}{$+2.351$} & \multirow{3}{*}{$+26.66$} \\
+                            & FTEI-R1 & $-0.0734$ & $-7.03$ &                            &                            &                            &                             \\
+                            & FTEI-R2 & $-0.0460$ & $-6.28$ &                            &                            &                            &                             \\
+\addlinespace[2pt]
+\multirow{3}{*}{NASDAQ}    & FTEI-M  & $-0.0258$ & $-4.73$ & \multirow{3}{*}{$+0.938$} & \multirow{3}{*}{$+18.71$} & \multirow{3}{*}{$+1.904$} & \multirow{3}{*}{$+24.08$} \\
+                            & FTEI-R1 & $-0.0574$ & $-7.39$ &                            &                            &                            &                             \\
+                            & FTEI-R2 & $-0.0372$ & $-6.70$ &                            &                            &                            &                             \\
+\addlinespace[2pt]
+\multirow{3}{*}{Dow Jones} & FTEI-M  & $-0.0416$ & $-5.76$ & \multirow{3}{*}{$+0.938$} & \multirow{3}{*}{$+18.71$} & \multirow{3}{*}{$+2.201$} & \multirow{3}{*}{$+25.53$} \\
+                            & FTEI-R1 & $-0.0694$ & $-6.17$ &                            &                            &                            &                             \\
+                            & FTEI-R2 & $-0.0457$ & $-5.92$ &                            &                            &                            &                             \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

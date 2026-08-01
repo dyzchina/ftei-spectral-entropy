@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Student-$t$ innovation grid for the persistence-channel Monte Carlo. Each cell reports the fraction of $R=100$ replications in which $\hat\beta_{\VIX} < 0$ at the $1\%$ level, over the mean $\hat\beta_{\VIX}$ (scientific notation). Rows: GARCH$(1,1)$ persistence regimes matched to Table~\ref{tab:mc} Panel~B. Columns: Student-$t$ innovation degrees of freedom, variance-standardised to $\Var[z_t] = 1$; the $\mathcal{N}(0,1)$ column is the paper baseline. All other design parameters (forward-looking pseudo-VIX with independent VRP shock, $T = 2200$, rolling window $=252$, step $=5$, HAC lag $=5$) are identical to the Table~\ref{tab:mc} DGP.}
+\label{tab:mc_studentt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Persistence & $t_{5}$ & $t_{7}$ & $t_{10}$ & $\mathcal{N}(0,1)$ \\
+\midrule
+Low ($\alpha+\beta=0.90$) & 3.0\% & 4.0\% & 0.0\% & 4.0\% \\
+\quad mean $\hat\beta_{\VIX}$ & $-7.16e-06$ & $-3.36e-05$ & $-4.76e-05$ & $+9.19e-06$ \\
+\addlinespace[2pt]
+Med ($\alpha+\beta=0.98$) & 22.0\% & 13.0\% & 17.0\% & 16.0\% \\
+\quad mean $\hat\beta_{\VIX}$ & $-2.25e-04$ & $-1.80e-04$ & $-1.45e-04$ & $-1.72e-04$ \\
+\addlinespace[2pt]
+High ($\alpha+\beta=0.995$) & 30.0\% & 24.0\% & 25.0\% & 25.0\% \\
+\quad mean $\hat\beta_{\VIX}$ & $-4.19e-04$ & $-2.95e-04$ & $-2.61e-04$ & $-2.35e-04$ \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Top number in each cell is the percentage of replications with $\hat\beta_{\VIX} < 0$ \emph{and} $p < 0.01$; the row below reports the mean $\hat\beta_{\VIX}$ across replications. Student-$t$ innovations use i.i.d.\ draws $z \sim t_\nu$ rescaled by $\sqrt{(\nu-2)/\nu}$ so that $\Var[z] = 1$; excess kurtosis is $6/(\nu-4)$ for $\nu > 4$, i.e.\ 6, 3, and 1 for $\nu = 5, 7, 10$ respectively. The dose--response pattern (persistence $\uparrow$ $\Rightarrow$ $\hat\beta_{\VIX} < 0$ frequency $\uparrow$) is preserved across all four innovation regimes, establishing that the persistence channel is not an artefact of the Gaussian tail assumption.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Long-memory parameter estimates on daily $r_t^2$ under \citet{Robinson1995} plug-in local Whittle and \citet{ShimotsuPhillips2005} exact local Whittle (ELW). Bandwidth $m = \lfloor T^{0.65} \rfloor$. The Robinson estimator uses the linearized Whittle objective; the Shimotsu--Phillips ELW estimator uses the exact objective $\log \hat G(d) - (2d/m) \sum_{j=1}^{m} \log \lambda_j$ which is robust to non-zero mean and does not suffer the finite-$d$ bias inherent in the linearized approximation.}
+\label{tab:shimotsu_phillips}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+Index & $T$ & $m$ & Robinson (1995) & Shimotsu--Phillips ELW \\
+\midrule
+S&P 500 & 6285 & 294 & $+0.4849$ ($0.0292$) & $+0.4849$ ($0.0292$) \\
+NASDAQ Composite & 6285 & 294 & $+0.4400$ ($0.0292$) & $+0.4400$ ($0.0292$) \\
+Dow Jones & 6285 & 294 & $+0.4633$ ($0.0292$) & $+0.4633$ ($0.0292$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Standard errors in parentheses. Both estimators share $\mathrm{SE} = 1/(2\sqrt{m})$ under regularity conditions. The Shimotsu--Phillips ELW is consistent uniformly over $d \in (-\tfrac12, \tfrac12)$ and robust to the presence of a non-zero mean. All $\hat d$ estimates fall inside the interior of $(-\tfrac12, \tfrac12)$ with $z$-statistics from the lower boundary $d = 1/4$ ranging from +6.52 to +8.06.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

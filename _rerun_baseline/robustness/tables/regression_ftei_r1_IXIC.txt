@@ -1,0 +1,29 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.246
+Model:                            OLS   Adj. R-squared:                  0.245
+Method:                 Least Squares   F-statistic:                     41.12
+Date:                Thu, 30 Jul 2026   Prob (F-statistic):           2.86e-25
+Time:                        21:35:19   Log-Likelihood:                 2463.1
+No. Observations:                1182   AIC:                            -4918.
+Df Residuals:                    1178   BIC:                            -4898.
+Df Model:                           3                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.9021      0.005    190.628      0.000       0.893       0.911
+x1           -11.7836      2.230     -5.283      0.000     -16.155      -7.412
+x2            16.3545      2.772      5.900      0.000      10.922      21.787
+x3            -0.0012      0.000     -4.884      0.000      -0.002      -0.001
+==============================================================================
+Omnibus:                      531.896   Durbin-Watson:                   0.065
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):             2843.821
+Skew:                          -2.060   Prob(JB):                         0.00
+Kurtosis:                       9.385   Cond. No.                     3.76e+04
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 5 lags and without small sample correction
+[2] The condition number is large, 3.76e+04. This might indicate that there are
+strong multicollinearity or other numerical problems.

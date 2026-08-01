@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample forecast comparison: standard HAR-RV \citep{Corsi2009} versus HAR-RV augmented with a member of the FTEI family. Target: log 21-day forward realised volatility. Recursive expanding-window scheme with quarterly re-estimation; in-sample $2000$--$2010$, out-of-sample $2011$--$2024$. The Diebold--Mariano test uses the Harvey--Leybourne--Newbold small-sample correction; Clark--West is the one-sided nested-model variant.}
+\label{tab:oos}
+\begin{tabular}{lccc}
+\hline\hline
+Metric & S\&P 500 & NASDAQ & Dow Jones \\
+\hline
+OOS $R^2$, HAR-RV (M0, baseline) & 0.3135 & 0.3376 & 0.2910 \\
+\hline
+\multicolumn{4}{l}{\textit{Panel A: M1 = HAR-RV augmented with $\FTEIRb$ (empirical headline)}} \\
+\hline
+OOS $R^2$, HAR-RV$+$FTEI (M1) & 0.3175 & 0.3377 & 0.2920 \\
+Campbell--Thompson $\Delta R^2$ & +0.0040 & +0.0001 & +0.0010 \\
+MSFE ratio (M1$/$M0) & 0.9942 & 0.9998 & 0.9986 \\
+DM (HLN)$^{\dagger}$ & +0.67 & +0.07 & +0.33 \\
+Clark--West & +1.43 & +0.46 & +0.69 \\
+\hline
+\multicolumn{4}{l}{\textit{Panel B: M1 = HAR-RV augmented with $\FTEIM$ (canonical)}} \\
+\hline
+OOS $R^2$, HAR-RV$+$FTEI (M1) & 0.3154 & 0.3356 & 0.2934 \\
+Campbell--Thompson $\Delta R^2$ & +0.0020 & -0.0019 & +0.0024 \\
+MSFE ratio (M1$/$M0) & 0.9971 & 1.0029 & 0.9967 \\
+DM (HLN)$^{\dagger}$ & +0.37 & -0.58 & +0.72 \\
+Clark--West & +0.99 & +0.02 & +1.09 \\
+\hline
+\multicolumn{4}{l}{\textit{Panel C: M1 = HAR-RV augmented with $\FTEIRa$ (robustness)}} \\
+\hline
+OOS $R^2$, HAR-RV$+$FTEI (M1) & 0.3120 & 0.3359 & 0.2903 \\
+Campbell--Thompson $\Delta R^2$ & -0.0015 & -0.0017 & -0.0007 \\
+MSFE ratio (M1$/$M0) & 1.0021 & 1.0026 & 1.0009 \\
+DM (HLN)$^{\dagger}$ & -0.26 & -0.67 & -0.18 \\
+Clark--West & +0.36 & -0.27 & +0.23 \\
+\hline
+$n_{\text{OOS}}$ & 3501 & 3501 & 3501 \\
+\hline\hline
+\multicolumn{4}{l}{\footnotesize $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$. $\dagger$: DM two-sided; CW one-sided ($\text{alt}>\text{bench}$).}
+\end{tabular}
+\end{table}

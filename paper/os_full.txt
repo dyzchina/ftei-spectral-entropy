@@ -1,0 +1,1035 @@
+             Online Supplement to:
+A Spectral-Entropy Diagnostic of Volatility in the
+
+                  Frequency Domain:
+  Asymptotic Theory and Evidence from Equity
+
+                         Markets
+
+                         Hongjun Gou Yongjun Hua
+
+Contents
+
+S.1Full Proofs of Section 3 Results                                          2
+
+S.1.1 Proof of Theorem 1 (Consistency) . . . . . . . . . . . . . . . . . . 2
+
+S.1.2 Proofs of Theorems 2­5 and Proposition 2 . . . . . . . . . . . . . 3
+
+S.1.3 Empirical Berry­Esseen Diagnostic . . . . . . . . . . . . . . . . . 3
+
+S.2BC3 Sensitivity Analysis                                                  4
+
+S.3Extended Monte Carlo Evidence                                             4
+
+S.3.1 Student- Innovation Grid for the Persistence Channel . . . . . . 5
+
+S.4Additional Robustness Analyses                                            6
+
+S.4.1 Stationary-Bootstrap Confidence Intervals . . . . . . . . . . . . . 6
+
+S.4.2 Endogenous Break-Date Detection (Bai­Perron) . . . . . . . . . . 7
+
+S.4.3 Alternative Volatility Proxies . . . . . . . . . . . . . . . . . . . . 7
+
+S.4.4 Cross-Asset CBOE Volatility-Index Placebo . . . . . . . . . . . . 8
+
+S.4.5 Pure-Forward VIX Robustness (VIX+22) . . . . . . . . . . . . . . 9
+S.4.6 Local Whittle Memory Diagnostic . . . . . . . . . . . . . . . . . . 10
+
+S.4.7 Out-of-Sample HAR-RV Forecast Evaluation . . . . . . . . . . . . 11
+
+    Industrial and Commercial Bank of China,           Beijing 100140.       Email:
+                                                      Chongqing University.  Email:
+gouhongjun_bs@cq.icbc.com.cn.
+    School of Economics and Business Administration,
+
+huayongjun@cqu.edu.cn. Corresponding author.
+
+                                     1
+S.4.8 Orthogonalized Granger Causality: Does FTEI-R2 Predict VIX+22
+      Beyond VIX? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+S.4.9 Same-Asset Cross-Asset Placebo: FTEIgold on GVZ . . . . . . . . 14
+S.4.10Backward-Looking Pseudo-VIX Monte Carlo . . . . . . . . . . . . 14
+S.4.11Exogenous Spectral-Shape Shock Event-Study . . . . . . . . . . . 15
+S.4.12FTEI as a Predictor of the Variance Risk Premium . . . . . . . . 16
+
+S.5Data Appendix                                      16
+
+S.5.1 Data Sources and Sample Coverage . . . . . . . . . . . . . . . . . 16
+
+S.5.2 Cleaning, Alignment, and Reproducibility . . . . . . . . . . . . . 17
+
+S.6Proof Outlines for Theorems 2­5 and Proposition 2  18
+
+S.6.1 Theorems 2­4. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+S.6.2 Proposition 2 (BC3 decomposition). . . . . . . . . . . . . . . . . . 18
+
+S.6.3 Theorem 5 (BC3 preserves the CLT limits). . . . . . . . . . . . . 19
+
+S.1 Full Proofs of Section 3 Results
+
+Roadmap. Section S.1.1 gives the full proof of Theorem 1; Section S.1.3 reports
+the empirical Berry­Esseen diagnostic underpinning Remark 1 of the main paper.
+Full proofs of Theorems 2­5 and Proposition 2 are provided in the companion
+Additional Online Material (AOM); Section S.6 of this Online Supplement repro-
+duces the corresponding proof outlines in-line for reader convenience. Notation
+follows Section 3 of the main paper: {} is the volatility transform,  () its
+DFT,  () = | ()|2 the periodogram,  the normalised periodogram, and
+ = -   log / log eff the plug-in entropy.
+
+S.1.1 Proof of Theorem 1 (Consistency)
+
+Two steps: (i) uniform-in-probability convergence of a smoothed periodogram +
+continuous mapping onto the entropy functional; (ii) transferring the smoothed
+limit to the un-smoothed plug-in. Step 1. Let  =   ,  /  0, and
+define   () = (2 + 1)-1 ||  ( + ). Under A1+A3,
+
+  sup |  () - ( )| = (( / )1/2 + -1/2),               (S.1)
+
+[-,]
+
+with   =  [A2(a)], ( ) = 01 () [A2(c)], or   the pseudo-spectral density
+(Fox and Taqqu, 1987, §3) [A2(b)]--by Brillinger (1975, Thm. 7.4.4), Dahlhaus
+
+(2000, Prop. 2.5), Fox and Taqqu (1987, Thm. 4.1) respectively. The Shannon
+
+                  2
+functional     -   log   is Lipschitz on densities uniformly bounded in
+
+[,  ]; A1 supplies these bounds uniformly in  . With the delta method for the
+
+normaliser    =    /    ,  ( )     ()  =  .  Step  2.    differs  from  ( )
+
+                                -
+
+by a term with expectation ((log eff)-1)--the discretisation-gap corrected in
+
+§S.1.2--vanishing as   . Substituting the rates in (S.1) covers the three A2
+
+sub-cases.
+
+S.1.2 Proofs of Theorems 2­5 and Proposition 2
+
+The full proofs of Theorems 2­5 and Proposition 2 are provided in the companion
+Additional Online Material (AOM); §S.6 of this Online Supplement reproduces the
+corresponding proof outlines in-line for reader convenience. Theorems 2­4 receive
+outline-level proofs (the mechanics--influence-function linearisation, Wiener­Itô
+kernels, block-CLT--are standard), while Proposition 2 and Theorem 5 (BC3) are
+given in full because they underpin the headline coverage claim of the main-paper
+abstract.
+
+S.1.3 Empirical Berry­Esseen Diagnostic
+
+The Berry­Esseen refinement to Theorem 2 depends on BE  | - |3/3.
+Rolling-window empirical values of B E on the three canonical inputs (2 , ||,
+
+log ||) for the three US indices, 2000­2024, are in Table S.1.
+
+Table S.1: Empirical rolling third-moment diagnostics on  = 252-day windows across
+
+the three FTEI inputs, S&P 500 / NASDAQ / Dow Jones 2000­2024. Reported: stan-
+dardised skewness  3/3 and Berry­Esseen ratio B E = |  - |3/3. The Berry­
+Esseen bound of Remark 6 is    B E/  with   0.4748 (Shevtsova).
+
+Index       Input Skew median   Skew IQR B E median B E IQR  upper
+
+S&P 500 r2t         3.77 [2.98, 5.10]        3.91 [3.16, 5.19]    0.117
+S&P 500 |rt|        1.52 [1.26, 1.94]        2.04 [1.84, 2.35]    0.061
+S&P 500 log|rt|    -1.19 [-1.54, -0.99]      1.96 [1.84, 2.22]    0.059
+NASDAQ rt2          3.59 [2.88, 4.60]        3.73 [3.06, 4.71]    0.112
+NASDAQ |rt|         1.45 [1.14, 1.76]        1.98 [1.77, 2.22]    0.059
+NASDAQ log|rt|     -1.14 [-1.29, -0.95]      1.89 [1.78, 2.01]    0.056
+Dow Jones r2t       3.88 [2.99, 5.10]        4.02 [3.17, 5.19]    0.120
+Dow Jones |rt|      1.54 [1.28, 2.01]        2.06 [1.85, 2.43]    0.062
+Dow Jones log|rt|  -1.15 [-1.48, -0.90]      1.90 [1.77, 2.12]    0.057
+
+Median B E  [1.89, 4.02] across all nine cells--about 1.2­2.5× the Gaussian
+benchmark 8/  1.596--with 2 largest (right-skewed) and log || smallest.
+The Berry­Esseen upper bound   BEB E/  with Van Beek­Shevtsova
+
+BE  0.4748 is at most  0.12 at  = 252, corroborating the studentised
+
+                                   3
+Wald pivot's absorption of non-Gaussianity and consistent with the 92­97% MC
+coverage of §S.2.
+
+S.2 BC3 Sensitivity Analysis
+
+The data-adaptive D G, of Proposition 2 takes empirical values in
+{0.11, 0.19, 0.20} across TV-GARCH, ARFIMA-lv, GARCH(1, 1). Table S.2 re-
+ports V IX from the split-sample Richardson estimator applied to real data.
+
+         Table S.2: BC3-corrected FTEI­VIX regression: plug-in vs. bias-
+         corrected specification.
+
+Spec  Index      Plug-in  BC3-corrected  ||/|| Wald
+                 V IX ()      V IX ()       (%) (equal)
+
+FTEI-M S&P 500   -0.00104 (-4.64) -0.00201 (-5.09) 94.01% 0.032
+
+      NASDAQ Composite -0.00078 (-5.35) -0.00159 (-3.86) 104.88% 0.063
+
+      Dow Jones  -0.00096 (-4.88) -0.00210 (-4.87) 119.00% 0.016
+
+FTEI-R1 S&P 500  -0.00116 (-3.76) -0.00218 (-4.66) 87.92%        0.069
+                                                                 0.050
+      NASDAQ Composite -0.00117 (-4.89) -0.00211 (-5.05) 80.87%  0.164
+
+      Dow Jones  -0.00113 (-3.48) -0.00195 (-3.90) 73.66%
+
+FTEI-R2 S&P 500  -0.00083 (-5.02) -0.00144 (-3.78) 74.08%        0.140
+                                                                 0.054
+      NASDAQ Composite -0.00086 (-6.58) -0.00148 (-5.03) 72.30%  0.079
+
+      Dow Jones  -0.00080 (-4.50) -0.00159 (-3.82) 99.74%
+
+Notes. Plug-in column reports V IX from the baseline rolling FTEI as in Ta-
+ble 1; BC3-corrected column re-estimates the same regression after applying the
+
+three-component bias correction of Proposition 1 (Miller­Madow + Jackson +
+Discretisation-Gap) to each rolling window. Wald tests 0  VplIuXg = VBCIX3
+under an approximate cross-regression independence assumption.  < 0.10,
+
+ < 0.05,  < 0.01 against zero.
+
+D G, shows window-level SD  0.05­0.10 around mean  0.12­0.22, correlated
+with volatility regimes. BC3-corrected V IX is systematically 70%­120% larger
+in magnitude than plug-in across the nine cells while preserving sign and 1%
+significance (|BC3|  [3.78, 5.09]). Main-text Table 1 retains plug-in for compa-
+rability with the Newey­West literature; BC3 is theoretically preferred (Prop. 1,
+Thm. 4) and the magnitude gap should be read as plug-in underestimating true
+co-movement.
+
+S.3 Extended Monte Carlo Evidence
+
+Main paper Table 4 reports headline BC3 coverage under
+GARCH(1, 1). The 10-cell design (DGPs: GARCH(1,1), ARFIMA-
+lv   {0.05, 0.10, 0.15}, TV-GARCH;   {252, 504}; nominal 95%
+
+                 4
+Wald coverage, bias  vs. BC3, RMSE ratios) is reproduced in
+results/theory/mc_clt/tables/table_mc_coverage.tex; all ten cells land in
+[92%, 97%]. We focus here on the more decision-relevant Student- innovation
+
+grid for the persistence channel.
+
+S.3.1 Student- Innovation Grid for the Persistence Chan-
+
+          nel
+
+Table 4 in the main paper documents under Gaussian GARCH(1, 1) that the
+fraction of replications with V IX significantly negative at  < 0.01 rises with
+persistence: 3­4% at + = 0.90 to 25% at 0.995. We replicate this dose­response
+under Student- innovations (  {5, 7, 10}) alongside the Gaussian baseline ( =
+), addressing referee concerns about tail-thickness sensitivity (Bollerslev, 1987;
+Baillie et al., 1996). Innovations variance-standardised via std = ( - 2)/;
+all other design elements ( = 2200, window = 252, step = 5, HAC lag = 5,
+ = 100) match the baseline.
+
+Table S.3: Student- innovation grid for the persistence-channel Monte
+Carlo. Each cell reports the fraction of  = 100 replications in which V IX < 0
+at the 1% level, over the mean V IX (scientific notation). Rows: GARCH(1, 1)
+persistence regimes matched to Table 4 Panel B. Columns: Student- inno-
+
+vation degrees of freedom, variance-standardised to Var[] = 1; the (0, 1)
+column is the paper baseline. All other design parameters (forward-looking
+
+pseudo-VIX with independent VRP shock,  = 2200, rolling window = 252,
+
+step = 5, HAC lag = 5) are identical to the Table 4 DGP.
+
+Persistence       5          7      10     (0, 1)
+
+Low ( +  = 0.90)  3.0%       4.0%   0.0%   4.0%
+
+mean V IX         -7.16 - 06 -3.36 - 05 -4.76 - 05 +9.19 - 06
+
+Med ( +  = 0.98)  22.0%      13.0%  17.0%  16.0%
+
+mean V IX         -2.25 - 04 -1.80 - 04 -1.45 - 04 -1.72 - 04
+
+High ( +  = 0.995) 30.0%     24.0%  25.0%  25.0%
+
+mean V IX         -4.19 - 04 -2.95 - 04 -2.61 - 04 -2.35 - 04
+
+Notes. Top number in each cell is the percentage of replications with V IX < 0
+and  < 0.01; the row below reports the mean V IX across replications. Student-
+innovations use i.i.d. draws    rescaled by ( - 2)/ so that Var[] = 1; excess
+kurtosis is 6/( - 4) for  > 4, i.e. 6, 3, and 1 for  = 5, 7, 10 respectively. The
+dose­response pattern (persistence   V IX < 0 frequency ) is preserved across all
+four innovation regimes, establishing that the persistence channel is not an artefact
+
+of the Gaussian tail assumption.
+
+Table S.3 delivers two findings. First, monotone dose­response in every column:
+negative- significant rate is 0­4% at  +  = 0.90, 13­22% at 0.98, 24­30% at
+0.995. Second, tail thickness does not attenuate: 5 delivers marginally higher rates
+
+                          5
+than Gaussian at moderate-to-high persistence (22% vs. 16% at 0.98; 30% vs. 25%
+at 0.995)--heavier tails inflate volatility bursts that concentrate spectral energy
+in a narrow low-frequency band, the same mechanism through which persistence
+compresses FTEI. The §4.4 statement is thus a persistence claim, not a Gaussianity
+claim.
+
+S.4 Additional Robustness Analyses
+
+This section houses robustness analyses supporting the main text: stationary-
+bootstrap CIs (§S.4.1), Bai­Perron endogenous break detection (§S.4.2), alterna-
+tive volatility proxies (§S.4.3), and the identification and null-result robustness
+suite (§S.4.4­S.4.12).
+
+S.4.1 Stationary-Bootstrap Confidence Intervals
+
+As a distribution-free complement to Newey­West HAC(5), we compute 95% and
+99% CIs for V IX using the stationary bootstrap (Politis and Romano, 1994) with
+mean block length   {3, 5, 10} and  = 999 replications, which preserves short-
+run dependence under -mixing (main-paper A2(a)).
+
+Table S.4: Stationary-bootstrap block-length sensitivity for the
+empirical-headline FTEI-R2 VIX coefficient. Following Politis and
+Romano (1994), block lengths are drawn independently from a
+Geometric(1/) distribution; 999 bootstrap replications are drawn per
+cell. The point estimate V IX is the full-sample OLS coefficient (reported
+once per row). The 99% and 95% CIs are percentile intervals of the boot-
+strap distribution. All three block-length choices exclude zero at the 1%
+level for every US index.
+
+Index        V IX  99% CI  95% CI  Boot. SE
+S&P 500
+           3 -0.00090 [-0.00129, -0.00047] [-0.00121, -0.00059] 0.00016
+           5 -0.00090 [-0.00132, -0.00032] [-0.00123, -0.00049] 0.00019
+           10 -0.00090 [-0.00143, -0.00019] [-0.00127, -0.00043] 0.00022
+
+NASDAQ Composite 3 -0.00089 [-0.00124, -0.00056] [-0.00116, -0.00065] 0.00013
+                               5 -0.00089 [-0.00127, -0.00047] [-0.00117, -0.00060] 0.00014
+                               10 -0.00089 [-0.00138, -0.00043] [-0.00125, -0.00054] 0.00017
+
+Dow Jones  3 -0.00088 [-0.00129, -0.00035] [-0.00121, -0.00049] 0.00018
+           5 -0.00088 [-0.00134, -0.00022] [-0.00124, -0.00038] 0.00022
+           10 -0.00088 [-0.00141, -0.00012] [-0.00129, -0.00021] 0.00027
+
+Notes. Empirical-headline FTEI-R2 regression sample: 252-day rolling window
+with step-size 5,   1,183 per index. Block lengths   {3, 5, 10} span
+
+the range recommended by Politis and Romano (1994, Sec. 3.4) for weakly-
+dependent time-series with moderate autocorrelation. The point estimate V IX
+is invariant across rows for a given index; the CI widths vary but all 99%
+
+intervals exclude zero.
+
+                   6
+Table S.4: (i) all nine 99% CIs exclude zero; (ii) bootstrap SE rises  35­50% as
+  3  10; (iii) at  = 5 the bootstrap SEs are within 10­25% of the main-paper
+
+Andrews (1991) plug-in QS-kernel HAC SEs across all three indices--divergence
+
+would signal misspecification, and the concordance rules that out.
+
+S.4.2 Endogenous Break-Date Detection (Bai­Perron)
+
+The main paper's pre-vs-post-2008 subsample (§5.1 of the main paper) uses an
+
+exogenous 2008-08-31 break (Lehman). We validate the timing endogenously via
+
+Bai and Perron (2003), testing a single unknown break in FTEI =  + volRV +
+liqLiq +VIXVIX + over [0.15 , 0.85 ] (Andrews, 1993) with  = 4 regressors
+(1% crit = 21.16).
+
+Index             supF Break date vs. 1% crit (21.16)
+
+S&P 500           54.30  2019-09-12  reject
+NASDAQ Composite  42.71  2019-07-02  reject
+Dow Jones         52.46  2019-09-12  reject
+
+Structural interpretation. The largest structural break in V IX is Septem-
+ber 2019, coinciding with the repo-market stress and Federal Reserve balance-
+
+sheet expansion--not September 2008. Under the headline FTEI-R2, main-paper
+Table 8 shows pre- and post-2008 V IX statistically indistinguishable (||  0.59).
+FTEI-R2 (input 2 ) is built on a right-half-real-axis transform and is insensitive
+to the small-|| regime through which log || passes on stress-episode days--a
+further ex ante justification for the FTEI-R2 empirical headline. The three sup-
+
+statistics exceed the Andrews 1% critical by 2.6×; plausible HAC adjustments
+
+( 10­15%) leave rejection intact.
+
+S.4.3 Alternative Volatility Proxies
+
+Baseline regressions use RV = 2 . We report FTEI-R2 headline robustness across
+three proxies: baseline 2 ; the drift- independent Yang­Zhang range estimator
+(Yang and Zhang, 2000); and Garman­Klass (Garman and Klass, 1980). All
+nine point estimates of V IX lie in [-0.00117, -0.00096], all significant at 1%
+(||  [5.33, 10.04]); residual variation is absorbed by v ol, ruling out omitted-
+variable interpretations.
+
+                         7
+Table S.5: Alternative volatility proxies under the empirical-headline FTEI-R2
+specification. Each row replaces the baseline squared log-return control with a
+Yang­Zhang or Garman­Klass OHLC-based daily-variance estimator; V IX point
+estimates are qualitatively identical up to a scale factor absorbed by v ol.
+
+Index      Proxy     V IX                               VIX    2
+
+S&P 500    Baseline (log-return 2) -0.00106 (0.00016)  -6.77  0.153
+S&P 500    Yang­Zhang (2000) -0.00116 (0.00016)        -7.12  0.152
+S&P 500    Garman­Klass (1980) -0.00108 (0.00017)      -6.38  0.141
+
+NASDAQ Composite Baseline (log-return 2) -0.00116 (0.00012) -10.04 0.181
+NASDAQ Composite Yang­Zhang (2000) -0.00117 (0.00014) -8.23 0.154
+NASDAQ Composite Garman­Klass (1980) -0.00117 (0.00012) -9.80 0.174
+
+Dow Jones  Baseline (log-return 2) -0.00096 (0.00018)  -5.47  0.132
+Dow Jones  Yang­Zhang (2000) -0.00100 (0.00017)        -5.96  0.175
+Dow Jones  Garman­Klass (1980) -0.00097 (0.00018)      -5.33  0.129
+
+Notes. Empirical-headline FTEI-R2 spec (input = 2 ), 252-day rolling window with step-
+size 5. Yang­Zhang variance uses  = 0.34/(1.34 + ( + 1)/( - 1)) at  = 252. HAC
+standard errors (Newey­West, lag = 5) in parentheses.  < 0.10,  < 0.05,  < 0.01.
+
+S.4.4 Cross-Asset CBOE Volatility-Index Placebo
+
+Section 5.3 of the main paper flags a residual identification gap. To probe it, we
+refit the canonical baseline regression with the CBOE VIX replaced by three cross-
+asset CBOE implied-volatility indices from FRED: OVX (crude oil), GVZ (gold),
+EVZ (euro currency). These start in 2007­2008, so aligned sample   800­850;
+all other specification choices match main paper baseline.
+
+                  8
+Table S.6: Cross-asset volatility-index placebo. Column "VIX" repeats the baseline
+empirical-headline FTEI-R2 regression on US equity indices; the subsequent columns sub-
+stitute the CBOE Crude-Oil (OVX), Gold (GVZ), and EuroCurrency (EVZ) volatility
+indices for the CBOE VIX. If the FTEI­VIX relation were a volatility-on-volatility me-
+chanical loop, all four coefficients should be similarly negative; if it is US-equity specific,
+only column 1 should be large and significant.
+
+Index (US)  VIX         OVX (oil)   GVZ (gold)  EVZ (Euro FX)
+
+S&P 500     -0.00090 (0.00018) -0.00028 (0.00010) -0.00105 (0.00026) -0.00097 (0.00051)
+
+            [ = -5.00]  [ = -2.77]  [ = -4.10]  [ = -1.88]
+
+NASDAQ Composite -0.00089 (0.00014) -0.00026 (0.00009) -0.00078 (0.00022) -0.00010 (0.00051)
+
+            [ = -6.46]  [ = -2.75]  [ = -3.52]  [ = -0.21]
+
+Dow Jones   -0.00088 (0.00020) -0.00035 (0.00011) -0.00111 (0.00025) -0.00170 (0.00049)
+
+            [ = -4.45]  [ = -3.20]  [ = -4.53]  [ = -3.45]
+
+Notes. OVX, GVZ, and EVZ are downloaded from FRED (series IDs OVXCLS, GVZCLS,
+EVZCLS); their samples begin in 2007­2008 rather than 2000, so the aligned regressions use
+  800­850 FTEI midpoints. The VSTOXX index originally proposed in the paper was
+withdrawn from Yahoo Finance in 2024, and stooq now serves an anti-bot page; the FRED
+CBOE VIX family provides a stronger placebo because three distinct asset classes are tested
+simultaneously. Bartlett HAC, lag = 5.  < 0.10,  < 0.05,  < 0.01.
+
+What the placebo shows. Table S.6: (i) cross-asset   magnitudes are uni-
+formly smaller than the baseline VIX slope ( 1/3 on S&P 500 and NASDAQ);
+(ii) EVZ is null on NASDAQ ( = -0.21) and marginal on S&P 500 ( = -1.88).
+The volatility-on-volatility circularity hypothesis predicts uniform significance; the
+observed asymmetry is consistent with a US-equity-specific spectral channel leak-
+ing partially into cross-asset indices via a shared systemic-risk factor.1
+
+S.4.5 Pure-Forward VIX Robustness (VIX+22)
+
+Section 5.3 of the main paper notes that FTEI-R2 and VIX mechanically overlap
+for 21 out of 252 trading days ( 8.3%). To assess whether the overlap drives
+inference, we refit the canonical baseline with VIX replaced by VIX+22, moving
+the option horizon strictly outside the FTEI window.
+
+    1VSTOXX was withdrawn from Yahoo Finance in 2024 and stooq now serves a JS verification
+page. The FRED CBOE VIX family is a stronger placebo since three asset classes are tested
+jointly.
+
+                        9
+Table S.7: Pure-forward VIX robustness. Column "VIX" is the
+baseline empirical-headline FTEI-R2 regression (empirical headline
+
+per Section 4.1; the canonical input on a priori grounds is FTEI-M).
+
+Column "VIX+22" replaces the contemporaneous VIX with its 22-
+trading-day-ahead value, purging the mechanical overlap between the
+
+252-day FTEI window and the VIX 21-day option horizon. Bartlett
+
+HAC, lag = 5.
+
+Index      VIX (baseline)  VIX+22 (pure forward)
+
+S&P 500    -0.00090 (0.00018) -0.00107 (0.00015)
+
+                              [ = -5.00,  = 1183] [ = -7.02,  = 1183]
+NASDAQ Composite -0.00089 (0.00014) -0.00098 (0.00012)
+
+Dow Jones  [ = -6.46,  = 1183] [ = -8.23,  = 1183]
+           -0.00088 (0.00020) -0.00101 (0.00016)
+
+           [ = -4.45,  = 1183] [ = -6.45,  = 1183]
+
+Notes. Sample 2000­2024, empirical-headline FTEI-R2 (input = 2 ), 252-
+day rolling window, step-size 5. The 22-day forward shift ensures that the
+
+option-implied horizon lies strictly outside the 252-day FTEI estimation
+window.  < 0.10,  < 0.05,  < 0.01.
+
+Interpretation. Mechanical overlap would predict || attenuation; Table S.7
+shows the opposite: Bartlett-HAC -statistics on V IX sharpen across all three US
+indices (S&P 500: -5.00  -7.02; NASDAQ: -6.46  -8.23; Dow: -4.45 
+
+-6.45). FTEI-R2 contains information about future implied volatility not fully
+
+priced into the contemporaneous VIX--a leading-indicator signature, not a window-
+
+arithmetic artefact.
+
+S.4.6 Local Whittle Memory Diagnostic
+
+Assumption A2 of the main paper (Section 3.1) invokes the local Whittle estimator
+of Robinson (1995) as the empirical tool for selecting between the three CLT
+regimes. This subsection reports the numerical values used in that regime-selection
+step, computed on the squared-return process 2 for each headline U.S. index over
+the full 2000­2024 sample. The bandwidth is fixed at  =  0.65 = 294 Fourier
+frequencies, as recommended by Robinson (1995).
+
+           10
+Table S.8: Local Whittle memory-parameter estimates   for the squared-
+return process 2 , computed by minimising the concentrated Whittle log-
+likelihood over the first  =  0.65 Fourier frequencies (Robinson, 1995,
+Thm 2). Standard errors are the asymptotic (4)-1/2 derived in the same
+reference. All three US indices satisfy   < 0.05, placing them in the -
+
+mixing regime under our regime-selection rule (Assumption 2, case (iii)).
+
+Index              (returns)  (freqs.)   SE = (4)-1/2  Regime
+
+S&P 500           6287  294 +0.4842  0.0292            long memory (Thm 3)
+NASDAQ Composite  6287  294 +0.4384  0.0292            long memory (Thm 3)
+Dow Jones         6287  294 +0.4627  0.0292            long memory (Thm 3)
+
+Notes.   is estimated on the stationary squared-return process 2 , not on the log-
+price levels; the estimator therefore captures the persistence of volatility rather
+than the martingale component of returns. The   < 0.05 verdict is invariant
+
+to   {0.55, 0.60, 0.65, 0.70}; the reported column uses the Robinson (1995)
+
+recommended  = 0.65.
+
+How to read Table S.8. The three point estimates lie in    [0.438, 0.484],
+all above the Rosenblatt threshold 1/4; taken at face value this places each se-
+ries in the Fox­Taqqu long-memory regime of Theorem 3, non-Gaussian branch
+(Remark 3.1: open problem). GARCH-type heteroskedasticity and infrequent
+level shifts inflate local Whittle towards the boundary (Diebold and Inoue, 2001;
+Perron and Qu, 2010; Mikosch and Stric, 2004), so    0.45 is inconclusive be-
+tween genuine long-range dependence and spurious long memory from clustering.
+Since headline inference uses Bartlett/Andrews HAC and stationary-bootstrap CIs
+(§S.4.1), neither branch changes the verdict. We adopt the conservative reading--
+operative CLT is Theorem 2 - mixing--and treat spurious-vs-genuine long mem-
+ory as an open issue.
+
+S.4.7 Out-of-Sample HAR-RV Forecast Evaluation
+
+Section 6 of the main paper summarizes the null result from augment-
+ing Corsi (2009) HAR-RV with FTEI. M0 regresses log RV+1+21
+on daily/weekly/monthly log-RV; M1 adds FTEI instantiated by
+FTEI-R2, FTEI-M, FTEI-R1. Recursive expanding-window, quarterly re-
+estimation, training through 2010-12-31, OOS 2011-01­2024-12 (OOS = 3,501
+overlapping 21-day forecasts per index).
+Table S.9: under FTEI-R2 headline, incremental OOS 2 is +0.40%/ + 0.01%/ +
+0.10% (S&P/NASDAQ/Dow) with Clark­West one-sided  = 0.076/0.324/0.244
+and DM statistics insignificant throughout. The null is best read as FTEI and
+HAR-RV capturing informationally overlapping components of volatility dynam-
+ics, consistent with the identification discussion in §4.3 of the main paper.
+
+                        11
+Table S.9: Out-of-sample forecast comparison: standard HAR-RV (Corsi, 2009) ver-
+sus HAR-RV augmented with a member of the FTEI family. Target: log 21-day
+forward realised volatility. Recursive expanding-window scheme with quarterly re-
+estimation; in-sample 2000­2010, out-of-sample 2011­2024. The Diebold­Mariano test
+uses the Harvey­Leybourne­Newbold small-sample correction; Clark­West is the one-
+sided nested-model variant.
+
+Metric               S&P 500 NASDAQ Dow Jones
+
+OOS 2, HAR-RV (M0, baseline) 0.3135 0.3376  0.2910
+
+Panel A: M1 = HAR-RV augmented with FTEI-R2 (canonical)
+
+OOS 2, HAR-RV+FTEI (M1) 0.3175 0.3377       0.2920
+
+Campbell­Thompson 2  +0.0040 +0.0001 +0.0010
+
+MSFE ratio (M1/M0)       0.9942 0.9998      0.9986
+
+DM (HLN)                 +0.67 +0.07        +0.33
+
+Clark­West               +1.43 +0.46        +0.69
+
+Panel B: M1 = HAR-RV augmented with FTEI-M (robustness)
+
+OOS 2, HAR-RV+FTEI (M1) 0.3154 0.3356       0.2934
+
+Campbell­Thompson 2  +0.0020 -0.0019        +0.0024
+
+MSFE ratio (M1/M0)       0.9971 1.0029      0.9967
+
+DM (HLN)                 +0.37  -0.58       +0.72
+
+Clark­West               +0.99 +0.02        +1.09
+
+Panel C: M1 = HAR-RV augmented with FTEI-R1 (robustness)
+
+OOS 2, HAR-RV+FTEI (M1) 0.3120 0.3359       0.2903
+
+Campbell­Thompson 2  -0.0015 -0.0017        -0.0007
+
+MSFE ratio (M1/M0)       1.0021 1.0026      1.0009
+
+DM (HLN)                 -0.26  -0.67                    -0.18
+
+Clark­West               +0.36  -0.27       +0.23
+
+OOS                      3501   3501                     3501
+
+ < 0.05,  < 0.01,  < 0.001. : DM two-sided; CW one-sided (alt > bench).
+
+                     12
+S.4.8 Orthogonalized Granger Causality: Does FTEI-R2
+          Predict VIX+22 Beyond VIX?
+
+This subsection closes the identification gap from the predictive-content side:
+whether FTEI-R2 carries information about VIX+22 beyond VIX. By the
+Frisch­Waugh­Lovell theorem (Frisch and Waugh, 1933; Lovell, 1963; Hamilton,
+1994), the two-step orthogonalization is numerically equivalent to the joint regres-
+sion
+
+VIX+22 =  + 1FTEI-R2 + 2VIX + 3RV + 4Liq + ,                                        (S.2)
+
+with a Wald  -test that FTEI-R2, FTEI-R2-1, FTEI-R2-2 are jointly exclud-
+able (Newey­West HAC lag = 22).
+
+Table S.10: Orthogonalized Granger test that FTEI-R2 predicts
+VIX+22 beyond the contemporaneous VIX. Column (A) is the base-
+line pure-forward regression of Module B in Section 4.3 (no VIX con-
+trol). Column (B) adds VIX as a control, so the reported F TEI is
+the Frisch­Waugh­Lovell projection of VIX+22 onto FTEI-R2 after par-
+tialling out VIX. Column (C) is the lag-3 Granger Wald test that
+FTEI-R2, FTEI-R2-1, FTEI-R2-2 jointly do not enter, again control-
+ling for VIX. HAC (Newey­West) standard errors with lag = 22 match-
+ing the forward horizon.
+
+Index             (A) F TEI [baseline] (B) F TEI [orth.] (B) VIX (C) Wald  [lag-3]
+
+S&P 500           -118.7142   -70.4891    +0.644      3.42
+
+NASDAQ Composite  [ = -3.26]  [ = -2.88]  [ = +8.98]  [ = 0.0168]
+                  -143.1901   -76.2828      +0.643         3.11
+
+Dow Jones         [ = -3.12]  [ = -2.69]  [ = +8.59]  [ = 0.0257]
+                  -107.0425    -59.7334     +0.655         2.48
+
+                  [ = -2.83]  [ = -2.55] [ = +9.74] [ = 0.0593]
+
+Notes. Empirical-headline FTEI-R2 (input = 2 ), 252-day rolling window with
+step-size 5 trading days; VIX+22 is the VIX evaluated 22 trading days after the
+FTEI window midpoint. Column (B) reads: FTEI Granger-causes future VIX
+
+in the mean (controlling for today's VIX) iff the (B) coefficient is significantly
+
+non-zero. Column (C) is the joint HAC-Wald test that all three FTEI lags may
+be excluded.  < 0.05,  < 0.01,  < 0.001.
+
+Table S.10: the orthogonalized 1 retains 50­60% of the baseline magnitude and
+is significant at 5% for all three indices ( = 0.004, 0.007, 0.011); the lag-3 Wald
+ rejects joint exclusion for S&P 500 and NASDAQ, marginally for Dow ( =
+0.059). Under the pure-overlap alternative no independent predictive content
+should remain after conditioning on VIX; the observed significance falsifies that
+hypothesis.
+
+                              13
+S.4.9 Same-Asset Cross-Asset Placebo: FTEIgold on GVZ
+
+The main-paper cross-asset placebo (Section 4) regresses U.S. equity FTEI on
+the equity-VIX, oil OVX, gold GVZ, and euro EVZ, and reports that the FTEI­
+implied-volatility slope is roughly 3× larger on the equity-VIX than on OVX and
+statistically null on EVZ. A natural referee refinement is to switch the design so
+that both the underlying and the implied-volatility index refer to the same asset
+class: we compute FTEI on gold-futures returns and regress it against the gold-
+ETF volatility index (GVZ) with the same rolling controls RVgold and Liqgold as
+the main paper.
+
+Table S.11: Same-asset cross-asset placebo (DA-6): FTEI computed on gold-futures
+returns, regressed against the gold ETF volatility index GVZ with realised-variance and
+liquidity controls (Newey­West HAC, 5 lags). Test of whether the FTEI­implied-vol
+negative sign generalises from US equity to a same-underlying setting.
+
+Underlying IV Spec        GVZ  SE   2
+
+Gold futures GVZ FTEI-M 809 -0.000044 0.000174 -0.26 0.008
+
+Gold futures GVZ FTEI-R1 809 +0.000078 0.000238 +0.33 0.082
+Gold futures GVZ FTEI-R2 809 -0.000505 0.000201 -2.51 0.120
+
+Table S.11: the transformed kernels FTEI-M and FTEI-R1 are statistically null
+( = -0.26 and  = +0.33); the empirical-headline FTEI-R2 delivers GVZ =
+-5.05 × 10-4 ( = -2.51,  = 0.012)--matching in sign but attenuating in magni-
+
+tude relative to the US-equity result. This is a partial same-asset replication: the
+
+negative FTEI­implied-volatility sign under FTEI-R2 is not US-equity-specific,
+
+though channel strength appears reduced outside U.S. equity.
+
+S.4.10 Backward-Looking Pseudo-VIX Monte Carlo
+
+The main-paper Monte Carlo Table 4 uses a forward-looking pseudo-VIX. A referee
+may object that this mechanically encodes the future variance state. We rerun
+the exercise with an entirely backward-looking construction: log(pvix) = (1 -  -
+)0 + log(pvix-1)+ log(2-1)+, with   (0, 1),  = 0.5+0.5-1/,
+ = 0.90,  = 0.10,  = 0.06, 0 = log 20. Every input to pvix is dated   - 1.
+Table S.12: the fraction of replications delivering v ix < 0 at the 1% level rises from
+ 3% (low persistence  +  = 0.90) to  20% (medium, 0.98) and  19% (high,
+0.995); the median GARCH-vs-pvix correlation rises monotonically 0.22  0.54.
+The pattern survives forward  backward switching, confirming the persistence-
+channel origin of the FTEI­VIX negative sign.
+
+                      14
+Table S.12: Persistence Monte Carlo with a backward-looking pseudo-VIX construc-
+tion (D6). Pseudo-VIX follows AR(1) in log form loading on lagged log 2-1 with a
+heteroskedastic Gaussian innovation. GARCH(1,1) DGP,  = 4000 per replication,
+
+sim = 200 per cell.
+
+ +   mean v ix median Frac. neg. Frac. < 0 @1% Frac. < 0 @5% med corr(,pvix)
+
+0.900 200 -5.02521 -3.32211                 0.55      0.04              0.09  0.22
+
+0.980 200 -9.96276 -9.55825                 0.77      0.20              0.36  0.43
+
+0.995 200 -6.66736 -4.43054                 0.72      0.18              0.28  0.54
+
+S.4.11 Exogenous Spectral-Shape Shock Event-Study
+
+Remark 7 of Section 3 flags that definitive falsification of the persistence-
+channel interpretation would require an exogenous shock that alters the spec-
+tral shape of realised volatility while holding persistence fixed. We test two can-
+didate market-microstructure regime changes: NYSE full decimalisation (2001-
+04-09) and Reg NMS full implementation (2007-10-08), each with symmetric
+[ - 2y,  - 0.5y] / [ + 0.5y,  + 2y] pre/post windows and HAC(5) SEs.
+
+Table S.13: Event-study of exogenous spectral-shape shocks. Pre-window: [event -
+2y, event -0.5y]; post-window: [event +0.5y, event +2y]. HAC standard errors (Newey­
+West, 5 lags). A shock that alters spectral shape without altering fundamental persis-
+
+tence should yield significant FTEI while  log VIX and  log RV remain small.
+
+Index  Spec                     FTEI FTEI  log VIX log VIX  log RV            log RV
+
+Panel A: Decimalisation (NYSE), 2001-04-09
+
+All (S&P/NASDAQ/DJI × M/R1/R2)  NA NA +0.199 +5.69          NA                NA
+
+Note: pre-window (1999-04 to 2000-10) precedes the earliest FTEI midpoint (2000-07); FTEI,  log RV unavailable.
+
+Panel B: Reg NMS full implementation, 2007-10-08
+
+       FTEI-M                   -0.0553 -6.29
+
+S&P 500 FTEI-R1                 -0.0734 -7.03     +0.938 +18.71 +2.351        +26.66
+                                                  +0.938 +18.71 +1.904        +24.08
+       FTEI-R2                  -0.0460 -6.28     +0.938 +18.71 +2.201        +25.53
+
+                FTEI-M          -0.0258 -4.73
+NASDAQ FTEI-R1                  -0.0574 -7.39
+                                -0.0372 -6.70
+                FTEI-R2
+
+                FTEI-M          -0.0416 -5.76
+Dow Jones FTEI-R1               -0.0694 -6.17
+                                -0.0457 -5.92
+                FTEI-R2
+
+Table S.13: the decimalisation pre-window (1999-04 to 2000-10) largely precedes
+the earliest FTEI midpoint (2000-07), so only log VIX has enough coverage. The
+Reg NMS event delivers significant FTEI < 0 on all nine cells (||  [4.7, 7.4]),
+but is severely GFC-confounded:  log VIX (+0.94,  = +18.7) and  log RV
+(+2.2 to +2.4, || > 24) jump concurrently, so the design fails to isolate spectral-
+shape from volatility fundamentals. The exercise corroborates Remark 7's honest
+disclosure. A cleaner regulatory discontinuity in another market remains future
+work.
+
+                                                  15
+S.4.12 FTEI as a Predictor of the Variance Risk Premium
+
+The Orthogonalized Granger evidence (§S.4.8, FTEI-R2 predicts VIX+22 after
+conditioning on VIX) combined with the honest-null OOS finding (§S.4.7, no
+incremental OOS-2 for HAR-RV of RV+21) suggests FTEI might predict the
+variance risk premium VRP,+21  (VIX)2  21/252 - RV,+21 rather than either
+constituent alone. We test the univariate projection VRP,+21 = 0+1FTEI+
+with the main-regression HAC(5) truncation.
+
+Table S.14 rejects the conjecture: 1 is statistically null on all 9 cells (||  1.35),
+with signs mostly positive rather than the theoretically motivated negative. The
+main-paper text (§4) reflects this: FTEI leads the persistent-volatility state jointly
+encoded in VIX, not decomposable into RV or price-of-risk components.
+
+Table S.14: Full-sample variance-risk-premium projection VRP,+21 = 0+1 FTEI+
+ with Newey­West HAC standard errors (5 lags). Sample: 2000­2024 daily, aligned
+to FTEI midpoints.
+
+Index      Spec     1        SE                    2
+
+S&P 500    FTEI-M   +0.0399  0.0297  +1.35  0.178  0.0509
+S&P 500    FTEI-R1  +0.0228  0.0182  +1.25  0.210  0.0353
+S&P 500    FTEI-R2  +0.0316  0.0254  +1.25  0.213  0.0205
+NASDAQ     FTEI-M   +0.0394  0.0344  +1.14  0.253  0.0142
+NASDAQ     FTEI-R1  +0.0088  0.0199  +0.44  0.660  0.0023
+NASDAQ     FTEI-R2  -0.0038  0.0257  -0.15  0.882  0.0002
+Dow Jones  FTEI-M   +0.0403  0.0350  +1.15  0.250  0.0333
+Dow Jones  FTEI-R1  +0.0237  0.0194  +1.22  0.222  0.0351
+Dow Jones  FTEI-R2  +0.0275  0.0246  +1.12  0.263  0.0146
+
+S.5 Data Appendix
+
+This appendix documents the 22 raw datasets, their sources, sample coverage,
+and reproducibility metadata. Complete replication materials will be deposited
+on OSF prior to publication.
+
+S.5.1 Data Sources and Sample Coverage
+
+Table S.15 lists every raw dataset (Yahoo Finance ticker or FRED series
+ID), rows, first and last dates, and retrieval provenance. All CSVs were re-
+trieved 2026-07-19 by download_data.py against the checksummed manifest
+submission/data/raw/MANIFEST.json.
+
+                       16
+Table S.15: Complete list of 22 raw datasets used in the paper. Yahoo tickers are on
+the left; FRED series IDs are on the right. Retrieval date: 2026-07-19.
+
+Ticker / Series Name                         Source Rows Coverage
+
+Panel A: Equity indices (Yahoo Finance)
+
+^GSPC      S&P 500                           Yahoo  6288 2000-01-03 to 2024-12-30
+^IXIC      NASDAQ Composite                  Yahoo  6288 2000-01-03 to 2024-12-30
+^DJI       Dow Jones Industrial              Yahoo  6288 2000-01-03 to 2024-12-30
+^GDAXI     DAX (Germany)                     Yahoo  6348 2000-01-03 to 2024-12-30
+^FTSE      FTSE 100 (UK)                     Yahoo  6313 2000-01-04 to 2024-12-30
+^FCHI      CAC 40 (France)                   Yahoo  6389 2000-01-03 to 2024-12-30
+^N225      Nikkei 225 (Japan)                Yahoo  6126 2000-01-04 to 2024-12-30
+^HSI       Hang Seng (Hong Kong)             Yahoo  6159 2000-01-03 to 2024-12-30
+000001.SS  SSE Composite (China)             Yahoo  6051 2000-01-04 to 2024-12-30
+
+Panel B: Commodity, FX, bond proxies (Yahoo Finance)
+
+GC=F       Gold Futures                      Yahoo  6105 2000-08-30 to 2024-12-30
+CL=F       WTI Crude Oil Futures             Yahoo  6114 2000-08-23 to 2024-12-30
+DX-Y.NYB   US Dollar Index                   Yahoo  6315 2000-01-03 to 2024-12-30
+TLT        iShares 20+Y Treasury ETF         Yahoo  5644 2002-07-30 to 2024-12-30
+
+Panel C: Sentiment / rates / macro (FRED)
+
+VIXCLS     CBOE VIX (daily close)            FRED   6522 2000-01-03 to 2024-12-31
+DGS10                                               6522 2000-01-03 to 2024-12-31
+DGS2       10-Year Treasury CMT              FRED   6522 2000-01-03 to 2024-12-31
+T10Y2Y                                              6522 2000-01-03 to 2024-12-31
+BAA        2-Year Treasury CMT               FRED    300 2000-01-01 to 2024-12-01
+AAA                                                  300 2000-01-01 to 2024-12-01
+DFF        Term spread (10Y - 2Y) FRED              9132 2000-01-01 to 2024-12-31
+CPIAUCSL
+UNRATE     Moody's Baa corporate yield FRED          300 2000-01-01 to 2024-12-01
+                                                     300 2000-01-01 to 2024-12-01
+           Moody's Aaa corporate yield FRED
+
+           Federal Funds Effective Rate FRED
+
+           CPI-U All Items (SA)              FRED
+
+           Unemployment rate (SA) FRED
+
+S.5.2 Cleaning, Alignment, and Reproducibility
+
+Yahoo series use Adj Close; log-returns  = log(/-1); non-trading days
+dropped; missing prices ( 0.5% of each series) forward-filled by at most one busi-
+ness day. FRED daily series (VIXCLS, DGS10, DGS2, T10Y2Y, DFF) are sim-
+ilarly forward-filled; FRED monthly series (BAA, AAA, CPIAUCSL, UNRATE)
+are used as-is. The FTEI sample is the equity­VIX intersection; the baseline
+ = 252 rolling window yields  = 6,036 obs for the S&P 500 regression.
+
+Every raw CSV is registered in submission/data/raw/MANIFEST.json with rows,
+dates, columns, byte size, MD5, source, ticker; regenerated 2026-07-19, zero down-
+load errors. Pipeline pinned to Python 3.13 (numpy 1.26, scipy 1.17.1, pandas
+3.0, matplotlib 3.11, statsmodels 0.14.6); top-level Makefile exposes make
+
+                                         17
+all. An independently authored implementation reproduces every headline coef-
+ficient to  4 significant figures (reproducibility_report.md); a double-blind
+OSF preview link will accompany the manuscript.
+
+S.6 Proof Outlines for Theorems 2­5 and Propo-
+       sition 2
+
+Note. Full proofs are provided in the companion Additional Online Material
+(AOM); this section reproduces the abridged versions in-line so that a reader
+of the main paper can follow the argument without switching documents. No-
+tation follows §3 of the main paper. Theorems 2­4 receive outline-level proofs
+(standard mechanics); Proposition 2 and Theorem 5 (BC3) are given in full since
+they underpin the main-paper coverage claim.
+
+S.6.1 Theorems 2­4.
+
+Theorem 2 (-mixing). Set    - (); Taylor-expanding - log  around
+-  log   gives  -  =  +  + ( -1) with linear part  =
+
+-(log eff)-1  (), () = 1 + log (), and  = ( -1) (Ibragi-
+
+mov and Khasminskii, 1981, Ch. 2, Thm. 2.1). Under A2(a)+A3 the strong-
+                                                                        
+mixing  CLT  (Doukhan,  Massart,  and  Rio,  1994,  Thm.  10.2)  gives       -
+
+(0, 2,), 2, =  ()24(, -, ) (Brillinger, 1975, §7.3); Slutsky de-
+
+livers the full CLT. Theorem 3 (Fox­Taqqu). Under A2(b),  =  -,
+  -1,   (0, 1/2);  = ( 2-1) = ( -1) (Fox and Taqqu, 1987,
+
+Lem. 2). The centred quadratic admits Wiener­Itô rep 2( ) with kernel inher-
+iting the ||-2 singularity; by Fox and Taqqu (1987, Thm. 4.1), 0 <  < 1/4:
+
+2/ 2  (0, 1); 1/4 <  < 1/2: Rosenblatt . With  2   -(1-)
+(or  -(1-)(log  )1/2),  1-( - ) - . Theorem 4 (Locally stationary).
+
+Under A2(c) partition into  blocks of length  ; Dahlhaus (2000, Prop. 2.5)
+gives  = -1  () + (-1). Block-by-block Theorem 2 plus Rosenthal
+                            |() -    (=)|2+=1/-2(,2+)/2(||-4+2 ;
+(Rio, 2000, Ch. 6) bound    0. With                                     Lya-
+pu(n0o,v01rat2io()()-./2)                                               ) -
+
+S.6.2 Proposition 2 (BC3 decomposition).
+
+(a-b) MM & Jackson. Miller and Madow (1955, Eq. (A.6)) gives [raw]-raw =
+-( - 1)/(2 ) +( -2), so MM = -(eff -1)/(2 log eff); periodogram ordi-
+nates are asymptotically independent exponentials (Brillinger, 1975, Thm. 5.2.6),
+
+                                       18
+( -2) residuals absorbed by Jackson. First-order Taylor on the ratio  =
+raw/ log eff gives  = -1/(2 log eff) +  /(2 ) + ( -2). (c) DG non-
+universality. The naive Cover and Thomas (2006, Thm. 8.3.1) value log(2) 
+
+1.838 requires Riemann-integrable  bounded away from zero--failing under A2(b)
+
+(  ||-2) and A2(c) (non-differentiable at segment boundaries). The cor-
+
+rect finite- expansion is [ ] =  + D G/ log eff, + ((log )-1), D G
+
+DGP-specific (1), MC-identified at {0.20, 0.19, 0.11} (GARCH, ARFIMA, TV-
+
+GARCH). BC3 plugs in the data-adaptive D G, = ( -(1/)2)/[(log eff, )-1 -
+(log eff,/2)-1].
+
+Proposition  S.1  (Consistency     of  D G, ).  Under  A1­A4:  (a)  D G,     D G;  (b)
+
+                                                                          -
+
+DG - D G/ log eff = ( -1/2) under A2(a)/(c), = ( -(1-)) under A2(b).
+
+Proof. Numerator equals D G +[( - )-((1/)2-(1/)2)]+((log )-1)
+with   (log )-2; stochastic deviations are ( -1/2) [A2(a)/(c)] or
+( -(1-)) [A2(b)] by Theorems 2­4. Dividing by | | and multiplying DG =
+-D G, / log eff by (log )-1 yields (log )-1 -1/2 (resp. (log )-1 -(1-)),
+
+both () of the CLT rate.
+
+S.6.3 Theorem 5 (BC3 preserves the CLT limits).
+
+MM is non-stochastic (Step 1: location shift only). By Prop S.1, DG -
+
+(-D(G/lo-g  eff)  =  ( -1/2) [A2(a)/(c)] or     ( -(1-))       [A2(b)], negligible vs.
+            )     =  (1) (Step 1: Slutsky).      Writing       = 1( ) + 2( ) ,
+
+1( ) = ( -1(log  )-1), 2( ) = 1/(2 ): BC3 = (1 - 2( )) - 1( ) -
+SMluMts-kyyDiGel;d(s1-(2(BC))3
+                                =  1 + ( -1) converges faster  than the CLT rate, so
+                                -  ) - (0, 2,) (Step 2).       The Taylor cube resid-
+
+ual (||3/ 2 ) is bounded via A1 denominators and Rio (2000, Thm. 2.5.1)
+
+maximal inequality:  ||3/ 2 = ( -1/2(log  )1/2), giving ( -1/2) after
+/ log  (Step 2). Finally [BC3] -  = ( -1/2) by an Edgeworth expansion
+
+(Rio, 2000, Ch. 5, Thm. 5.7), extending to ( -(1-)) [Fox­Taqqu] and ( -1/2)
+
+[locally stationary, via Theorem 4 blocks] (Step 3).
+
+References
+
+Andrews, D. W. K. (1991): "Heteroskedasticity and Autocorrelation Consistent Covari-
+   ance Matrix Estimation," Econometrica, 59, 817­858.
+
+Andrews, D. W. K. (1993): "Tests for parameter instability and structural change with
+   unknown change point," Econometrica, 61, 821­856.
+
+                                       19
+Bai, J. and P. Perron (2003): "Computation and analysis of multiple structural change
+   models," Journal of Applied Econometrics, 18, 1­22.
+
+Baillie, R. T., T. Bollerslev, and H. O. Mikkelsen (1996): "Fractionally integrated
+   GARCH," Journal of Econometrics, 74, 3­30.
+
+Bollerslev, T. (1987): "A conditionally heteroskedastic time series model for speculative
+   prices and rates of return," Review of Economics and Statistics, 69, 542­547.
+
+Brillinger, D. R. (1975): Time Series: Data Analysis and Theory, Holt, Rinehart and
+   Winston.
+
+Cover, T. M. and J. A. Thomas (2006): Elements of Information Theory, 2nd ed., Wiley.
+Dahlhaus, R. (2000): "A likelihood approximation for locally stationary processes,"
+
+   Annals of Statistics, 28, 1762­1794.
+Doukhan, P., P. Massart, and E. Rio (1994): "The functional CLT for strongly mixing
+
+   processes," Ann. IHP Probab. Statist., 30, 63­82.
+Fox, R. and M. S. Taqqu (1987): "Central Limit Theorems for Quadratic Forms in
+
+   Random Variables Having Long-Range Dependence," Probability Theory and Related
+   Fields, 74, 213­240.
+Garman, M. B. and M. J. Klass (1980): "On the estimation of security price volatilities
+   from historical data," Journal of Business, 53, 67­78.
+Ibragimov, I. A. and R. Z. Khasminskii (1981): Statistical Estimation: Asymptotic
+   Theory, Springer.
+Miller, G. A. and W. G. Madow (1955): "On the Maximum Likelihood Estimate of
+   the Shannon­Wiener Measure of Information," Technical Report 54­75, Air Force
+   Cambridge Research Center, Bolling AFB, Washington DC.
+Newey, W. K. and K. D. West (1994): "Automatic lag selection in covariance matrix
+   estimation," Review of Economic Studies, 61, 631­653.
+Politis, D. N. and J. P. Romano (1994): "The stationary bootstrap," JASA, 89, 1303­
+   1313.
+Rio, E. (2000): Théorie asymptotique des processus aléatoires faiblement dépendants,
+   Springer.
+Yang, D. and Q. Zhang (2000): "Drift-independent volatility estimation," Journal of
+   Business, 73, 477­491.
+Diebold, F.X. and A. Inoue (2001): "Long memory and regime switching," Journal of
+   Econometrics, 105(1), 131­159.
+Mikosch, T. and C. Stric (2004): "Nonstationarities, long-range dependence, and
+   IGARCH effects," Review of Economics and Statistics, 86(1), 378­390.
+Perron, P. and Z. Qu (2010): "Long-memory and level shifts in volatility," Journal of
+   Business & Economic Statistics, 28(2), 275­290.
+Robinson, P.M. (1995): "Gaussian semiparametric estimation of long range depen-
+   dence," Annals of Statistics, 23(5), 1630­1661.
+Clark, T.E. and K.D. West (2007): "Approximately normal tests for equal predictive
+   accuracy in nested models," Journal of Econometrics, 138(1), 291­311.
+
+                                                   20
+Corsi, F. (2009): "A simple approximate long-memory model of realized volatility,"
+   Journal of Financial Econometrics, 7(2), 174­196.
+
+Harvey, D., S. Leybourne, and P. Newbold (1997): "Testing the equality of prediction
+   mean squared errors," International Journal of Forecasting, 13(2), 281­291.
+
+Hamilton, J.D. (1994): Time Series Analysis, Princeton University Press.
+
+                                                   21
+

@@ -1,0 +1,8 @@
+yfinance>=0.2.40
+pandas>=2.2
+numpy>=1.26
+requests>=2.32
+python-dotenv>=1.0
+pandas-datareader>=0.10
+fredapi>=0.5
+tqdm>=4.66

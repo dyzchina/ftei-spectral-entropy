@@ -1,0 +1,40 @@
+   A Spectral-Entropy Diagnostic of
+  Volatility in the Frequency Domain:
+ Asymptotic Theory and Evidence from
+             Equity Markets
+
+                        Hongjun Gou∗              Yongjun Hua†
+
+                                          2026
+
+
+                                       Abstract
+
+      We develop asymptotic theory for a Shannon-entropy functional of the peri-
+      odogram of a nonlinear return transform, establishing consistency and cen-
+      tral limit theorems under strong mixing, Fox–Taqqu long memory (Gaus-
+      sian regime), and Dahlhaus local stationarity, complemented by a Berry–
+      Esseen refinement and a three-term bias correction that attains nominal
+      Monte Carlo Wald coverage. An invariance argument rules out standard-
+      ized returns and identifies log-volatility as the canonical input, parallel-
+      ing EGARCH and HAR-log-RV. Applied to a quarter-century of daily
+      US equity data, the diagnostic exhibits a robust conditional negative co-
+      movement with the VIX—preserved under alternative volatility proxies,
+      cross-asset placebos, a pure-forward horizon test, and the 2019 endoge-
+      nous break—with Monte Carlo tracing the sign to volatility persistence;
+      augmenting HAR-RV delivers no out-of-sample gain. The FTEI is thus
+      a real-time diagnostic of spectral concentration complementing level-based
+      forecasters.
+
+      Keywords: Spectral entropy; frequency-domain inference; volatility diag-
+      nostics; long memory; local stationarity.
+  ∗
+     Industrial and Commercial Bank of China, Beijing 100140, China.                Email:
+gouhongjun_bs@cq.icbc.com.cn.
+   †
+     Corresponding author. School of Economics and Business Administration, Chongqing Uni-
+versity, Chongqing 400044, China. Email: huayongjun@cqu.edu.cn.
+
+
+                                            1
+

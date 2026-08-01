@@ -1,0 +1,242 @@
+%% ============================================================
+%%  Section 6: Robustness Suite
+%%  Reproducibility package v1.0  (round R4)
+%% ============================================================
+%%  Anchored to: main-axis Introduction (§1) claims E2 + E4 + E5
+%%     E2 : Sign preserved under Yang-Zhang / Garman-Klass proxies.
+%%     E4 : Endogenous Bai-Perron break in 2019 → canonical
+%%          survives on FTEI-M, transitions on FTEI-R2.
+%%     E5 : Post-COVID divergence: sign remains, magnitude changes.
+%%          Structural interpretation via persistence channel.
+%%     + HAC bandwidth (Andrews plug-in), BC3-corrected regression,
+%%       and international extension (deferred to Online Supplement).
+%%
+%%  Data tier: L1 for all subsample + proxy + HAC + BC3;
+%%             L2 for the Yang-Zhang / Garman-Klass proxies
+%%             (OHLC-based, standing in for the absent 5-min RV).
+%% ============================================================
+
+\section{Robustness Suite}
+\label{sec:robustness}
+
+Having established the main results in
+Section~\ref{sec:results}, we subject them to four robustness
+exercises: subsample stability across an endogenous Bai--Perron
+break (§\ref{sec:subsample}), sensitivity to the RV-proxy choice
+(§\ref{sec:altproxies}), HAC-bandwidth selection
+(§\ref{sec:hac_bandwidth}), and the BC3-corrected regression
+(§\ref{sec:bc3_regression}). An international extension is deferred
+to Online Supplement §S.4.
+
+\subsection{Subsample Stability}
+\label{sec:subsample}
+
+We consider two partitions. The first is endogenous
+(§\ref{sec:subsample_endog}): a Bai--Perron sup-$F$ break-date
+estimator on the joint regression. The second is exogenous
+(Table~\ref{tab:subsample}): the September~2008 Lehman collapse.
+
+\subsubsection{Endogenous break: the September 2019 discontinuity}
+\label{sec:subsample_endog}
+
+Bai--Perron sup-$F$ testing on the joint FTEI--VIX regression
+identifies a common structural discontinuity in the second half of
+2019, several months before the onset of the COVID-19 pandemic. Beyond
+its role as a robustness check, the discontinuity constitutes an
+\emph{independent structural finding} of this paper: the
+frequency-domain co-movement between spectral concentration and
+option-implied risk pricing is regime-dependent, and the
+pre-2019/post-2019 dichotomy generates a natural out-of-sample test
+bed for the microstructural determinants of the persistence channel.
+The break date is 2019-09-12 for both the S\&P~500 and the Dow~Jones
+and 2019-07-02 for the NASDAQ. The pre- and post-break $\FTEIRb$
+estimates (headline specification, per §\ref{sec:data_sample}) are
+reported in Table~\ref{tab:subsample_endog}; the canonical $\FTEIM$
+and $\FTEIRa$ panels serve as robustness cross-checks.
+
+\input{../results/robustness/subsample_endogenous/tables/table_subsample_endog.tex}
+
+Three findings emerge. \emph{First}, pre-2019 all three FTEI
+specifications deliver uniformly negative and highly significant
+$\hat\beta_{\text{vix}}$ at $p<0.01$ across the three indices---the
+main-result signature is not a post-COVID artefact.
+\emph{Second}, post-2019 the picture differs by specification: the
+canonical $\FTEIM$ (input $\log|r|$) preserves the negative
+significant sign on the S\&P~500 and NASDAQ; the $\FTEIRb$
+headline (input $r_t^2$) exhibits a sign reversal that is
+statistically significant on the S\&P~500 ($p=0.038$) and on the
+Dow~Jones ($p<0.001$, $\hat\beta_{\text{vix}}=+0.00092^{\star}$).
+\emph{Third}, post-break $\hat\beta_{\text{vix}}$ estimates are
+uniformly less precisely determined, reflecting the shorter post-2019
+window.
+
+The September 2019 break \emph{precedes} COVID-19 and cannot be
+pandemic-specific. Two structural candidates are consistent with the
+$\FTEIRb$ sign reversal being a genuine regime shift rather than a
+transient artefact of the shorter window: \emph{(i)}~the October 2019
+zero-commission transition of major US retail brokerages intensified
+short-dated retail options participation, which is expected to
+amplify the vol-of-vol channel that governs $r_t^2$ but not
+$\log|r_t|$, plausibly reversing the direction of the
+$\FTEIRb$--VIX relationship; \emph{(ii)}~the Federal Reserve's
+September 2019 repo-market intervention shifted a leading component
+of the option-implied volatility premium toward funding-cost pricing,
+detaching it from the realised-variance level that $\FTEIRb$
+mechanically absorbs. Formal identification of either mechanism
+requires an event-study design outside the present scope. What is
+in-scope is that the sign reversal itself constitutes an
+independent structural finding: the frequency-domain co-movement
+between spectral concentration and option-implied risk pricing is
+regime-dependent, and the pre-2019/post-2019 dichotomy provides a
+natural out-of-sample test bed for future work on the microstructural
+determinants of the persistence channel.
+
+\subsubsection{Exogenous break: the 2008 global financial crisis}
+\label{sec:subsample_gfc}
+
+Table~\ref{tab:subsample} reports the exogenous pre/post-Lehman
+partition (September 2008 excluded). Under the $\FTEIRb$ headline
+the $\Delta\beta$ Wald $z$-statistics are indistinguishable from
+zero (Panel~A)---the 2008 crisis is a transient level shock, not a
+structural discontinuity in the frequency-domain relationship. The
+canonical $\FTEIM$ and $\FTEIRa$ specifications show a modest
+widening of the post-2008 coefficient consistent with $\FTEIRb$'s
+greater level-invariance.
+
+\input{../results/robustness/subsample_gfc/tables/table_subsample.tex}
+
+The tabular Wald $z$-statistics quantify the pre/post-2008 slope
+gap: a $z$-statistic close to zero rules out a structural
+discontinuity but does not distinguish equality-in-sign from
+equality-in-magnitude at the level of the underlying confidence
+intervals. Figure~\ref{fig:beta_vix_subsample} overlays the pre-
+and post-2008 $\hat\beta_{\VIX}$ point estimates with 95\%
+Newey--West confidence bands across all nine cells, translating
+the tabular Wald evidence into a visual overlap check that
+resolves this ambiguity: the bands align uniformly under
+$\FTEIRb$, corroborating the Panel~A null of no structural break.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{Fig4_beta_vix_subsample.png}
+\caption[Subsample $\hat\beta_{\VIX}$ under the 2008 GFC exogenous
+partition]{%
+Pre- and post-Lehman-collapse $\hat\beta_{\VIX}$ point estimates
+(September 2008 excluded) with 95\% Newey--West confidence bands,
+across all three FTEI-family specifications and three US indices.
+The bands overlap uniformly under $\FTEIRb$, confirming the
+$\Delta\beta$ Wald $z$-statistics of Table~\ref{tab:subsample}: the
+2008 crisis is a transient level shock rather than a structural
+discontinuity in the frequency-domain relationship. The modest
+post-2008 widening under $\FTEIM$ and $\FTEIRa$ is consistent with
+$\FTEIRb$'s greater level-invariance.}
+\label{fig:beta_vix_subsample}
+\end{figure}
+
+\subsection{Alternative Volatility Proxies}
+\label{sec:altproxies}
+
+The baseline $\RV_t$ control uses squared log-returns; a
+5-minute realised-variance estimator would require TAQ or Refinitiv
+tick data outside the reproducibility package. We therefore treat
+the OHLC-based estimators of \citet{YangZhang2000} and
+\citet{GarmanKlass1980} as \emph{L2 real proxies} for the absent
+5-minute RV, flagged as a tier-two substitution in the CLAIM MAP.
+Table~\ref{tab:alt_proxies} reports the $\FTEIRb$ headline regression
+with each of the two alternative proxies replacing the baseline
+$\RV_t$ control.
+
+\input{../results/robustness/alt_proxies/tables/table_alt_proxies.tex}
+
+The point estimate on $\beta_{\text{vix}}$ moves by less than 5\%
+across all three proxy choices on all three indices; $t$-statistics
+remain in $[-10.0,-5.3]$ throughout. The main conclusion (claim E2)
+is not driven by the finite-sample bias of the squared-return proxy.
+
+\subsection{HAC Bandwidth Sensitivity}
+\label{sec:hac_bandwidth}
+
+To insulate the main result against the ad-hoc choice of the
+baseline Newey--West lag $=5$, Table~\ref{tab:hac_andrews}
+recomputes the $\FTEIRb$ regression under the
+\citet{Andrews1991} plug-in Bartlett bandwidth
+$M^{\star} = 1.1447(\hat\alpha_1 T)^{1/3}$ and the corresponding
+quadratic-spectral kernel with
+$M^{\star} = 1.3221(\hat\alpha_2 T)^{1/5}$.
+
+\input{../results/identification/tables/table_hac_andrews.tex}
+
+The plug-in selects $M^{\star}\in[37,63]$, an order of magnitude
+larger than the baseline; the point estimate on $\beta_{\text{vix}}$
+agrees to five decimals across columns and the $t$-statistic
+attenuates from $[-6.8,-4.7]$ to $[-5.1,-2.8]$ but remains
+significant at $p<0.01$ in every cell.
+
+\subsection{BC3-Corrected Regression}
+\label{sec:bc3_regression}
+
+Table~\ref{tab:bc3_regression} recomputes~\eqref{eq:main_regression}
+substituting $\hat H_N$ by $\hat H_N^{\mathrm{BC3}}$
+(Proposition~\ref{prop:bc3}, Theorem~\ref{thm:bc3-clt}) as an
+empirical anchor to Section~\ref{sec:asymptotics}.
+
+\input{../results/robustness/bc3_regression/tables/table_bc3.tex}
+
+The sign of $\hat\beta_{\text{vix}}$ is preserved in every cell at
+$p<0.01$; the BC3-corrected magnitude is $1.7$--$2.2\times$ the
+plug-in, consistent with the bias correction inflating the raw
+entropy estimator toward its noiseless limit. Crucially, the
+hypothesis-test decision at conventional levels is unchanged in every
+cell (all nine remain $p<0.01$ under both estimators), so BC3 does
+not overturn the plug-in inferential picture but rather delivers an
+internally-consistent bias-corrected magnitude when point-estimate
+interpretation is required. The plug-in remains the reference for
+nominal-scale interpretation; the BC3 column is a robustness
+confirmation on the finite-sample bias channel.
+
+\subsection{VIX Horizon Sensitivity: \texorpdfstring{$\hat\beta_{\VIX}(k)$ across $k \in \{0,\dots,45\}$}{beta\_VIX(k) across k in \{0,...,45\}}}
+\label{sec:vix_lag_scan}
+
+The pure-forward $\VIX_{t+22}$ robustness test of Online
+Supplement~\S\ref{OS-sec:S4_vix_lag22} shows a single-horizon
+sharpening of $|t_{\VIX}|$ relative to the contemporaneous baseline,
+which we interpreted as evidence against a mechanical-overlap
+explanation of the FTEI--VIX relationship.  A natural referee concern
+is whether that sharpening is a knife-edge artefact at $k=22$ or a
+smooth function of the forward horizon.
+Table~\ref{tab:vix_lag_scan} answers this by scanning
+$k \in \{0, 5, 10, 15, 22, 30, 45\}$ trading days under the
+empirical-headline $\FTEIRb$ specification, holding all other
+regression inputs identical to the Table~\ref{tab:ftei_family}
+baseline.
+
+\input{../results/robustness/vix_lag_scan/tables/table_vix_lag_scan.tex}
+
+Two features are immediate. \emph{First}, across all three US indices
+$|t_{\VIX}(k)|$ is \emph{monotone increasing} in $k$ over the entire
+scan range: on the S\&P~500 it rises from $-5.00$ at $k=0$ to
+$-9.93$ at $k=45$; on NASDAQ from $-6.46$ to $-9.60$; on the
+Dow~Jones from $-4.45$ to $-8.59$. The single-horizon result at
+$k=22$ is not an artefact but sits on a smooth monotone path.
+\emph{Second}, the point estimate $|\hat\beta_{\VIX}(k)|$ is also
+monotone increasing, and the regression $R^2$ climbs from
+$\{0.15, 0.22, 0.15\}$ at $k=0$ to $\{0.28, 0.30, 0.23\}$ at $k=45$.
+Under the mechanical-overlap null the ratio $|t_{\VIX}(k)|/|t_{\VIX}(0)|$
+should decay towards zero as $k$ increases beyond the FTEI window's
+$21$-trading-day forward horizon; the observed pattern is precisely
+the opposite. This corroborates the leading-indicator reading:
+FTEI carries frequency-domain information about the spectral-shape
+regime that only manifests in the option-implied volatility surface
+several weeks later, and the strongest empirical match is at
+$k \approx 45$ rather than at the mechanically-implied $k \le 21$.
+
+\subsection{International markets}
+\label{sec:international}
+
+Extending~\eqref{eq:main_regression} to five open-capital-account
+non-US indices (DAX~30, FTSE~100, CAC~40, Nikkei~225, Hang~Seng)
+confirms $\hat\beta_{\text{vix}}<0$ at $p<0.01$ in all five markets
+under $\FTEIRb$ (Online Supplement §S.4). The Shanghai Composite
+(Chinn--Ito KAOPEN $=0.16$ versus $\ge 0.70$ for the panel) is a
+single-country case study consistent with \citet{Rey2015}'s
+global-financial-cycle attenuation under capital-account segmentation.

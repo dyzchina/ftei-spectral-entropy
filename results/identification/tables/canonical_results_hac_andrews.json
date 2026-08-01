@@ -1,0 +1,149 @@
+{
+  "version": "1.2.HAC",
+  "component": "Andrews (1993) automatic HAC bandwidth",
+  "executed_by": "CherryClaw",
+  "run_at_utc": "2026-07-25T08:25:52Z",
+  "rolling_window": 252,
+  "step_size": 5,
+  "indices": [
+    "S&P 500",
+    "NASDAQ Composite",
+    "Dow Jones"
+  ],
+  "results": {
+    "S&P 500||baseline": {
+      "beta_vix": -0.0009034743059392044,
+      "se_vix": 0.00017079709419597934,
+      "t_vix": -5.289752206805827,
+      "p_vix": 1.2248218261845523e-07,
+      "r2": 0.16986614539353861,
+      "n_obs": 1183,
+      "maxlags": 5,
+      "kernel": "bartlett"
+    },
+    "S&P 500||andrews_bartlett": {
+      "beta_vix": -0.0009034743059392044,
+      "se_vix": 0.00022347903086424498,
+      "t_vix": -4.042769929891233,
+      "p_vix": 5.282344647894455e-05,
+      "r2": 0.16986614539353861,
+      "n_obs": 1183,
+      "maxlags": 56,
+      "kernel": "bartlett"
+    },
+    "S&P 500||andrews_qs": {
+      "beta_vix": -0.0009034743059392044,
+      "se_vix": 0.00023630931974592077,
+      "t_vix": -3.823269885887776,
+      "p_vix": 0.00013169349568853406,
+      "r2": 0.16986614539353861,
+      "n_obs": 1183,
+      "maxlags": 45,
+      "kernel": "qs"
+    },
+    "NASDAQ Composite||baseline": {
+      "beta_vix": -0.000885370313044239,
+      "se_vix": 0.0001303199210652904,
+      "t_vix": -6.793821741195406,
+      "p_vix": 1.092015367021304e-11,
+      "r2": 0.2179588955902636,
+      "n_obs": 1183,
+      "maxlags": 5,
+      "kernel": "bartlett"
+    },
+    "NASDAQ Composite||andrews_bartlett": {
+      "beta_vix": -0.000885370313044239,
+      "se_vix": 0.00017311321068577045,
+      "t_vix": -5.114400625676886,
+      "p_vix": 3.147387295232562e-07,
+      "r2": 0.2179588955902636,
+      "n_obs": 1183,
+      "maxlags": 47,
+      "kernel": "bartlett"
+    },
+    "NASDAQ Composite||andrews_qs": {
+      "beta_vix": -0.000885370313044239,
+      "se_vix": 0.00017881574914258616,
+      "t_vix": -4.9512994089701365,
+      "p_vix": 7.371958097301956e-07,
+      "r2": 0.2179588955902636,
+      "n_obs": 1183,
+      "maxlags": 37,
+      "kernel": "qs"
+    },
+    "Dow Jones||baseline": {
+      "beta_vix": -0.0008753849588702465,
+      "se_vix": 0.00018470609759329944,
+      "t_vix": -4.739339795905053,
+      "p_vix": 2.1441568098801156e-06,
+      "r2": 0.14642445589269315,
+      "n_obs": 1183,
+      "maxlags": 5,
+      "kernel": "bartlett"
+    },
+    "Dow Jones||andrews_bartlett": {
+      "beta_vix": -0.0008753849588702465,
+      "se_vix": 0.0002967522389718489,
+      "t_vix": -2.9498849339879425,
+      "p_vix": 0.003178922981978971,
+      "r2": 0.14642445589269315,
+      "n_obs": 1183,
+      "maxlags": 63,
+      "kernel": "bartlett"
+    },
+    "Dow Jones||andrews_qs": {
+      "beta_vix": -0.0008753849588702465,
+      "se_vix": 0.0003164407258127643,
+      "t_vix": -2.766347336051193,
+      "p_vix": 0.005668812036482063,
+      "r2": 0.14642445589269315,
+      "n_obs": 1183,
+      "maxlags": 52,
+      "kernel": "qs"
+    }
+  },
+  "bandwidths": {
+    "S&P 500||bartlett": {
+      "M_star": 56.18233956909036,
+      "M": 56,
+      "alpha_q": 99.94007427497385,
+      "rho_bar": 0.9140561750414037,
+      "kernel": "bartlett"
+    },
+    "S&P 500||qs": {
+      "M_star": 45.35258572617825,
+      "M": 45,
+      "alpha_q": 40151.70517588236,
+      "rho_bar": 0.9140561750414037,
+      "kernel": "qs"
+    },
+    "NASDAQ Composite||bartlett": {
+      "M_star": 47.48415058738665,
+      "M": 47,
+      "alpha_q": 60.3373493829404,
+      "rho_bar": 0.9005725902590855,
+      "kernel": "bartlett"
+    },
+    "NASDAQ Composite||qs": {
+      "M_star": 37.0871181634042,
+      "M": 37,
+      "alpha_q": 14682.80967147879,
+      "rho_bar": 0.9005725902590855,
+      "kernel": "qs"
+    },
+    "Dow Jones||bartlett": {
+      "M_star": 62.798622469259286,
+      "M": 63,
+      "alpha_q": 139.56951161280224,
+      "rho_bar": 0.9210055913538953,
+      "kernel": "bartlett"
+    },
+    "Dow Jones||qs": {
+      "M_star": 51.82028657230048,
+      "M": 52,
+      "alpha_q": 78197.48420219064,
+      "rho_bar": 0.9210055913538953,
+      "kernel": "qs"
+    }
+  }
+}

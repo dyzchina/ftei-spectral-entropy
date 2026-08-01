@@ -1,0 +1,41 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Cross-country robustness: FTEI-family $\hat\beta_{\VIX}$
+estimates across the six major international markets. The canonical
+$\FTEIRb$ spec is reported in the leftmost estimate column; the
+$\FTEIM$ and $\FTEIRa$ columns are included as robustness cross-checks.}
+\label{tab:intl}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Market & Region & $\hat\beta_{\VIX}$ ($\FTEIRb$, canonical) & $\hat\beta_{\VIX}$ ($\FTEIM$) & $\hat\beta_{\VIX}$ ($\FTEIRa$) \\
+\midrule
+DAX 30 & Europe & $-0.00050^{***}$\;$(0.00019)$ & $-0.00053^{***}$\;$(0.00020)$ & $-0.00094^{***}$\;$(0.00023)$ \\
+FTSE 100 & Europe & $-0.00058^{***}$\;$(0.00016)$ & $-0.00043^{**}$\;$(0.00021)$ & $-0.00091^{***}$\;$(0.00025)$ \\
+CAC 40 & Europe & $-0.00112^{***}$\;$(0.00021)$ & $-0.00043^{**}$\;$(0.00019)$ & $-0.00106^{***}$\;$(0.00023)$ \\
+Nikkei 225 & Asia & $-0.00095^{***}$\;$(0.00016)$ & $-0.00056^{***}$\;$(0.00010)$ & $-0.00112^{***}$\;$(0.00020)$ \\
+Hang Seng & Asia & $-0.00045^{***}$\;$(0.00013)$ & $-0.00028^{**}$\;$(0.00012)$ & $-0.00070^{***}$\;$(0.00018)$ \\
+Shanghai Composite & Asia & $+0.00025^{*}$\;$(0.00013)$ & $+0.00024^{**}$\;$(0.00010)$ & $+0.00011$\;$(0.00011)$ \\
+\midrule
+\multicolumn{5}{l}{Under $\FTEIRb$ (canonical): $5/6$ significantly negative at $p<0.01$; Shanghai remains the sole exception.} \\
+\multicolumn{5}{l}{Pooled across three specifications: $15/18$ estimates are significantly negative at $p<0.05$.} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} HAC standard errors (Newey--West, lag $=5$) in
+parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+Sample: 2000-01-03 to 2024-12-30. CBOE VIX is used as the global
+risk-appetite proxy for all markets (Rey, 2015). The estimating
+equation is $\FTEI_t = \alpha + \beta_{\mathrm{vol}}\RV_t +
+\beta_{\mathrm{liq}}\Liq_t + \beta_{\VIX}\VIX_t + \varepsilon_t$, run
+separately for each (market, specification) pair. All six
+international markets deliver significantly negative $\hat\beta_{\VIX}$
+under the $\FTEIRb$ canonical specification with the sole exception
+of the Shanghai Composite; the Shanghai exception is interpreted via
+the capital-account-openness interaction (see the openness-interaction
+analysis below).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

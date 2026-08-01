@@ -1,0 +1,108 @@
+{
+  "version": "1.2.MC-fwd",
+  "component": "Monte Carlo v2 with forward-looking pseudo-VIX",
+  "executed_by": "CherryClaw",
+  "run_at_utc": "2026-07-20T11:13:30Z",
+  "T_sim": 2200,
+  "forward_horizon": 21,
+  "vrp_mu": 2.0,
+  "vrp_sig": 2.0,
+  "rolling_window": 252,
+  "step_size": 5,
+  "hac_lags": 5,
+  "base_seed": 20260720,
+  "panel_A": {
+    "params": {
+      "omega": 5e-06,
+      "alpha": 0.08,
+      "beta": 0.9,
+      "label": "alpha+beta=0.98"
+    },
+    "n_sim": 300,
+    "summary": {
+      "n_replications": 300,
+      "beta_vix_mean": -0.00016868810185282818,
+      "beta_vix_std": 0.0003309763326756567,
+      "beta_vix_median": -0.00014120854343081484,
+      "beta_vix_q05": -0.0007968962862200572,
+      "beta_vix_q95": 0.00029874740064314895,
+      "pct_negative": 68.66666666666667,
+      "pct_neg_sig_01": 19.666666666666664,
+      "pct_neg_sig_05": 26.333333333333332,
+      "t_vix_mean": -0.8891957229210207,
+      "r2_mean": 0.17720963185301744,
+      "corr_RV_VIX_mean": 0.150955026456422
+    }
+  },
+  "panel_B": {
+    "Low": {
+      "params": {
+        "omega": 5e-06,
+        "alpha": 0.05,
+        "beta": 0.85,
+        "label": "alpha+beta=0.90"
+      },
+      "n_sim": 100,
+      "summary": {
+        "n_replications": 100,
+        "beta_vix_mean": -1.2881810918765374e-06,
+        "beta_vix_std": 0.00030311983086406795,
+        "beta_vix_median": 1.7744521194734437e-05,
+        "beta_vix_q05": -0.0005406527926672244,
+        "beta_vix_q95": 0.0004885375516652789,
+        "pct_negative": 49.0,
+        "pct_neg_sig_01": 3.0,
+        "pct_neg_sig_05": 5.0,
+        "t_vix_mean": 0.05337719453447181,
+        "r2_mean": 0.09897679502770527,
+        "corr_RV_VIX_mean": -0.02899395138742438
+      }
+    },
+    "Med": {
+      "params": {
+        "omega": 5e-06,
+        "alpha": 0.08,
+        "beta": 0.9,
+        "label": "alpha+beta=0.98"
+      },
+      "n_sim": 100,
+      "summary": {
+        "n_replications": 100,
+        "beta_vix_mean": -0.00015782691976013328,
+        "beta_vix_std": 0.00031198979502228486,
+        "beta_vix_median": -0.00013361587963069214,
+        "beta_vix_q05": -0.0006787976152192508,
+        "beta_vix_q95": 0.0002919209268958405,
+        "pct_negative": 70.0,
+        "pct_neg_sig_01": 11.0,
+        "pct_neg_sig_05": 25.0,
+        "t_vix_mean": -0.7980074492413067,
+        "r2_mean": 0.1649393922892724,
+        "corr_RV_VIX_mean": 0.14001385340702718
+      }
+    },
+    "High": {
+      "params": {
+        "omega": 2e-06,
+        "alpha": 0.1,
+        "beta": 0.895,
+        "label": "alpha+beta=0.995"
+      },
+      "n_sim": 100,
+      "summary": {
+        "n_replications": 100,
+        "beta_vix_mean": -0.0002448590969381849,
+        "beta_vix_std": 0.00044160891871217433,
+        "beta_vix_median": -0.00016304706487571977,
+        "beta_vix_q05": -0.001269623991106218,
+        "beta_vix_q95": 0.00033244824446857445,
+        "pct_negative": 68.0,
+        "pct_neg_sig_01": 18.0,
+        "pct_neg_sig_05": 27.0,
+        "t_vix_mean": -0.9611933821975996,
+        "r2_mean": 0.19881692578712895,
+        "corr_RV_VIX_mean": 0.3201165189894221
+      }
+    }
+  }
+}

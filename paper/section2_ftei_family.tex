@@ -1,0 +1,162 @@
+%% ============================================================
+%%  Section 2: The FTEI Family -- Definitions and Properties
+%%  Reproducibility package v1.0
+%% ============================================================
+%%  Anchored to: main-axis Introduction (§1) claims T4 + T5
+%%     T4 : Invariance failure of the naive baseline
+%%     T5 : log-volatility is the canonical input on a priori grounds
+%%
+%%  Data tier: none required (definitions + a priori argument +
+%%             purely mathematical Remark & Corollary).
+%% ============================================================
+
+\section{The FTEI Family: Definitions and Properties}
+\label{sec:method}
+
+\subsection{The Generic Spectral Entropy Operator}
+
+Fix a preprocessed real-valued time series $X = (X_1, \ldots, X_N)$
+with $N$ observations. Let $\tilde X_t \equiv X_t - \bar X$ denote the
+demeaned series, and define the discrete Fourier transform
+\begin{equation}
+R_k = \sum_{t=1}^{N} \tilde X_t \, e^{-2\pi i k t / N},
+\qquad k = 0, 1, \ldots, N-1.
+\end{equation}
+The one-sided power spectral density is
+$S_k = |R_k|^2$ for $k = 0, 1, \ldots, \lfloor N/2 \rfloor - 1$, and
+the associated spectral probability is
+\begin{equation}
+p_k = \frac{S_k}{\sum_{j} S_j}.
+\end{equation}
+The (normalized) spectral entropy operator, based on
+\citet{Shannon1948}, is
+\begin{equation}
+\mathcal E(X) \equiv \frac{-\sum_{k} p_k \log p_k}{\log \lfloor N/2 \rfloor}
+\in [0,1],
+\label{eq:spec-entropy}
+\end{equation}
+with the standard convention $0\log 0 = 0$. When
+$\mathcal E(X) = 1$ the power spectrum is uniform (maximum
+information); as spectral power concentrates in a subset of modes,
+$\mathcal E(X)$ decreases toward $0$.
+
+\subsection{The FTEI Family}
+
+The spectral-entropy operator $\mathcal E(\cdot)$ in
+equation~\eqref{eq:spec-entropy} is a normalised restatement of the
+periodogram-entropy estimator of \citet{PowellPercival1979}. We retain
+the term \emph{Fourier Transform Entropy Index} (FTEI) throughout this
+paper to emphasise that the diagnostic measures the frequency-domain
+\emph{shape} of the return-power spectrum---the concentration or
+dispersion of variance across modes---as distinct from its level,
+which is captured by realised-volatility measures.
+
+Let $r_t = \log(P_t / P_{t-1})$ denote the daily log-return of a
+financial asset. Following the literature on log-volatility
+\citep{Nelson1991, AndersenBollerslevDiebold2003}, we define three
+FTEI specifications, differing only in the input to
+$\mathcal E(\cdot)$:
+\begin{align}
+\FTEIM_t  &\equiv \mathcal E\bigl( \log|r_{t-N+1:t}| + \varepsilon \bigr)
+&&\text{(canonical, log-volatility)}, \label{eq:ftei-M}\\
+\FTEIRb_t &\equiv \mathcal E\bigl( r_{t-N+1:t}^{2} \bigr)
+&&\text{(robustness, realised variance)}, \label{eq:ftei-R2}\\
+\FTEIRa_t &\equiv \mathcal E\bigl( |r_{t-N+1:t}| \bigr)
+&&\text{(robustness, absolute return)}. \label{eq:ftei-R1}
+\end{align}
+Here $\varepsilon = 10^{-8}$ handles zero returns, and the window
+$r_{t-N+1:t}$ is the past $N = 252$ trading days (approximately one
+trading year).
+
+The choice of $\FTEIM$ as canonical rests on \emph{a priori} grounds
+paralleling the log-transform in EGARCH \citep{Nelson1991} and
+HAR-log-RV \citep{Corsi2009, AndersenBollerslevDiebold2007}:
+$X_t=\log|r_t|$ stabilises the finite-sample variance of the input,
+retains scale information (unlike the standardised na\"ive baseline
+below), and produces a smooth near-Gaussian periodogram whose Shannon
+functional admits the strong-mixing CLT of
+Section~\ref{sec:asymptotics}. Structural stability across the
+pre-/post-2019 Bai--Perron break
+(Section~\ref{sec:subsample_endog}) corroborates but does not justify
+this pre-registered choice.
+
+\subsection{Invariance Failure of the Na\"ive Baseline}
+
+A tempting alternative is to apply $\mathcal E(\cdot)$ directly to the
+standardized return series,
+$\tilde r_t = (r_t - \bar r)/\hat\sigma_r$. We call this the
+\emph{na\"ive baseline}, denoted $\FTEI^{\text{base}}$. The following
+elementary observation---a direct consequence of the linearity of
+the discrete Fourier transform---shows that this specification is
+uninformative for cross-market or cross-regime comparisons.
+
+\begin{remark}[Scale invariance of the na\"ive baseline]
+\label{rem:invariance}
+For any real numbers $a \ne 0$ and $b$, and any time series
+$\{r_t\}_{t=1}^N$,
+\begin{equation}
+\FTEI^{\text{base}}(a \cdot r + b)
+= \FTEI^{\text{base}}(r).
+\end{equation}
+The result follows immediately from the linearity of the discrete
+Fourier transform: demeaning removes the additive constant $b$;
+standardisation divides by $\hat\sigma_{ar+b} = |a|\hat\sigma_r$, so
+$\tilde r_t^{(a,b)} = \tilde r_t$; hence $R_k$, $S_k$, $p_k$, and
+$\mathcal E$ are unchanged under the affine transformation.
+\end{remark}
+
+\begin{corollary}
+\label{cor:noise-limit}
+Two consequences follow. \emph{(i)} For any two return series that
+share the same shape but differ in mean or volatility level,
+$\FTEI^{\text{base}}$ produces identical values. \emph{(ii)}
+Let $\{r_t\}$ be i.i.d.\ Gaussian with mean $\mu$ and variance
+$\sigma^2 > 0$, and let $N \to \infty$ along a subsequence for which
+$\lfloor N/2 \rfloor \to \infty$. Then, up to standard
+finite-sample $\chi^2_2$ periodogram fluctuations
+\citep[\S 5.2]{Brillinger1975}\citep[Thm.~6.1.1]{Priestley1981},
+\begin{equation}
+\FTEI^{\text{base}}(r_{1:N}) \;\xrightarrow{\; p \;}\; 1
+\qquad \text{as } N \to \infty,
+\end{equation}
+irrespective of $(\mu,\sigma)$. In finite samples the index is bounded
+away from $1$ by a $O(\log N / \sqrt{N})$ bias term that vanishes
+asymptotically.
+\end{corollary}
+
+\begin{remark}[Extension to $\alpha$-mixing DGPs]
+\label{rem:noise-limit-mixing}
+The i.i.d.\ Gaussian assumption in
+Corollary~\ref{cor:noise-limit}(ii) can be relaxed: if $\{r_t\}$ is
+strictly stationary $\alpha$-mixing (A2(a)) with finite fourth
+moment, then $\FTEI^{\text{base}}(r_{1:N})\xrightarrow{p}1$ still holds
+by Theorem~\ref{thm:consistency} applied to $\tilde r_t$ (OS
+Corollary~S.1.4). The identifying failure of part (i) therefore extends
+to essentially all weakly-dependent return processes.
+\end{remark}
+
+\noindent The identifying failure survives the large-sample limit
+under both i.i.d.\ and $\alpha$-mixing DGPs; scale information must
+therefore be preserved in the input, which is precisely the role of
+the three FTEI-family specifications~\eqref{eq:ftei-M}, \eqref{eq:ftei-R2}, \eqref{eq:ftei-R1}.
+Figure~\ref{fig:ftei_M_main} illustrates the canonical $\FTEIM_t$
+trajectory on the S\&P~500, previewing the crisis-episode signature
+that Section~\ref{sec:results} formalises against the VIX.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{Fig1_ftei_M_main.png}
+\caption[Canonical $\FTEIM$ trajectory on the S\&P~500, 2000--2024]{%
+Canonical $\FTEIM_t$ diagnostic computed on the S\&P~500 daily log-return
+series, 2000--2024, with a $N=252$ trading-day rolling window and step-size
+five. Shaded bands mark the 2008 global financial crisis, the 2020
+COVID-19 shock, and the 2019 endogenous Bai--Perron break identified in
+Section~\ref{sec:subsample_endog}. Persistent downward excursions of the
+index coincide with the two crisis episodes and the September 2019
+regime shift, previewing the negative co-movement with the VIX
+established in Section~\ref{sec:results}.}
+\label{fig:ftei_M_main}
+\end{figure}
+
+Section~\ref{sec:asymptotics} develops the asymptotic theory and
+finite-sample bias correction for the plug-in estimator.

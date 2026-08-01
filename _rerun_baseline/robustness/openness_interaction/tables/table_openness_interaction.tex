@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Panel regression of $\FTEIM_{it}$ on VIX and a $\VIX \times \text{Openness}_i$ interaction across seven markets (US + six international). Openness is the Chinn-Ito KAOPEN index (normalized $[0,1]$, 2000-2020 average). Column (1) is the pooled baseline; columns (2) and (3) add the interaction, with and without country fixed effects. Standard errors are HAC (Newey--West, 5 lags).}
+\label{tab:openness_interaction}
+\begin{tabular}{lccc}
+\hline\hline
+ & (1) Pooled & (2) Pooled + Int. & (3) FE + Int. \\
+\hline
+$\beta_{\VIX}$ & -0.00038$^{***}$ & -0.00007 & +0.00029$^{**}$ \\
+ & [t = -5.00] & [t = -0.87] & [t = 2.59] \\
+$\beta_{\VIX \times \text{Open}}$ &  --- & -0.00035$^{***}$ & -0.00075$^{***}$ \\
+ & --- & [t = -6.08] & [t = -5.47] \\
+\hline
+Country FE & No & No & Yes \\
+$R^2$ & 0.112 & 0.124 & 0.154 \\
+$N$   & 8381 & 8381 & 8381 \\
+\hline\hline
+\multicolumn{4}{l}{\footnotesize $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.}
+\end{tabular}
+\end{table}

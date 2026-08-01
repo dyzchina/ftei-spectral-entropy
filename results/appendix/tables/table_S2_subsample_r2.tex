@@ -1,0 +1,23 @@
+%% Table S2 — Subsample FTEI-R2 replication (Online Appendix)
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Subsample regressions using canonical $\FTEIRb$: Pre-2008 (2000-01-03 to 2008-08-31) vs Post-2008 (2008-10-01 to 2024-12-30).}
+\label{tab:appendix_s2}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{Pre-2008} & \multicolumn{2}{c}{Post-2008} & \multicolumn{2}{c}{Wald: $\beta^{\text{pre}}=\beta^{\text{post}}$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Market & $\hat\beta_{\VIX}$ & $t$ & $\hat\beta_{\VIX}$ & $t$ & $z$-stat & $p$-value \\
+\midrule
+S&P 500 & $-0.00014$ & $-0.29$ & $-0.00097$$^{***}$ & $-3.12$ & $-1.47$ & $0.1405$ \\
+NASDAQ Composite & $-0.00074$$^{***}$ & $-2.81$ & $-0.00124$$^{***}$ & $-5.11$ & $-1.39$ & $0.1648$ \\
+Dow Jones & $+0.00027$ & $+0.50$ & $-0.00047$$^{*}$ & $-1.80$ & $-1.23$ & $0.2190$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Newey--West HAC(5) standard errors. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. $\FTEIRb$ replication of Table~\ref{tab:subsample} in the main paper. Post-2008 coefficients are uniformly larger in magnitude than their pre-2008 counterparts, consistent with the persistence-channel mechanism identified in the Monte Carlo evidence of \S~5.2.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

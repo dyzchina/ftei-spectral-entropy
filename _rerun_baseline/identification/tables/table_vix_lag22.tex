@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Pure-forward VIX robustness. Column ``$\VIX_t$'' is the baseline empirical-headline $\FTEIRb$ regression (empirical headline per Section~\ref{sec:data_sample}; the canonical input on a priori grounds is $\FTEIM$). Column ``$\VIX_{t+22}$'' replaces the contemporaneous VIX with its $22$-trading-day-ahead value, purging the mechanical overlap between the $252$-day FTEI window and the VIX $21$-day option horizon. Bartlett HAC, lag $= 5$.}
+\label{tab:vix_lag22}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Index & $\VIX_t$ (baseline) & $\VIX_{t+22}$ (pure forward) \\
+\midrule
+S\&P 500 & $-0.00090^{***}\,(0.00018)$ & $-0.00107^{***}\,(0.00015)$ \\
+ & $[t=-5.00,\ N=1183]$ & $[t=-7.02,\ N=1183]$ \\
+NASDAQ Composite & $-0.00089^{***}\,(0.00014)$ & $-0.00098^{***}\,(0.00012)$ \\
+ & $[t=-6.46,\ N=1183]$ & $[t=-8.23,\ N=1183]$ \\
+Dow Jones & $-0.00088^{***}\,(0.00020)$ & $-0.00101^{***}\,(0.00016)$ \\
+ & $[t=-4.45,\ N=1183]$ & $[t=-6.45,\ N=1183]$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Sample $2000$--$2024$, empirical-headline $\FTEIRb$ (input $= r_t^2$), $252$-day rolling window, step-size $5$. The $22$-day forward shift ensures that the option-implied horizon lies strictly outside the $252$-day FTEI estimation window. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

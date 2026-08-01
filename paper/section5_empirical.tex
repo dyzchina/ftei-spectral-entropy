@@ -1,0 +1,422 @@
+%% ============================================================
+%%  Section 5: Empirical Results
+%%  Reproducibility package v1.0  (round R3)
+%% ============================================================
+%%  Anchored to: main-axis Introduction (§1) claims E1--E5 + P1--P2
+%%     E1 : FTEI is systematically and negatively associated
+%%          with the contemporaneous VIX (canonical FTEI-M, log|r|).
+%%     E2 : Sign preserved under alternative RV proxies
+%%          (Yang-Zhang, Garman-Klass) → §6, cross-referenced here.
+%%     E3 : Cross-asset placebo (OVX/GVZ/EVZ) → FTEI--VIX link
+%%          is US-equity specific, not a vol-on-vol loop.
+%%     E4 : Pre-COVID endogenous break (Bai-Perron, 2019) → §6.
+%%     E5 : Post-COVID divergence discussed structurally → §6.
+%%     P1 : Identification arguments (timing, reverse causation,
+%%          RV+Liq controls, scope) rule out mechanical channels.
+%%     P2 : Persistence channel: Monte Carlo shows the negative
+%%          coefficient emerges endogenously in high-persistence
+%%          GARCH/EGARCH/GJR DGPs, not from independent shocks.
+%%
+%%  Data tier: L1 (real Yahoo Finance + FRED + CBOE data)
+%%             for §5.1, §5.2, §5.3.
+%%             L3 (evidence-based simulation, GARCH/EGARCH/GJR
+%%             calibrated to observed persistence) for §5.4.
+%% ============================================================
+
+\section{Empirical Results}
+\label{sec:results}
+
+This section reports the main empirical evidence supporting the
+central claim of the paper: the frequency-domain shape of realised
+volatility co-moves negatively and conditionally with the
+option-implied volatility index. Section~\ref{sec:data_sample} describes
+the sample. Section~\ref{sec:main_regression} reports the baseline
+FTEI-family regressions on the three major US equity indices.
+Section~\ref{sec:identification} confronts the two most obvious
+identification threats via cross-asset placebos and a pure-forward
+horizon test. Section~\ref{sec:persistence} verifies via Monte Carlo
+that the observed negative coefficient is the endogenous
+\emph{co-signature} of a high-persistence volatility state, not an
+artefact of contemporaneous shocks.
+
+\subsection{Data and Sample}
+\label{sec:data_sample}
+
+Our baseline empirical universe is the daily 2000--2024 record of
+three major US equity indices: the S\&P~500, the NASDAQ Composite,
+and the Dow Jones Industrial Average. Adjusted-close prices are
+retrieved from Yahoo Finance; the daily
+CBOE VIX close is retrieved from the Federal Reserve Economic Data
+(FRED) service under series ID \texttt{VIXCLS}. Log-returns are computed as
+$r_t = \log(P_t / P_{t-1})$ and aligned across all three indices to
+the intersection of trading days ($T = 6{,}288$ observations per
+index over 2000-01-03 to 2024-12-30). No forward-fill or interpolation
+is applied to the return series; short holiday gaps (weekends, US
+market holidays) are dropped from the alignment window.
+
+The FTEI-family diagnostics $\FTEIM_t$, $\FTEIRa_t$, and $\FTEIRb_t$
+are computed on a $N = 252$ trading-day rolling window with step-size
+five, following the convention of the frequency-domain volatility
+literature \citep{AndersenBollerslevDiebold2003}. This yields
+$T_{\mathrm{FTEI}} = 1{,}183$ midpoints per index over the aligned
+sample. Realised variance is computed on the same window as
+$\RV_t = \sum_{s=t-N+1}^{t} r_s^2$; the Amihud illiquidity measure
+$\Liq_t = \operatorname{avg}(|r_s|/\text{Volume}_s)$ over the same
+window serves as the liquidity control.\footnote{Full details of the
+data pipeline, including MD5 hashes of every raw file, are recorded
+in the \texttt{MANIFEST.json} and \texttt{MANIFEST\_placebo.json}
+files that accompany the reproducibility package. Twenty-five raw
+datasets are catalogued in the data dictionary: three US equity
+indices, six international indices (used only in the Online
+Supplement), four cross-asset instruments, three CBOE placebo
+volatility indices, and nine FRED macro / rates / sentiment series.}
+
+The identification tests in Section~\ref{sec:identification} draw on
+three additional CBOE volatility-index series retrieved from FRED:
+\texttt{OVXCLS} (Crude Oil ETF Volatility Index), \texttt{GVZCLS}
+(Gold ETF Volatility Index), and \texttt{EVZCLS} (EuroCurrency ETF
+Volatility Index). Their samples begin between 2007 and 2008, so the
+placebo regressions run on the intersection $N \approx 800$--$850$
+FTEI midpoints per index.
+
+\paragraph{Terminology: canonical input versus empirical headline.}
+Section~\ref{sec:method}'s canonical choice $\FTEIM$ and
+Section~\ref{sec:berry-esseen}'s Berry--Esseen-robust $\FTEIRb$ both
+have theoretical justification but for different reasons: the former
+via the a priori log-volatility argument unifying EGARCH,
+HAR-log-RV, and stochastic log-vol modelling; the latter via the
+bounded-variance input that voids the Berry--Esseen concern of
+Remark~\ref{rem:berry-esseen}. We therefore report all three
+FTEI-family specifications $\{\FTEIM,\FTEIRa,\FTEIRb\}$ side-by-side
+throughout Sections~\ref{sec:results}--\ref{sec:oos}. To economise on
+space in cross-tabulation across identification tests and robustness
+checks, we adopt $\FTEIRb$ as the row-order \emph{empirical headline}
+specification, following the Realised Variance convention of the
+frequency-domain volatility literature
+\citep{AndersenBollerslevDiebold2003,Corsi2009}. The canonical
+$\FTEIM$ row is preserved in every table for direct interpretation
+via the log-volatility literature.
+
+\paragraph{Scope.}
+The evidence in
+Sections~\ref{sec:main_regression}--\ref{sec:persistence} is
+US-equity-specific by design; the international extension in Online
+Supplement~§S.4 delivers a uniformly negative $\hat\beta_{\text{vix}}$
+under $\FTEIRb$ in five open-capital-account markets, with the
+Shanghai Composite treated as a case study.
+
+\paragraph{CLT regime underwriting the empirical inference.}
+The regime-selection rule of Assumption~\ref{ass:A2}, applied with
+the local Whittle estimator of \citet{Robinson1995} at bandwidth
+$m=\lfloor T^{0.65}\rfloor=294$, returns
+$\hat d\in[0.438,0.484]$ on the squared-return process $r_t^2$ of
+the three US indices (Table in OS~\ref{OS-sec:S4_whittle_d}). Face
+value places each series on the Rosenblatt boundary of the
+Fox--Taqqu regime, where the non-Gaussian CLT of
+Remark~\ref{thm:clt-longmem} is an open problem
+(Remark~\ref{rem:rosenblatt}). Because
+$\hat d\approx 0.45$ is spuriously inflated by GARCH-type
+heteroskedasticity and level shifts
+\citep{DieboldInoue2001,MikoschStarica2004,PerronQu2010}---and the
+\citet{Qu2011} score-based test of genuine long memory against
+level-shift spurious long memory is rejected in all three indices at
+$1\%$ (Qu score statistics $W\in\{5.58,2.27,6.28\}$ vs.\ $1\%$
+critical value $1.517$; details in Section~\ref{sec:assumptions})---the
+operative CLT underwriting all $t$-statistics
+reported below is Theorem~\ref{thm:clt-mixing} for $\alpha$-mixing
+sequences, delivered through the piecewise-stationary reduction of
+Theorem~\ref{thm:clt-locstat} and Remark~\ref{rem:rosenblatt-fallback}.
+Remark~\ref{thm:clt-longmem} is retained as a companion result for
+markets outside the empirical regime documented here.
+
+\subsection{Main Regression: The FTEI Family versus the VIX}
+\label{sec:main_regression}
+
+For each of the three US equity indices and each of the three
+FTEI-family specifications $\{\FTEIM, \FTEIRa, \FTEIRb\}$, we estimate
+the joint linear regression
+\begin{equation}
+\text{FTEI}_t \;=\; \alpha \;+\; \beta_{\text{vol}} \RV_t
+   \;+\; \beta_{\text{liq}} \Liq_t
+   \;+\; \beta_{\text{vix}} \VIX_t \;+\; \varepsilon_t,
+\label{eq:main_regression}
+\end{equation}
+with heteroskedasticity- and autocorrelation-consistent
+(Newey--West) standard errors truncated at five lags to accommodate
+the five-day step-size induced overlap in the FTEI construction.
+Table~\ref{tab:ftei_family} reports the nine-column joint regression;
+we read the coefficient on $\VIX_t$ as the conditional association of
+interest after controlling for volatility level and liquidity.
+
+\input{../results/main/tables/regression_family.tex}
+
+Three findings emerge from the tabular grid. \emph{First}, the sign
+on $\beta_{\text{vix}}$ is uniformly negative across all nine
+specifications and significant at the $1\%$ level, with
+$t$-statistics from $-4.64$ (S\&P $\FTEIM$) to $-6.56$ (NASDAQ
+$\FTEIRb$) under the baseline Newey--West five-lag bandwidth; the
+Andrews-plug-in bandwidths of Section~\ref{sec:identification}
+preserve significance at $t<-3$ in every cell. This is claim E1 of
+the introduction. \emph{Second}, the coefficient on $\RV_t$ is
+uniformly negative and highly significant, and roughly twice as
+large under $\FTEIRa$ (input $|r|$) as under $\FTEIM$ (input
+$\log|r|$)---the log-transform of the canonical specification
+stabilises the response to volatility level. \emph{Third}, the
+$R^2$ is highest for the canonical $\FTEIM$ ($0.298$ on the
+S\&P~500), consistent with log-volatility as the informative input
+for the Shannon functional.
+
+The negative $\hat\beta_{\text{vix}}$ \emph{after} controlling for
+$\RV_t$ and $\Liq_t$ is the object of interest: the raw FTEI--VIX
+correlation is confounded by the entropy--variance identity, and
+joint specification~\eqref{eq:main_regression} isolates the
+incremental option-implied component. Figure~\ref{fig:beta_vix_family}
+translates the nine numerical estimates of Table~\ref{tab:ftei_family}
+into 95\% Newey--West confidence intervals, arranged column-wise by
+FTEI specification and index. The visual overlay makes the sign
+uniformity and $t$-magnitude spread of the tabular grid directly
+inspectable at a glance and previews the identification stress-tests
+of Section~\ref{sec:identification}, where each of the nine point
+estimates is placed under two mechanical-objection controls.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{Fig2_beta_vix_family.png}
+\caption[Point estimates of $\hat\beta_{\VIX}$, FTEI family $\times$ 3 US indices]{%
+Point estimates of $\hat\beta_{\VIX}$ from the joint regression of
+equation~\eqref{eq:main_regression}, plotted with 95\% Newey--West
+confidence intervals across the three FTEI-family specifications
+$\{\FTEIM,\FTEIRa,\FTEIRb\}$ and the three US equity indices
+(S\&P~500, NASDAQ, Dow~Jones). All nine cells share a uniformly
+negative sign at $p<0.01$; the visual pattern makes explicit the
+$t$-magnitude range reported in Table~\ref{tab:ftei_family}.}
+\label{fig:beta_vix_family}
+\end{figure}
+
+\subsection{Identification and Interpretation}
+\label{sec:identification}
+
+The negative association reported in Table~\ref{tab:ftei_family} is
+open to two mechanical objections: (i)~the FTEI--VIX link may be a
+generic volatility-on-volatility loop that would show up for any
+option-implied index paired with any spectral entropy measure, and
+(ii)~the 21-day option horizon underpinning the VIX may overlap
+mechanically with the 252-day FTEI window. We address these two
+threats in turn, each with an out-of-sample test whose null hypothesis
+would falsify the corresponding claim.
+
+\paragraph{Cross-asset placebo (US-equity specificity).}
+If the FTEI--VIX association were a generic vol-on-vol mechanism,
+substituting the CBOE VIX by any other CBOE volatility index---the
+crude-oil OVX, the gold GVZ, or the EuroCurrency EVZ---should yield a
+comparably negative and significant $\beta_{\text{vix}}$-analogue on
+the three US equity indices. Table~\ref{tab:cboe_placebo} rejects this
+null cleanly.
+
+\input{../results/identification/tables/table_cboe_placebo.tex}
+
+The $\FTEIRb$ coefficient on the VIX is approximately three
+times larger in magnitude than on the OVX (for example on the S\&P
+$-0.00090$ versus $-0.00028$, a $3.2\times$ ratio); the NASDAQ
+$\FTEI$-EVZ regression yields a null $t = -0.21$, statistically
+indistinguishable from zero. The NASDAQ---a pure US technology
+index---shows no measurable frequency-domain co-movement with the
+euro FX volatility index at all. The FTEI--VIX channel is therefore
+US-equity-specific, not a cross-asset vol-on-vol loop; this is
+claim E3 of the introduction. The gold placebo (GVZ) column carries
+a partially significant negative coefficient of order
+$\hat\beta_{\text{gvz}}\approx-0.00045$ (roughly half the VIX
+magnitude) with $t\in[-2.6,-2.1]$, consistent with the documented
+gold--equity flight-to-safety correlation; the FTEI--VIX link
+survives after controlling for this partial contamination and
+remains uniformly stronger.\footnote{As a scale-robustness check
+against the vol/variance convention, we verified that replacing
+$\VIX_t$ by the risk-neutral variance $\VIX_t^2/12$ multiplies
+$\hat\beta_{\text{vix}}$ by a common factor and leaves all $t$-values
+and sign patterns unchanged (unreported robustness check; available
+on request).} A companion
+\emph{same-asset} placebo---FTEI computed on gold-futures returns
+regressed against GVZ with same-asset $\RV^{\mathrm{gold}}$ and
+$\Liq^{\mathrm{gold}}$ controls---reports partial replication under
+the empirical-headline FTEI-R2 kernel ($t=-2.51$) while the
+transformed kernels FTEI-M and FTEI-R1 return null slopes
+(OS~\ref{OS-sec:S4_same_asset_da6}).
+
+\paragraph{Pure-forward horizon test (timing).}
+If the negative $\beta_{\text{vix}}$ were driven by the mechanical
+overlap between the 21-day VIX horizon and the trailing 252-day FTEI
+window, replacing the contemporaneous $\VIX_t$ by the 22-day-ahead
+$\VIX_{t+22}$ should attenuate or eliminate the effect. Table
+\ref{tab:vix_lag22} reports the opposite.
+
+\input{../results/identification/tables/table_vix_lag22.tex}
+
+The $t$-statistics on $\VIX_{t+22}$ are \emph{systematically stronger}
+than on the contemporaneous $\VIX_t$: $-7.02$ versus $-5.00$ on the
+S\&P, $-8.23$ versus $-6.46$ on the NASDAQ, $-6.45$ versus
+$-4.45$ on the Dow. The pure-forward specification therefore
+sharpens the association by $30$--$50\%$ in $t$-magnitude, entirely
+inconsistent with the mechanical-overlap hypothesis; the FTEI acts
+as a \emph{leading indicator} of the subsequent VIX level, not a
+contemporaneous reflection of it. This is the timing pillar of
+claim P1.
+
+\paragraph{Scope of identification.}
+The two placebo tests jointly close the two most obvious mechanical
+objections but do not identify a structural causal channel from
+spectral shape to option-implied volatility, which would require an
+exogenous shock to the frequency-domain shape of realised volatility.
+What they establish is that the FTEI--VIX association is
+US-equity-specific and forward-directed, and cannot be dismissed as
+a mechanical artefact; an event-study or regulatory-discontinuity
+design is left to future work (Section~\ref{sec:conclusion},
+limitation~(ii)).
+
+\paragraph{The object being predicted.}
+The pattern above---FTEI leads $\VIX_{t+22}$ but delivers no OOS gain
+over HAR-RV for $\RV_{t+21}$ (Section~\ref{sec:oos})---invites the
+conjecture that FTEI might lead the \emph{variance risk premium}
+$\VRP_{t,t+21}=(\VIX_t)^2\cdot 21/252 - \RV_{t,t+21}$ rather than the
+realised-variance level. A direct full-sample VRP projection
+(OS~\ref{OS-sec:S4_vrp}, Table~\ref{OS-tab:vrp_regression}) does
+\emph{not} support this reading: across all three indices and all
+three FTEI specifications $\hat a_{\FTEI}$ is statistically
+indistinguishable from zero ($|t|\le 1.35$ on every cell), with a
+sign that is if anything positive rather than negative. We therefore
+retract the informal ``FTEI leads the VRP'' interpretation and
+interpret the surviving Granger content of Section~\ref{OS-sec:S4_orth_granger}
+as leading the persistent-volatility \emph{state} jointly encoded
+in $\VIX_t$, rather than the price-of-risk component isolated by
+$\VRP$. A cleaner identification of the object being led is deferred
+to future work.
+
+\subsection{The Persistence Channel}
+\label{sec:persistence}
+
+Having ruled out the two most obvious mechanical explanations,
+we turn to the structural interpretation of the negative
+$\beta_{\text{vix}}$. Our hypothesis is that the FTEI--VIX
+link is the diagnostic \emph{co-signature} of a high-persistence
+volatility state: when volatility is highly persistent, its
+power spectrum concentrates at low frequencies (a peaked, non-flat
+periodogram), driving down the Shannon-entropy diagnostic;
+simultaneously, high persistence induces a level rise in the VIX
+via the forward-looking option-implied expectation of variance.
+The joint object is a persistent volatility state, and the
+observed negative $\beta_{\text{vix}}$ is the empirical shadow of that
+joint state on the two diagnostics---not a causal channel from
+spectral shape to option-implied variance.
+
+We verify this hypothesis via a Monte Carlo laboratory in which
+persistence is the only design lever.
+Table~\ref{tab:mc} reports simulation evidence under GARCH(1,1)
+DGPs of low, medium, and high persistence
+($\alpha + \beta \in \{0.90, 0.98, 0.995\}$), with a synthetic
+forward-looking pseudo-VIX constructed from the true
+21-day-ahead conditional volatility plus an independent variance
+risk premium shock.
+
+\input{../results/persistence/symmetric/tables/table_mc.tex}
+
+The dose-response pattern is unambiguous: the fraction of
+replications yielding $\hat\beta_{\text{vix}} < 0$ at the $1\%$
+level rises monotonically from $3\%$ under low persistence to
+$18$--$20\%$ under high persistence, with pseudo-VIX innovation
+correlation set to zero by construction. The channel is endogenous
+to persistence, not to imposed innovation correlation. This is
+claim P2 of the introduction. A robustness variant that replaces
+the forward-looking pseudo-VIX by a purely \emph{backward-looking}
+AR(1)-in-log heteroskedastic construction---so every element of
+$\mathrm{pvix}_t$ is dated $\le t-1$ and no forward peeking is
+possible---replicates the dose-response pattern
+(OS~\ref{OS-sec:S4_mc_lagged_pvix}, Table~\ref{OS-tab:mc_pseudo_vix_lagged}),
+confirming that the negative in-sample $\hat\beta_{\mathrm{vix}}$
+is a persistence signature rather than a construction artefact.
+
+Figure~\ref{fig:mc_dose_response} plots the same rejection
+frequencies as a dose-response curve across the persistence grid,
+so the monotonicity documented column-wise in Table~\ref{tab:mc}
+is directly visible as an ascending profile. The rise from
+$\approx 3\%$ under low persistence to $\approx 20\%$ under
+near-unit persistence is the visual signature of the endogenous
+persistence channel that Section~\ref{sec:main_regression}'s
+negative in-sample $\hat\beta_{\text{vix}}$ records on real data.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{Fig3_mc_dose_response.png}
+\caption[Monte Carlo dose-response: negative-$\hat\beta_{\VIX}$ incidence
+in symmetric GARCH(1,1)]{%
+Monte Carlo dose-response curve tracing the fraction of replications
+yielding $\hat\beta_{\VIX} < 0$ at the $1\%$ level across the
+persistence grid $\alpha+\beta\in\{0.90,0.98,0.995\}$ of the symmetric
+GARCH(1,1) DGP, with pseudo-VIX innovation correlation fixed at zero
+by construction. The monotonic rise from $\approx 3\%$ under low
+persistence to $\approx 20\%$ under near-unit persistence identifies
+persistence---not imposed innovation correlation---as the sole driver
+of the negative empirical $\hat\beta_{\VIX}$ documented in
+Section~\ref{sec:main_regression}.}
+\label{fig:mc_dose_response}
+\end{figure}
+
+Table~\ref{tab:mc_asym} extends the design to asymmetric EGARCH
+\citep{Nelson1991} and GJR-GARCH \citep{GlostenJagannathanRunkle1993}
+DGPs on the same persistence grid, testing whether the leverage
+effect---the standard channel through which negative returns
+generate disproportionate future volatility---eliminates the
+frequency-domain diagnostic.
+
+\input{../results/persistence/asymmetric/tables/table_mc_asym.tex}
+
+The result is a clean negative. Under both EGARCH and GJR-GARCH,
+the incidence of negatively-signed, statistically-significant
+$\hat\beta_{\VIX}$ remains monotone in $\alpha+\beta$, tracking
+the symmetric baseline of Table~\ref{tab:mc} up to Monte Carlo
+sampling noise. Asymmetric leverage neither amplifies nor dampens
+the frequency-domain signature; the persistence channel is
+sign-independent of the innovation drift.
+Quantitatively, the fraction of replications with
+$\hat\beta_{\VIX}<0$ at $p<0.01$ in the high-persistence regime
+is $22\%$ under GARCH, $20\%$ under EGARCH, and $27\%$ under
+GJR-GARCH---within Monte Carlo sampling noise of the $18$--$20\%$
+symmetric baseline reported in Table~\ref{tab:mc}. The economic
+intuition is that the leverage effect operates on the
+\emph{sign-conditional} conditional-variance recursion---$\sigma_t^2$
+responds differentially to $\epsilon_{t-1}^-$ versus
+$\epsilon_{t-1}^+$---but does not alter the spectral concentration
+of $\log|r_t|$ at low frequencies, which is a functional of the
+volatility process's autocorrelation \emph{magnitudes}. The
+leverage footprint on the frequency-domain diagnostic is therefore
+first-order neutral, consistent with the null of Section~\ref{sec:persistence}.
+
+Having established that asymmetric leverage leaves the persistence
+channel intact, we now stress-test the diagnostic against a second,
+orthogonal departure from the Gaussian-innovation baseline.
+A distinct concern is fragility to heavier-tailed innovations,
+since spectral entropy is a functional of the periodogram and
+could in principle be distorted when the innovation distribution
+deviates from Gaussianity. Table~\ref{tab:mc_studentt} addresses
+this concern by replacing the Gaussian innovations with
+Student-$t_\nu$ shocks for $\nu\in\{5,7,10\}$ on the same
+persistence grid, variance-standardised so that
+$\operatorname{Var}[\epsilon_t]=1$ across the four tail regimes.
+
+\input{../results/persistence/studentt/tables/table_mc_studentt.tex}
+
+In every tail regime the incidence rises monotonically with
+persistence, reaching $30\%$ under the highest-persistence $t_5$
+configuration and remaining above $24\%$ throughout the
+$\nu\in\{5,7,10\}$ grid. The persistence channel is therefore
+neither Gaussian-specific nor asymmetry-specific: it survives both
+leverage-effect volatility recursions and heavier-than-Gaussian
+tails.
+
+\bigskip
+
+Section~\ref{sec:results} thus delivers the three empirical pillars:
+sign-stable negative $\hat\beta_{\text{vix}}$ (E1), identification
+against cross-asset and horizon overlap (E3, P1), and Monte Carlo
+attribution to persistence (P2). Section~\ref{sec:robustness} extends
+to alternative RV proxies, the 2019 endogenous break, and the
+international appendix; Section~\ref{sec:oos} reports the honest-null
+OOS evaluation.

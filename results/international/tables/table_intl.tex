@@ -1,0 +1,25 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Cross-country robustness: FTEI-family $\beta_{\VIX}$ estimates}
+\label{tab:intl}
+\small
+\begin{tabular}{llccc}
+\toprule
+Market & Region & $\beta_{\VIX}$ (FTEI-M) & $\beta_{\VIX}$ (FTEI-R1) & $\beta_{\VIX}$ (FTEI-R2) \\
+\midrule
+DAX 30 & Europe & $-0.00053^{***}$\;$(0.00020)$ & $-0.00094^{***}$\;$(0.00023)$ & $-0.00050^{***}$\;$(0.00019)$ \\
+FTSE 100 & Europe & $-0.00043^{**}$\;$(0.00021)$ & $-0.00091^{***}$\;$(0.00025)$ & $-0.00058^{***}$\;$(0.00016)$ \\
+CAC 40 & Europe & $-0.00043^{**}$\;$(0.00019)$ & $-0.00106^{***}$\;$(0.00023)$ & $-0.00112^{***}$\;$(0.00021)$ \\
+Nikkei 225 & Asia & $-0.00056^{***}$\;$(0.00010)$ & $-0.00112^{***}$\;$(0.00020)$ & $-0.00095^{***}$\;$(0.00016)$ \\
+Hang Seng & Asia & $-0.00028^{**}$\;$(0.00012)$ & $-0.00070^{***}$\;$(0.00018)$ & $-0.00045^{***}$\;$(0.00013)$ \\
+Shanghai Composite & Asia & $+0.00024^{**}$\;$(0.00010)$ & $+0.00011^{}$\;$(0.00011)$ & $+0.00025^{*}$\;$(0.00013)$ \\
+\midrule
+\multicolumn{5}{l}{Negative $\beta$: 15/18. Negative \& $p<0.05$: 15/18.} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} HAC standard errors (Newey--West, lag $=5$) in parentheses. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$. Sample: 2000-01-03 to 2024-12-30. CBOE VIX is used as the global risk-appetite proxy for all markets (Rey, 2015). $\FTEI_t = \alpha + \beta_{\mathrm{vol}}\RV_t + \beta_{\mathrm{liq}}\Liq_t + \beta_{\VIX}\VIX_t + \varepsilon_t$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

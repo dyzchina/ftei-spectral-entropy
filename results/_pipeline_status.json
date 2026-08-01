@@ -1,0 +1,12 @@
+{
+  "run_at_utc": "2026-08-01T02:23:57.289478Z",
+  "dry_run": false,
+  "stages": [
+    {
+      "idx": 6,
+      "name": "oos_forecast",
+      "status": "ok",
+      "elapsed_s": 46.23457479476929
+    }
+  ]
+}

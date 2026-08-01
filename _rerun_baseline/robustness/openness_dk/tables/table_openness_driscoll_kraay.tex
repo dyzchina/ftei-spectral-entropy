@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Openness $\times$ VIX interaction under Driscoll--Kraay standard errors. Specification is identical to Table~\ref{tab:openness_interaction_R2} except that standard errors are computed via the \citet{DriscollKraay1998} SCC estimator (Bartlett kernel, bandwidth $L = 9$ chosen by the \citet{NeweyWest1994} rule $L = \lfloor 4(T/100)^{2/9} \rfloor$), which is robust to arbitrary cross-sectional dependence in $u_{it}$ in addition to serial correlation up to lag $L$. Column (4) reports the fixed-effects Newey--West HAC comparator (main-paper specification) for direct benchmarking.}
+\label{tab:openness_driscoll_kraay}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & (1) DK Pooled & (2) DK Pooled+Int. & (3) DK FE+Int. & (4) HAC FE+Int. \\
+\midrule
+$\beta_{\VIX}$ & -0.00065$^{***}$ & -0.00006 & +0.00031$^{**}$ & +0.00031$^{*}$ \\
+ & $[t=-8.75]$ & $[t=-0.72]$ & $[t=2.88]$ & $[t=2.01]$ \\
+$\beta_{\VIX \times \text{Open}}$ & --- & -0.00064$^{***}$ & -0.00098$^{***}$ & -0.00098$^{***}$ \\
+ & --- & $[t=-11.55]$ & $[t=-8.23]$ & $[t=-5.76]$ \\
+\midrule
+Country FE & No & No & Yes & Yes \\
+Cross-sec.\ dep.\ robust & Yes & Yes & Yes & No \\
+$L$ (bandwidth) & 9 & 9 & 9 & 5 \\
+$R^2$ & 0.056 & 0.089 & 0.142 & 0.142 \\
+$N$   & 8381 & 8381 & 8381 & 8381 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Empirical-headline $\FTEIRb$ (input $= r_t^2$), $252$-day rolling window with step-size $5$. Openness is the \citet{ChinnIto2006} KAOPEN index (normalized $[0,1]$, 2000--2020 average). Driscoll--Kraay SE aggregates the cross-sectional score $h_t = \sum_i x_{it}\hat u_{it}$ before applying the Bartlett-weighted lag correction, delivering robustness to arbitrary cross-country residual correlation induced by global risk factors. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,56 @@
+{
+  "run_at": "2026-07-27T12:33:10.496447Z",
+  "start": "2000-01-01",
+  "end": "2024-12-31",
+  "group": "cboe_placebo",
+  "companion_to": "MANIFEST.json",
+  "purpose": "CBOE cross-asset volatility placebo family supporting Section 5.3 (Referee-Response Module C). Replaces the delisted Yahoo VSTOXX (^V2TX).",
+  "items": [
+    {
+      "path": "OVXCLS.csv",
+      "rows": 4444,
+      "first_date": "2007-05-10",
+      "last_date": "2024-12-31",
+      "columns": [
+        "OVXCLS"
+      ],
+      "md5": "e7660972b445d9eb196656466826b635",
+      "bytes": 79599,
+      "source": "fred",
+      "series_id": "OVXCLS",
+      "subgroup": "cboe_placebo",
+      "description": "CBOE Crude Oil ETF Volatility Index"
+    },
+    {
+      "path": "GVZCLS.csv",
+      "rows": 4176,
+      "first_date": "2008-06-03",
+      "last_date": "2024-12-31",
+      "columns": [
+        "GVZCLS"
+      ],
+      "md5": "ef8a00c1d770bf3b055275df89ecc9e9",
+      "bytes": 74718,
+      "source": "fred",
+      "series_id": "GVZCLS",
+      "subgroup": "cboe_placebo",
+      "description": "CBOE Gold ETF Volatility Index"
+    },
+    {
+      "path": "EVZCLS.csv",
+      "rows": 4314,
+      "first_date": "2007-11-01",
+      "last_date": "2024-12-31",
+      "columns": [
+        "EVZCLS"
+      ],
+      "md5": "4a7b8f4c11521846f362754cc2ed857c",
+      "bytes": 74533,
+      "source": "fred",
+      "series_id": "EVZCLS",
+      "subgroup": "cboe_placebo",
+      "description": "CBOE EuroCurrency ETF Volatility Index"
+    }
+  ],
+  "errors": []
+}

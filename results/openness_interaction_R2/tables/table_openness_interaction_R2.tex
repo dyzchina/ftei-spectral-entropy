@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{FTEI-R2 replication of the openness $\times$ VIX panel interaction. Identical specification to Table~\ref{tab:openness_interaction} except that the outcome is $\FTEIRb_{it}$ (input $= r_t^2$) rather than $\FTEIM_{it}$. Openness is the Chinn--Ito KAOPEN index (normalized $[0,1]$, 2000--2020 average). Column (1) is the pooled baseline; columns (2) and (3) add the interaction, with and without country fixed effects. Standard errors are HAC (Newey--West, $5$ lags).}
+\label{tab:openness_interaction_R2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+ & (1) Pooled & (2) Pooled + Int. & (3) FE + Int. \\
+\midrule
+$\beta_{\VIX}$ & -0.00065$^{***}$ & -0.00006 & +0.00031$^{*}$ \\
+ & $[t=-8.02]$ & $[t=-0.64]$ & $[t=2.01]$ \\
+$\beta_{\VIX \times \text{Open}}$ & --- & -0.00064$^{***}$ & -0.00098$^{***}$ \\
+ & --- & $[t=-8.28]$ & $[t=-5.76]$ \\
+\midrule
+Country FE & No & No & Yes \\
+$R^2$ & 0.056 & 0.089 & 0.142 \\
+$N$   & 8381 & 8381 & 8381 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Canonical $\FTEIRb$ (input $= r_t^2$), $252$-day rolling window with step-size $5$. $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

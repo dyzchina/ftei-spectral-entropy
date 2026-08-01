@@ -1,0 +1,77 @@
+{
+  "utc_completed": "2026-07-27T10:31:09Z",
+  "spec": "empirical-headline FTEI-R2, Barunik-Krehlik 2018 GFEVD",
+  "response_to_referee": "M3(3) frequency-domain identification of FTEI-VIX channel",
+  "var_order": 5,
+  "omega_grid": 400,
+  "bands": {
+    "Short (1--5d)": [
+      1.2566370614359172,
+      3.141592653589793
+    ],
+    "Medium (5--22d)": [
+      0.28559933214452665,
+      1.2566370614359172
+    ],
+    "Long (>22d)": [
+      0.0031415926535897933,
+      0.28559933214452665
+    ]
+  },
+  "results": {
+    "S&P 500": {
+      "var_order": 5,
+      "Short (1--5d)": {
+        "FROM_VIX_TO_FTEI": 0.0022323608072924023,
+        "FROM_FTEI_TO_VIX": 0.0002986204916168001,
+        "NET_FTEI_TO_VIX": -0.0019337403156756022
+      },
+      "Medium (5--22d)": {
+        "FROM_VIX_TO_FTEI": 0.0013787120206795195,
+        "FROM_FTEI_TO_VIX": 0.0005184717723448902,
+        "NET_FTEI_TO_VIX": -0.0008602402483346293
+      },
+      "Long (>22d)": {
+        "FROM_VIX_TO_FTEI": 0.00022107319523154587,
+        "FROM_FTEI_TO_VIX": 0.011942101509910607,
+        "NET_FTEI_TO_VIX": 0.01172102831467906
+      }
+    },
+    "NASDAQ Composite": {
+      "var_order": 5,
+      "Short (1--5d)": {
+        "FROM_VIX_TO_FTEI": 0.0022805132164093462,
+        "FROM_FTEI_TO_VIX": 0.0018122806039603545,
+        "NET_FTEI_TO_VIX": -0.00046823261244899176
+      },
+      "Medium (5--22d)": {
+        "FROM_VIX_TO_FTEI": 0.001996098632715211,
+        "FROM_FTEI_TO_VIX": 0.0016601035261064924,
+        "NET_FTEI_TO_VIX": -0.00033599510660871855
+      },
+      "Long (>22d)": {
+        "FROM_VIX_TO_FTEI": 0.0001225343562592206,
+        "FROM_FTEI_TO_VIX": 0.008222002472652992,
+        "NET_FTEI_TO_VIX": 0.008099468116393772
+      }
+    },
+    "Dow Jones": {
+      "var_order": 5,
+      "Short (1--5d)": {
+        "FROM_VIX_TO_FTEI": 0.002023582491763674,
+        "FROM_FTEI_TO_VIX": 0.0008047161383265168,
+        "NET_FTEI_TO_VIX": -0.001218866353437157
+      },
+      "Medium (5--22d)": {
+        "FROM_VIX_TO_FTEI": 0.0003809306254937119,
+        "FROM_FTEI_TO_VIX": 0.0005749984062538231,
+        "NET_FTEI_TO_VIX": 0.00019406778076011116
+      },
+      "Long (>22d)": {
+        "FROM_VIX_TO_FTEI": 0.00038807141964207004,
+        "FROM_FTEI_TO_VIX": 0.010440507029367508,
+        "NET_FTEI_TO_VIX": 0.010052435609725439
+      }
+    }
+  }
+}

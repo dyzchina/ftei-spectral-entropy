@@ -1,0 +1,61 @@
+%% ============================================================
+%%  A Spectral-Entropy Diagnostic of Volatility in the Frequency Domain:
+%%  Asymptotic Theory and Evidence from Equity Markets
+%%
+%%  Authors:  Hongjun Gou (ICBC Beijing) + Yongjun Hua (Chongqing University)
+%%  Target:   Econometrica  (v3.0 verified-reproducibility package, 2026-07-30)
+%%
+%%  Compile:  xelatex ftei_econometrica.tex  (run twice for refs)
+%%
+%%  This master file wires up the modular sources:
+%%    00_anchor_frozen.tex          -- Title + Abstract + §1 (FROZEN)
+%%    section2_ftei_family.tex      -- §2 (regenerated)
+%%    section3_asymptotic_theory.tex-- §3 (copied, Rem 3.1/3.2 preserved)
+%%    section5_empirical.tex        -- §5 empirical results         (R3)
+%%    section6_robustness.tex       -- §6 robustness suite           (R4)
+%%    section7_oos.tex              -- §7 out-of-sample              (R4)
+%%    section8_conclusion.tex       -- §8 conclusion                 (R4)
+%%    appendix_reproducibility.tex  -- Appendix                      (R5)
+%%    references.tex                -- inline thebibliography (43 entries)
+%%
+%%  Package tag: v3.0 (verified-reproducibility refresh; 2026-07-30)
+%%    - 35/35 LaTeX tables regenerated from data/raw/, zero numerical drift
+%%    - P1: 4 dead \bibitem entries removed (Andrews1993, DriscollKraay1998,
+%%          FrischWaugh1933, Lovell1963)
+%%    - P2: §8 sign-preservation qualified by 2019 endogenous break
+%%    - P3: Table 5 GARCH baseline row footnoted (independent M=100 draw)
+%% ============================================================
+\documentclass[12pt, a4paper]{article}
+\input{preamble.tex}
+
+\begin{document}
+
+%% ─── FROZEN MAIN AXIS ─────────────────────────────────────────
+\input{00_anchor_frozen.tex}
+
+%% ─── §2  The FTEI Family: Definitions and Properties ─────────
+\input{section2_ftei_family.tex}
+
+%% ─── §3  Asymptotic Theory  ───────────────────────────────────
+\input{section3_asymptotic_theory.tex}
+
+%% ─── §5  Empirical Results                (R3, 2026-07-27)  ──
+\input{section5_empirical.tex}
+
+%% ─── §6  Robustness Suite                 (R4, 2026-07-27)  ──
+\input{section6_robustness.tex}
+
+%% ─── §7  Out-of-Sample Forecast Evaluation (R4)             ──
+\input{section7_oos.tex}
+
+%% ─── §8  Conclusion                        (R4)             ──
+\input{section8_conclusion.tex}
+
+%% ─── References  ─────────────────────────────────────────────
+\bigskip
+\begingroup
+\small
+\input{references.tex}
+\endgroup
+
+\end{document}

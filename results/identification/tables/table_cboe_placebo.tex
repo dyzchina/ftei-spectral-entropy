@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Cross-asset volatility-index placebo. Column ``$\VIX_t$'' repeats the baseline empirical-headline $\FTEIRb$ regression on US equity indices; the subsequent columns substitute the CBOE Crude-Oil (OVX), Gold (GVZ), and EuroCurrency (EVZ) volatility indices for the CBOE VIX. If the FTEI--VIX relation were a volatility-on-volatility mechanical loop, all four coefficients should be similarly negative; if it is US-equity specific, only column 1 should be large and significant.}
+\label{tab:cboe_placebo}
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{lcccc}
+\toprule
+Index (US) & $\VIX_t$ & OVX (oil) & GVZ (gold) & EVZ (Euro FX) \\
+\midrule
+S\&P 500 & $-0.00090^{***}\,(0.00018)$ & $-0.00028^{***}\,(0.00010)$ & $-0.00105^{***}\,(0.00026)$ & $-0.00097^{*}\,(0.00051)$ \\
+ & $[t=-5.00]$ & $[t=-2.77]$ & $[t=-4.10]$ & $[t=-1.88]$ \\
+NASDAQ Composite & $-0.00089^{***}\,(0.00014)$ & $-0.00026^{***}\,(0.00009)$ & $-0.00078^{***}\,(0.00022)$ & $-0.00010^{}\,(0.00051)$ \\
+ & $[t=-6.46]$ & $[t=-2.75]$ & $[t=-3.52]$ & $[t=-0.21]$ \\
+Dow Jones & $-0.00088^{***}\,(0.00020)$ & $-0.00035^{***}\,(0.00011)$ & $-0.00111^{***}\,(0.00025)$ & $-0.00170^{***}\,(0.00049)$ \\
+ & $[t=-4.45]$ & $[t=-3.20]$ & $[t=-4.53]$ & $[t=-3.45]$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} OVX, GVZ, and EVZ are downloaded from FRED (series IDs OVXCLS, GVZCLS, EVZCLS); their samples begin in 2007--2008 rather than 2000, so the aligned regressions use $N\approx 800$--$850$ FTEI midpoints. The VSTOXX index originally proposed in the paper was withdrawn from Yahoo Finance in 2024, and stooq now serves an anti-bot page; the FRED CBOE VIX family provides a stronger placebo because three distinct asset classes are tested simultaneously. Bartlett HAC, lag $=5$. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

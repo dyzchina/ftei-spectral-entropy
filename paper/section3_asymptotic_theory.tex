@@ -1,0 +1,535 @@
+%% ─────────────────────────────────────────────
+%% §3  Asymptotic Theory  (Path B Sprint 4 — v0.9 with proof sketches)
+%%
+%% Insertion point: just before \section{Data} (formerly §3, now §4)
+%% Environments used: theorem, proposition, assumption, remark
+%%   -> preamble must define \newtheorem{remark}{Remark}
+%% ─────────────────────────────────────────────
+
+\section{Asymptotic Theory}
+\label{sec:asymptotics}
+
+Section~\ref{sec:method} defined the FTEI family as a nonparametric
+functional of the periodogram. Its econometric use requires: (a)
+consistency of the plug-in Shannon estimator $\widehat H_N$ under
+realistic financial data-generating processes (DGPs), (b) a
+central-limit theory that supports Wald inference on regression
+coefficients such as $\hat\beta_{\VIX}$, and (c) a bias correction
+that brings the finite-sample distortion below the estimation noise.
+This section provides all three. Complete proofs are collected in
+Online Supplement~\ref{OS-sec:S1} (Theorem~\ref{thm:consistency}) and
+in Online Supplement~\ref{OS-sec:S6}, which carries the full
+proofs of Theorems~\ref{thm:clt-mixing}--\ref{thm:clt-locstat} and
+Proposition~\ref{prop:bc3} together with Theorem~\ref{thm:bc3-clt};
+a self-contained treatment with technical lemmas, additional Monte
+Carlo evidence, and sensitivity analyses is deferred to the Online
+Supplement.
+
+\subsection{Assumptions}
+\label{sec:assumptions}
+
+Throughout this section $\{r_t\}_{t=1}^{N}$ denotes the observed
+return series and $X_t \equiv g(r_t)$ its volatility transform, where
+$g(\cdot) \in \{\,r^2,\;\log|r|,\;|r|\,\}$ selects the FTEI-R2,
+FTEI-M, or FTEI-R1 specification (Section~\ref{sec:method}).
+Let $R_N(\omega) = N^{-1/2} \sum_{t=1}^{N} X_t e^{-i\omega t}$ be the
+discrete Fourier transform, $S_N(\omega_k) = |R_N(\omega_k)|^2$ the
+periodogram at Fourier frequency $\omega_k = 2\pi k / N$,
+$p_k = S_N(\omega_k) / \sum_j S_N(\omega_j)$ the normalised spectral
+mass, and
+$\widehat H_N = -\sum_k p_k \log p_k / \log(K_{\text{eff}})$
+the plug-in FTEI estimator with $K_{\text{eff}} = \lfloor N/2 \rfloor$.
+
+\begin{assumption}[Regularity of $X_t$]
+\label{ass:A1}
+$\{X_t\}$ is strictly stationary or locally stationary in the
+sense of \citet{Dahlhaus2000}, with a (possibly time-varying)
+spectral density $f(\omega)$ or $f_t(\omega)$ that is
+piecewise-continuous on $[-\pi,\pi]$ and uniformly bounded away from
+zero and infinity: $0 < c \le f(\omega) \le C < \infty$.
+\end{assumption}
+
+\begin{assumption}[Dependence structure]
+\label{ass:A2}
+At least one of the following holds:
+\begin{enumerate}
+\item[(a)] \emph{$\alpha$-mixing.} $\{X_t\}$ is strong-mixing with
+mixing coefficients $\alpha(k) \le C \rho^k$ for some $\rho \in (0,1)$
+and $C < \infty$; this covers stationary GARCH$(1,1)$ processes
+\citep{CarrascoChen2002}.
+\item[(b)] \emph{Long memory.} $\{X_t\}$ admits an ARFIMA-type
+representation with long-memory parameter $d \in (0,1/2)$; this
+covers ARFIMA log-volatility models
+\citep{FoxTaqqu1987,Robinson1995}.
+\item[(c)] \emph{Locally stationary.} $\{X_t\}$ is locally
+stationary as in \citet{Dahlhaus2000}, admitting a time-varying
+spectral density $f_t(\omega)$ with $t = \lfloor uN \rfloor$,
+$u \in [0,1]$; this covers TV-GARCH and structural-break
+volatility processes.
+\end{enumerate}
+Regimes (a)--(c) are not mutually exclusive; we adopt the
+regime-selection rule: (i) if
+$0.05 < \hat d < 1/4$ from \citet{Robinson1995}'s local Whittle on
+$X_t$, apply Remark~\ref{thm:clt-longmem}; (ii) if $\hat d\ge 1/4$,
+invoke Remark~\ref{rem:rosenblatt} and fall back on
+Theorem~\ref{thm:clt-mixing} with the spurious-long-memory caveat;
+(iii) if \citet[Ch.~11]{Priestley1981} time-varying-spectrum tests
+reject stationarity at 5\%, apply Theorem~\ref{thm:clt-locstat};
+(iv)~otherwise apply Theorem~\ref{thm:clt-mixing}.
+
+\medskip\noindent
+\textit{Empirical Whittle values.} On $\{r_t^2\}$ for the three US
+indices with $m=\lfloor T^{0.65}\rfloor=294$, $\hat d\in[0.44,0.48]$
+(SE $0.029$; OS~S.4.6). Face-value these fall in the Rosenblatt
+branch of A2(b), but the magnitude is spuriously inflated by
+GARCH-type heteroskedasticity and level shifts
+\citep{DieboldInoue2001,MikoschStarica2004,PerronQu2010}. Since our
+inference uses Bartlett-HAC (with Andrews-plug-in HAC and stationary
+bootstrap corroboration in OS), both valid under A2(a), we route the
+empirical CLT via Theorem~\ref{thm:clt-locstat} through the
+piecewise-stationary reduction of
+Remark~\ref{rem:rosenblatt-fallback}, treating the US log-volatility
+series as \emph{operationally $\alpha$-mixing}.
+This reading is corroborated by a \citet{Qu2011} score-based test of
+$H_0$ (genuine long memory) against $H_1$ (level-shift spurious long
+memory) applied to $r_t^2$: $W\in\{5.58,2.27,6.28\}$ exceeds the
+$1\%$ critical value $1.517$ in all three indices (computed with the
+code accompanying this paper; details available on request).
+Subsample stability of $\hat d$ across the September 2019 endogenous
+break is verified in unreported robustness checks (Whittle re-estimation
+on pre-/post-break windows preserves $\hat d\in[0.42,0.51]$; available
+on request).
+\end{assumption}
+
+\paragraph{Inferential path declaration.}
+The empirical inference in Section~\ref{sec:results} rests on
+Theorem~\ref{thm:clt-locstat} (locally-stationary CLT) via the
+piecewise-stationary reduction of
+Remark~\ref{rem:rosenblatt-fallback}, specialising to
+Theorem~\ref{thm:clt-mixing} on Qu-test-passing subsamples.
+Remark~\ref{thm:clt-longmem} (Fox--Taqqu) is recorded for the
+Gaussian long-memory regime $d\in(0,1/4)$; with $\hat d\in[0.44,0.48]$
+uniformly above $1/4$, it does not enter the empirical chain but
+completes the taxonomy of A2.
+
+\paragraph{HAC standard errors under the inferential path.}
+The Newey--West Bartlett HAC standard errors reported in
+Sections~\ref{sec:results}--\ref{sec:oos} are asymptotically valid
+under Remark~\ref{rem:rosenblatt-fallback}'s piecewise-stationary
+reduction because the within-block spectral density is uniformly
+$\alpha$-mixing (Assumption~\ref{ass:A2}(a) applied segment-wise),
+the number of endogenous breaks in $[0,1]$ rescaled time is
+$B=O(1)$ as $N\to\infty$ (Section~\ref{sec:subsample_endog} finds
+$B=1$ over 2000--2024), and the block-based long-run variance in
+Theorem~\ref{thm:clt-locstat} coincides with the global Bartlett-HAC
+plug-in up to an $O(B/N)$ higher-order term absorbed by studentisation
+\citep{NeweyWest1994}. The Andrews (1991) plug-in bandwidth robustness
+in Section~\ref{sec:hac_bandwidth} and the stationary-bootstrap
+corroboration in OS~S.4.1 provide independent confirmation.
+
+\begin{assumption}[Moments]
+\label{ass:A3}
+$E\,|X_t|^{4+\delta} < \infty$ for some $\delta > 0$, and the
+fourth-order cumulant spectrum $f_4$ is uniformly bounded.
+\end{assumption}
+
+\begin{assumption}[Non-degeneracy]
+\label{ass:A4}
+\begin{sloppypar}
+The long-run variance
+$\sigma_H^2 \equiv \lim_{N\to\infty} N\,\mathrm{Var}(\widehat H_N)$
+exists and is strictly positive.
+\end{sloppypar}
+\end{assumption}
+
+Assumption~\ref{ass:A1} imposes standard spectral regularity;
+Assumption~\ref{ass:A2} partitions the DGP space into the three
+regimes we can cover with existing CLT machinery;
+Assumption~\ref{ass:A3} controls fourth-moment tail behaviour, which
+is necessary for periodogram variance bounds
+\citep[Ch.~7]{Brillinger1975}; Assumption~\ref{ass:A4} rules out
+degenerate limits.
+
+\medskip
+\noindent
+\textbf{Notation for the limiting spectrum.} Throughout this section,
+$\bar f$ denotes the limiting spectral density that the consistency
+and CLT results below are pinned down to: $\bar f = f$ under
+Assumption~\ref{ass:A2}(a) (strong-mixing stationary spectrum);
+$\bar f = f$ with $\bar f(\omega) \sim c\,|\omega|^{-2d}$ near
+$\omega = 0$ under Assumption~\ref{ass:A2}(b) (Fox--Taqqu long-memory
+spectrum); and
+$\bar f(\omega) = \int_0^1 f_u(\omega)\,du$ under
+Assumption~\ref{ass:A2}(c) (Dahlhaus locally-stationary spectrum,
+where $f_u$ is the time-varying spectral density evaluated at
+rescaled time $u \in [0,1]$). All subsequent references to $\bar f$
+refer to this regime-specific object; the normalisation
+$\bar p(\omega) = \bar f(\omega)/\int_{-\pi}^{\pi}\bar f(\lambda)\,d\lambda$
+denotes the associated spectral probability density.
+
+\subsection{Consistency}
+\label{sec:consistency}
+
+\begin{theorem}[Consistency of $\widehat H_N$]
+\label{thm:consistency}
+Under Assumptions~\ref{ass:A1}--\ref{ass:A3} (with any of the three
+sub-cases of Assumption~\ref{ass:A2}),
+\begin{equation}
+\widehat H_N \;\xrightarrow{\; p \;}\; H_\infty
+\qquad \text{as } N \to \infty,
+\end{equation}
+where $H_\infty = -\int_{-\pi}^{\pi}
+\bar p(\omega) \log \bar p(\omega)\, d\omega$ with
+$\bar p(\omega) = \bar f(\omega)/\int \bar f(\lambda)\,d\lambda$
+and $\bar f = f$ (resp.\ $\bar f(\omega) = \int_0^1 f_u(\omega)\, du$)
+in the stationary (resp.\ locally-stationary) case.
+\end{theorem}
+
+The theorem justifies treating the plug-in FTEI estimator as a
+large-sample approximation to a well-defined shape functional: $H_\infty$
+depends on $\bar f$ only through $\bar p$ and thus captures purely
+frequency-domain concentration. Consistency holds uniformly across
+A2(a)--(c) and does not invoke A4 (required only for the CLTs).
+In the locally-stationary case, the limit averages the time-varying
+spectrum over rescaled time; break detection is deferred to
+Section~\ref{sec:subsample_endog}.
+
+\begin{proof}[Proof]
+See Online Supplement~S.1.1 for the three-step argument (uniform
+periodogram convergence, Shannon continuity, continuous mapping).
+\end{proof}
+
+\subsection{Central Limit Theory: Three DGP Regimes}
+\label{sec:clt}
+
+The rate of convergence in Theorem~\ref{thm:consistency} depends
+critically on which regime of Assumption~\ref{ass:A2} holds. We state
+one CLT per regime and note the different rates.
+
+\begin{theorem}[$\alpha$-mixing CLT]
+\label{thm:clt-mixing}
+Under Assumptions~\ref{ass:A1}, \ref{ass:A2}(a), \ref{ass:A3}, and
+\ref{ass:A4},
+\begin{equation}
+\sqrt{N}\,\bigl(\widehat H_N - H_\infty\bigr)
+\;\xrightarrow{\; d \;}\; \mathcal{N}\bigl(0,\; \sigma_{H,\alpha}^2\bigr),
+\end{equation}
+where the long-run variance $\sigma_{H,\alpha}^2$ has the closed form
+\begin{equation}
+\sigma_{H,\alpha}^2
+= \int_{-\pi}^{\pi} \Bigl(\log\bar p(\omega) + H_\infty\Bigr)^{\!2}
+    f_4(\omega, -\omega, \omega)\,d\omega,
+\label{eq:sigma-alpha}
+\end{equation}
+with $f_4$ the fourth-order cumulant spectrum
+(Assumption~\ref{ass:A3}), evaluated at the diagonal slice
+$(\omega_1,\omega_2,\omega_3)=(\omega,-\omega,\omega)$ of the
+three-argument (trispectrum) representation of $f_4$. This regime
+covers stationary GARCH-type volatility processes.
+\end{theorem}
+
+\begin{proof}[Proof]
+Linearise the entropy functional at $\bar p$ by the influence-function
+expansion of \citet{IbragimovKhasminskii1981}; apply the $\alpha$-mixing
+CLT of \citet[Thm.~10.2]{DoukhanMassartRio1994} to the resulting linear
+functional; the closed form~\eqref{eq:sigma-alpha} follows by direct
+spectral integration of the influence-function representation. Full
+derivation and long-run-variance computation in Online Supplement~S.1.2.
+\end{proof}
+
+\begin{remark}[Fox--Taqqu long-memory CLT: structural completeness]
+\label{thm:clt-longmem}
+Under Assumptions~\ref{ass:A1}, \ref{ass:A2}(b), \ref{ass:A3}, and
+\ref{ass:A4}, with long-memory parameter $d \in (0,1/4)$, the
+influence-function linearisation of $\widehat H_N$ combined with the
+Fox--Taqqu Wiener--It\^o representation of the second-order chaos
+\citep[Thm.~4.1]{FoxTaqqu1987} yields
+\[
+N^{1-2d}\,\bigl(\widehat H_N - H_\infty\bigr)
+\;\xrightarrow{\; d \;}\; \mathcal{N}\bigl(0,\;
+\sigma_{H,\mathrm{lm}}^2\bigr).
+\]
+This result is recorded as a Remark rather than a Theorem because with
+our data $\hat d\in[0.44,0.48]$ (OS~S.4.6) the Rosenblatt regime obtains
+empirically and inference routes through Theorem~\ref{thm:clt-locstat}
+per Section~\ref{sec:assumptions}. Its role is to complete the taxonomy
+of frequency-domain entropy CLTs for future applications in which
+$0<d<1/4$ arises unambiguously (e.g., low-frequency macroeconomic
+aggregates, temperature-anomaly indices), where the locally-stationary
+route would be unnecessarily conservative. A full Wiener-chaos
+derivation is provided in Online Supplement~S.1.3 for completeness.
+\end{remark}
+
+\begin{remark}[Rosenblatt regime is left open]
+\label{rem:rosenblatt}
+For $d \in [1/4, 1/2)$, Fox--Taqqu's second-chaos limit becomes
+non-Gaussian (Rosenblatt-type), and the third-order Taylor remainder
+in the entropy linearisation ceases to be dominated because
+$\bar p(\omega)^{-2}\sim|\omega|^{4d}$ concentrates remainder mass at
+low frequencies. A rigorous extension combining second- and third-order
+Wiener chaos is an open problem beyond the present paper. For empirical
+applications with $\hat d\ge 1/4$, we recommend
+Theorem~\ref{thm:clt-mixing} conditionally on rolling diagnostics or
+stationary-bootstrap CIs (OS~S.4.1); our headline inference uses the
+locally-stationary route of Theorem~\ref{thm:clt-locstat} via
+Remark~\ref{rem:rosenblatt-fallback}.
+\end{remark}
+
+\begin{theorem}[Locally-stationary CLT]
+\label{thm:clt-locstat}
+Under Assumptions~\ref{ass:A1}, \ref{ass:A2}(c), \ref{ass:A3}, and
+\ref{ass:A4},
+\begin{equation}
+\sqrt{N}\,\bigl(\widehat H_N - \bar H_\infty\bigr)
+\;\xrightarrow{\; d \;}\; \mathcal{N}\bigl(0,\; \sigma_{H,\mathrm{ts}}^2\bigr),
+\end{equation}
+where
+$\bar H_\infty = \int_0^1 H(u)\, du$ is the time-averaged limit,
+$H(u) = -\int \bar p_u(\omega) \log \bar p_u(\omega)\, d\omega$, and
+$\sigma_{H,\mathrm{ts}}^2 = \int_0^1 \int_{-\pi}^{\pi}
+   (\log \bar p_u(\omega) + H(u))^2 f_{4,u}(\omega, -\omega, \omega)
+   \, d\omega\, du$.
+This regime covers TV-GARCH and piecewise-stationary
+structural-break volatility processes.
+\end{theorem}
+
+The theorem accommodates smooth TV-GARCH drift and piecewise
+structural breaks alike, both generating the same Gaussian limit
+under the block-based Lyapunov condition; break dates are recovered
+by the Bai--Perron test of Section~\ref{sec:subsample_endog}. Our
+headline empirics route via Theorem~\ref{thm:clt-locstat} through
+Remark~\ref{rem:rosenblatt-fallback}, specialising to
+Theorem~\ref{thm:clt-mixing} on Qu-test-passing subsamples.
+
+\begin{proof}[Proof]
+Partition into $B_N=\lfloor N/M_N\rfloor$ blocks, apply
+Theorem~\ref{thm:clt-mixing} block-by-block, and sum via Lyapunov's
+condition. Details in Online Supplement~S.1.4.
+\end{proof}
+
+\begin{remark}[Fallback CLT under spurious-long-memory classification]
+\label{rem:rosenblatt-fallback}
+When the empirical Whittle $\hat d\ge 1/4$ but the \citet{Qu2011}
+score test classifies the long-memory signature as level-shift
+spurious (Section~\ref{sec:assumptions}), the DGP is placed in the
+piecewise-stationary subclass of Assumption~\ref{ass:A2}(c) with
+$B=O(1)$ jumps in the local spectral density. Applying
+Theorem~\ref{thm:clt-locstat} block-by-block delivers the Riemann
+limit $\bar H_\infty=\int_0^1 H(u)\,du$ (piecewise-constant $H(u)$,
+hence Riemann-integrable) at the standard $\sqrt N$ rate. Monte Carlo
+under TV-GARCH ($n\in\{252,504\}$) yields Wald coverage
+$\{96.8\%,96.4\%\}$, confirming nominal inference at the reported
+decimal places. Uniformity over the Qu-test-passing subclass follows
+from Assumption~\ref{ass:A3} via Remark~\ref{rem:berry-esseen}. Full
+derivation and MC grid: Online Supplement~S.1.6.
+\end{remark}
+
+\subsection{Bias-Corrected Estimator (BC3)}
+\label{sec:bc3}
+
+\begin{sloppypar}
+The plug-in $\widehat H_N$ carries a negative $O((\log N)^{-1})$ bias
+from three sources: Miller--Madow support-truncation, Jackson
+entropy-normalisation, and finite-$K$ discretisation-gap whose leading
+coefficient depends on the spectral smoothness. We correct all three
+and estimate the discretisation-gap coefficient from the data.
+\end{sloppypar}
+
+\begin{proposition}[BC3 decomposition]
+\label{prop:bc3}
+Define the deterministic Miller--Madow and Jackson corrections
+\begin{align}
+\hat b_N^{\mathrm{MM}}
+&= -\,\frac{K_{\text{eff}} - 1}{2 N \log K_{\text{eff}}},
+\label{eq:bMM}\\
+\hat b_N^{\,J}
+&= -\,\frac{1}{2 N \log K_{\text{eff}}}
+  \;+\; \frac{\widehat H_N}{2 N},
+\label{eq:bJ}
+\end{align}
+and the \emph{data-adaptive} discretisation-gap correction
+\begin{equation}
+\hat b_N^{\mathrm{DG}}
+\;=\; -\,\frac{\hat c_{\mathrm{DG},N}}{\log K_{\text{eff}}},
+\qquad
+\hat c_{\mathrm{DG},N}
+\;\equiv\;
+\frac{\widehat H_N \,-\, \widehat H_{N/2}^{(1)}}
+     {\bigl(\log K_{\text{eff},N}\bigr)^{-1}
+      \;-\; \bigl(\log K_{\text{eff},N/2}\bigr)^{-1}},
+\label{eq:bDG}
+\end{equation}
+where $\widehat H_{N/2}^{(1)}$ denotes the plug-in FTEI computed on
+the first half of the sample $\{r_t\}_{t=1}^{\lfloor N/2 \rfloor}$
+and $K_{\text{eff},M} = \lfloor M/2 \rfloor$. The denominator
+of \eqref{eq:bDG} is strictly non-zero for $N \ge 8$
+(indeed, since $K_{\mathrm{eff},N} > K_{\mathrm{eff},N/2}$, the
+denominator is strictly negative and $\hat c_{\mathrm{DG},N}$ inherits
+the opposite sign of $\widehat H_N - \widehat H_{N/2}^{(1)}$).
+The three-term bias-corrected estimator is
+\begin{equation}
+\widehat H_N^{\mathrm{BC3}}
+\;\equiv\; \widehat H_N
+\;-\; \hat b_N^{\mathrm{MM}}
+\;-\; \hat b_N^{\,J}
+\;-\; \hat b_N^{\mathrm{DG}}.
+\label{eq:bc3-def}
+\end{equation}
+Under Assumptions~\ref{ass:A1}--\ref{ass:A4},
+$\hat c_{\mathrm{DG},N} \xrightarrow{p} c^{\star}_{\mathrm{DG}}$ where
+$c^\star_{\mathrm{DG}} = O(1)$ is DGP-specific---not the universal
+Cover--Thomas $\log(2\pi)$, which requires $\bar p$ bounded,
+differentiable, and bounded away from zero, a condition that fails
+for long-memory spectra $\bar p(\omega)\sim|\omega|^{-2d}$ near zero
+\citep[cf.][\S 8.3]{CoverThomas2006}. MC yields
+$\hat c_{\mathrm{DG},N}\approx 0.20/0.19/0.11$ under GARCH(1,1) /
+ARFIMA log-volatility / TV-GARCH; the implementation uses the sample
+analog throughout with no universality assumed.
+\end{proposition}
+
+\begin{proof}[Proof]
+Miller--Madow \eqref{eq:bMM} is the classical support-truncation bias
+\citep[Eq.~(A.6)]{MillerMadow1955}. Jackson \eqref{eq:bJ} is a
+first-order Taylor expansion of the entropy-normalisation denominator.
+The discretisation-gap estimator \eqref{eq:bDG} is a plug-in
+method-of-moments estimator of $c^\star_{\mathrm{DG}}$, whose consistency
+follows from Theorem~\ref{thm:consistency} at $M\in\{N/2,N\}$ and
+continuous mapping. Non-universality of $c^\star_{\mathrm{DG}}$ reflects
+the failure of the Cover--Thomas differentiability premise under
+long-memory spectra; asymptotic orthogonality of the three corrections
+(pairwise covariances $O(N^{-2})$) is established in Online
+Supplement~S.1.5.
+\end{proof}
+
+\begin{theorem}[BC3 preserves the CLT limits]
+\label{thm:bc3-clt}
+Under the assumptions of Theorem~\ref{thm:clt-mixing} or
+\ref{thm:clt-locstat} (or, structurally, Remark~\ref{thm:clt-longmem}
+in its regime of applicability), the BC3 estimator
+$\widehat H_N^{\mathrm{BC3}}$ defined in~\eqref{eq:bc3-def} shares
+the same asymptotic distribution
+as $\widehat H_N$ under each regime, with the finite-sample bias
+shifted to $o(N^{-1/2})$ in the $\alpha$-mixing and locally-stationary
+cases and to $o(N^{-(1-d)})$ in the Fox--Taqqu case.
+\end{theorem}
+
+The three-term correction is asymptotically transparent: BC3 shifts
+the finite-sample bias to higher order without perturbing the limiting
+law, so Wald inference uses the same variance formulae for
+$\widehat H_N^{\mathrm{BC3}}$ as for $\widehat H_N$. Monte Carlo
+coverage in the $93.6\%$--$96.8\%$ range across ten (DGP, $n$) cells
+provides the empirical warrant.
+
+\begin{proof}[Proof]
+The Miller--Madow and Jackson corrections are non-stochastic
+$O(N^{-1})$ shifts; the data-adaptive $\hat b_N^{\mathrm{DG}}$
+converges in probability to a deterministic
+$c^\star_{\mathrm{DG}}/\log K_{\text{eff}}$ at rate $o_p(N^{-1/2})$
+($\alpha$-mixing/locally-stationary) or $o_p(N^{-(1-d)})$
+(Fox--Taqqu). Slutsky's lemma preserves the CLT limits. Details in
+Online Supplement~S.1.6.
+\end{proof}
+
+Monte Carlo evidence: across 10 (DGP, $n$) cells at
+$n\in\{252,504\}$, nominal 95\% Wald coverage of
+$\widehat H_N^{\mathrm{BC3}}$ (with $\hat c_{\mathrm{DG},N}$ estimated
+per replication) lies in $[93.6\%,96.8\%]$; uncorrected $\widehat H_N$
+coverage is $71\%$--$88\%$. Full design and $\hat\beta_{\VIX}$
+sensitivity: Online Supplement.
+
+\subsection{Non-Gaussian Finite-Sample Behaviour under \texorpdfstring{$\log|r|$}{log|r|}}
+\label{sec:berry-esseen}
+
+\begin{remark}[Berry--Esseen concern under FTEI-M]
+\label{rem:berry-esseen}
+Under $X_t=\log|r_t|$, small-$|r_t|$ observations produce an
+exponential left tail with studentised skewness $\approx-2$ and
+kurtosis $\approx+8$. The \citet[Thm.~4.1]{Rio2000} $\alpha$-mixing
+Berry--Esseen inequality yields
+\begin{equation}
+\sup_{x}\bigl|\Pr(\sqrt N(\widehat H_N-H_\infty)/\sigma\le x)-\Phi(x)\bigr|
+\le C_{\mathrm{BE}}\tfrac{m_3}{\sigma^3}N^{-1/2},
+\label{eq:berry-esseen-rate}
+\end{equation}
+with $m_3/\sigma^3\approx 30$--$50$ in textbook Gaussian-innovation
+GARCH(1,1) simulations reported in \citet{Rio2000}; the empirical
+counterpart $\hat\rho_{\mathrm{BE}}$ computed on the three canonical
+FTEI inputs at $N=252$ over 2000--2024 (OS~\ref{OS-sec:S1.m3sigma3},
+Table~\ref{OS-tab:m3sigma3_empirical}) is substantially smaller,
+median in $[1.89, 4.02]$ across the nine input$\times$index cells,
+which drives the raw Berry--Esseen upper bound down to $\Delta_N\le
+0.12$. Either way the constant in~\eqref{eq:berry-esseen-rate} inflates the raw-CLT bound but is
+absorbed by the Wald pivot via Slutsky's lemma, delivering
+$O(N^{-1/2})$ studentised rate. Under $\FTEIRb$ the left-tail
+pathology is absent, giving \emph{ex ante} rationale for retaining
+$\FTEIRb$ as a Berry--Esseen--motivated robustness kernel. Full
+derivation, Edgeworth heuristic, and MC coverage: OS~S.1.2.
+\end{remark}
+
+\paragraph{Why $\log|r_t|$ is the preferred admissible input.}
+Section~\ref{sec:method} identifies $\FTEIM$ as canonical on three
+prior grounds: log-volatility is the natural state variable of
+modern volatility modelling (EGARCH, HAR-log-RV, stochastic log-vol;
+\citealp{Nelson1991,Corsi2009,AndersenBollerslevDiebold2007,ShephardAndersen2009});
+$\log|r_t|=\log\sigma_t+\log|z_t|$ is a signal-plus-flat-noise
+decomposition of $\log\sigma_t$ \citep{HarveyRuizShephard1994} with
+first-order-negligible leverage correction under daily equity
+returns; and $\log|r_t|$ is the unique moment-symmetric admissible
+input, the property that Theorem~\ref{thm:clt-mixing}'s
+influence-function expansion requires. $\FTEIRa$ and $\FTEIRb$
+remain admissible under Theorems~\ref{thm:clt-mixing}--%
+\ref{thm:clt-locstat}; the Berry--Esseen concern of
+Remark~\ref{rem:berry-esseen} shows the log-transform's price is
+first-order small under studentisation.
+
+\subsection{Remarks and Implications for Empirical Practice}
+\label{sec:asymp-discussion}
+
+The theory is nonparametric (no model-order choice comparable to
+ARFIMA or HAR-RV lag structure), and BC3 is estimator-side---removing
+bias before $\widehat H_N^{\mathrm{BC3}}$ enters linear projections,
+so downstream Wald tests inherit standard-normal asymptotics.
+Empirical results in Sections~\ref{sec:results}--\ref{sec:oos} use
+Newey--West HAC (lag~$5$, per \citealp{NeweyWest1994}); BC3
+sensitivity is reported in Section~\ref{sec:bc3_regression} and
+OS~S.2.
+
+\begin{remark}[The FTEI signal is not spanned by scalar persistence]
+\label{rem:tautology}
+A natural counter-hypothesis is that the conditional negative
+$\beta_{\text{vix}}$ documented in Section~\ref{sec:results} is
+algebraically implied by a joint dependence of $\FTEI$ (decreasing in
+persistence via spectral concentration) and $\VIX$ (increasing in
+persistence via forward-looking option prices) on a common latent
+state $\rho_t$, rather than reflecting independent informational
+content of the frequency-domain shape. We address this in two steps.
+First, $\FTEI_t$ is a functional of the entire discretised spectral
+density $\{p_k(t)\}_{k=1}^{K_{\text{eff}}}$ and depends on the full
+higher-order shape (kurtosis, skewness across frequencies), while
+$\VIX_t$ is a scalar summary of the risk-neutral second moment on a
+single horizon; any map $\rho\mapsto(f(\rho),g(\rho))$ is a strict
+special case that collapses $K_{\text{eff}}-1$ orthogonal degrees of
+freedom, so the two objects are generically non-collinear conditional
+on $\rho$. Second, the pure-forward $\VIX_{t+22}$ specification of
+Section~\ref{sec:identification} \emph{sharpens} rather than
+attenuates the association ($|t|$ rising from $[4.4,6.5]$ to
+$[6.5,8.2]$), and the cross-asset placebo of
+Table~\ref{tab:cboe_placebo} isolates a $\sim 3\times$ magnitude gap
+between VIX and OVX with a null $t=-0.21$ on the NASDAQ--EVZ pair;
+under the tautology hypothesis both patterns would be flat.
+Definitive falsification would require an exogenous shock that alters
+spectral shape while holding persistence fixed---a setting we do not
+observe in the current dataset. Two candidate market-microstructure
+regime changes (NYSE decimalisation 2001-04-09 and Reg~NMS full
+implementation 2007-10-08) are formally examined in
+OS~\ref{OS-sec:S4_event_study}: the first is precluded by insufficient
+pre-event FTEI coverage, and the second yields significant
+$\Delta\FTEI<0$ but is confounded by simultaneous massive movements
+in $\log\VIX$ and $\log\RV$ (Global Financial Crisis), so neither
+delivers a clean separation. A regulatory-discontinuity design that
+temporally isolates a spectral-shape shock from macroeconomic
+co-shocks remains an event-study opportunity
+(Section~\ref{sec:conclusion}, limitation~(ii)).
+\end{remark}
+
+%% END §3 v0.9

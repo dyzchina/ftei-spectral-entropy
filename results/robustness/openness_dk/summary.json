@@ -1,0 +1,41 @@
+{
+  "utc_completed": "2026-07-27T10:27:27Z",
+  "spec": "empirical-headline FTEI-R2, Driscoll--Kraay SCC SE",
+  "response_to_referee": "M3(4) cross-sectional error dependence",
+  "openness_values": {
+    "S&P 500": 1.0,
+    "DAX 30": 1.0,
+    "FTSE 100": 1.0,
+    "CAC 40": 1.0,
+    "Nikkei 225": 1.0,
+    "Hang Seng": 1.0,
+    "Shanghai Composite": 0.16
+  },
+  "bandwidth_rule": "Newey-West (1994): floor(4(T/100)^(2/9))",
+  "results": {
+    "dk_pooled": {
+      "beta_vix": -0.0006469423888392192,
+      "t": -8.747331088475535,
+      "p": 0.0,
+      "L": 9
+    },
+    "dk_pooled_int": {
+      "beta_int": -0.000637724450096909,
+      "t": -11.548463472963535,
+      "p": 0.0,
+      "L": 9
+    },
+    "dk_fe_int": {
+      "beta_int": -0.000982860237911901,
+      "t": -8.229445665754236,
+      "p": 2.220446049250313e-16,
+      "L": 9
+    },
+    "hac_fe_int": {
+      "beta_int": -0.0009828602379144814,
+      "t": -5.759365537044454,
+      "p": 8.443068549606033e-09,
+      "L": 5
+    }
+  }
+}

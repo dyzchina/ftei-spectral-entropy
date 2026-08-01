@@ -1,0 +1,19 @@
+% DA-6 same-asset cross-asset placebo -- FTEI(gold) vs GVZ
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Same-asset cross-asset placebo (DA-6): FTEI computed on gold-futures returns, regressed against the gold ETF volatility index GVZ with realised-variance and liquidity controls (Newey--West HAC, 5 lags). Test of whether the FTEI--implied-vol negative sign generalises from US equity to a same-underlying setting.}
+\label{tab:same_asset_da6}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrr}
+\toprule
+Underlying & IV & Spec & $n$ & $\hat b_{\mathrm{GVZ}}$ & SE & $t$ & $R^2$ \\
+\midrule
+Gold futures & GVZ & FTEI-M & 809 & $-0.000044$ & 0.000174 & -0.26 & 0.008 \\
+Gold futures & GVZ & FTEI-R1 & 809 & $+0.000078$ & 0.000238 & +0.33 & 0.082 \\
+Gold futures & GVZ & FTEI-R2 & 809 & $-0.000505^{*}$ & 0.000201 & -2.51 & 0.120 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

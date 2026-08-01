@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{VSTOXX placebo. Column ``$\VIX_t$'' repeats the baseline empirical-headline $\FTEIRb$ regression on US indices. Column ``$\text{VSTOXX}_t$'' substitutes the euro-area EURO STOXX $50$ implied-volatility index for the CBOE VIX. If the FTEI--VIX link were driven by volatility-on-volatility circularity, the VSTOXX coefficient should be zero.}
+\label{tab:vstoxx_placebo}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Index (US) & $\VIX_t$ (baseline) & $\text{VSTOXX}_t$ (placebo) \\
+\midrule
+S\&P 500 & $-0.00090^{***}\,(0.00018)$ & \multicolumn{1}{c}{---} \\
+ & $[t=-5.00,\ N=1183]$ & \multicolumn{1}{c}{---} \\
+NASDAQ Composite & $-0.00089^{***}\,(0.00014)$ & \multicolumn{1}{c}{---} \\
+ & $[t=-6.46,\ N=1183]$ & \multicolumn{1}{c}{---} \\
+Dow Jones & $-0.00088^{***}\,(0.00020)$ & \multicolumn{1}{c}{---} \\
+ & $[t=-4.45,\ N=1183]$ & \multicolumn{1}{c}{---} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} VSTOXX is downloaded from Yahoo Finance (ticker \texttt{\textasciicircum V2TX}); its sample begins on 4 January 1999 and is aligned to each US index's FTEI midpoints by forward-filling missing dates. Bartlett HAC, lag $=5$. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

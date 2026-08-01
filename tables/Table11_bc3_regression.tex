@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{BC3-corrected FTEI--VIX regression: plug-in vs. bias-corrected specification.}
+\label{tab:bc3_regression}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & Plug-in & BC3-corrected & $|\Delta\beta|/|\beta|$ & $p_{\mathrm{Wald}}$ \\
+Spec & Index & $\hat\beta_{\VIX}$ ($t$) & $\hat\beta_{\VIX}$ ($t$) & (\%) & (equal) \\
+\midrule
+FTEI-M & S\&P 500 & $-0.00104^{***}$ $(-4.64)$ & $-0.00201^{***}$ $(-5.09)$ & $94.01\%$ & $0.032$ \\
+ & NASDAQ Composite & $-0.00078^{***}$ $(-5.35)$ & $-0.00159^{***}$ $(-3.86)$ & $104.88\%$ & $0.063$ \\
+ & Dow Jones & $-0.00096^{***}$ $(-4.88)$ & $-0.00210^{***}$ $(-4.87)$ & $119.00\%$ & $0.016$ \\
+\addlinespace[3pt]
+FTEI-R1 & S\&P 500 & $-0.00116^{***}$ $(-3.76)$ & $-0.00218^{***}$ $(-4.66)$ & $87.92\%$ & $0.069$ \\
+ & NASDAQ Composite & $-0.00117^{***}$ $(-4.89)$ & $-0.00211^{***}$ $(-5.05)$ & $80.87\%$ & $0.050$ \\
+ & Dow Jones & $-0.00113^{***}$ $(-3.48)$ & $-0.00195^{***}$ $(-3.90)$ & $73.66\%$ & $0.164$ \\
+\addlinespace[3pt]
+FTEI-R2 & S\&P 500 & $-0.00083^{***}$ $(-5.02)$ & $-0.00144^{***}$ $(-3.78)$ & $74.08\%$ & $0.140$ \\
+ & NASDAQ Composite & $-0.00086^{***}$ $(-6.58)$ & $-0.00148^{***}$ $(-5.03)$ & $72.30\%$ & $0.054$ \\
+ & Dow Jones & $-0.00080^{***}$ $(-4.50)$ & $-0.00159^{***}$ $(-3.82)$ & $99.74\%$ & $0.079$ \\
+\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Plug-in column reports $\hat\beta_{\VIX}$ from the baseline rolling FTEI as in Table~\ref{tab:ftei_family}; BC3-corrected column re-estimates the same regression after applying the three-component bias correction of Proposition~\ref{prop:bc3} (Miller--Madow $+$ Jackson $+$ Discretisation-Gap) to each rolling window. $p_{\mathrm{Wald}}$ tests $H_0: \beta_{\VIX}^{\mathrm{plug}} = \beta_{\VIX}^{\mathrm{BC3}}$ under an approximate cross-regression independence assumption. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$ against zero.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

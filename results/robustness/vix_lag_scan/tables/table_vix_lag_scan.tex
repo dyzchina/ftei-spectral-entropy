@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Horizon sensitivity of $\hat\beta_{\VIX}(k)$ under the canonical $\FTEIRb$ specification.  Each column reports the forward-looking regression $\hat H_t = \alpha + \beta_{\mathrm{vol}}\,\sigma_t + \beta_{\mathrm{liq}}\,L_t + \beta_{\VIX}\,\mathrm{VIX}_{t+k} + u_t$ estimated by OLS with Newey--West HAC (lag $=5$), for $k \in \{0, 5, 10, 15, 22, 30, 45\}$ trading days ahead.  Point estimates are scaled by $10^4$; robust $t$-statistics in parentheses.}
+\label{tab:vix_lag_scan}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+Index & $k=0$ & $k=5$ & $k=10$ & $k=15$ & $k=22$ & $k=30$ & $k=45$ \\
+\midrule
+S\&P 500 & $-9.035$*** & $-9.627$*** & $-10.116$*** & $-10.327$*** & $-10.700$*** & $-10.955$*** & $-12.433$*** \\
+\quad $t$-stat & $(-5.00)$ & $(-5.60)$ & $(-6.26)$ & $(-6.59)$ & $(-7.02)$ & $(-8.09)$ & $(-9.93)$ \\
+\addlinespace[2pt]
+NASDAQ Composite & $-8.854$*** & $-9.164$*** & $-9.432$*** & $-9.557$*** & $-9.807$*** & $-9.742$*** & $-10.730$*** \\
+\quad $t$-stat & $(-6.46)$ & $(-6.94)$ & $(-7.49)$ & $(-7.81)$ & $(-8.23)$ & $(-8.66)$ & $(-9.60)$ \\
+\addlinespace[2pt]
+Dow Jones & $-8.754$*** & $-9.258$*** & $-9.618$*** & $-9.796$*** & $-10.140$*** & $-10.111$*** & $-11.263$*** \\
+\quad $t$-stat & $(-4.45)$ & $(-5.10)$ & $(-5.73)$ & $(-6.09)$ & $(-6.45)$ & $(-7.18)$ & $(-8.59)$ \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes.} Sample: 2000-01-01 through 2024-12-31. $k=0$ reproduces the contemporaneous VIX column of Table~\ref{tab:ftei_family} up to rounding at the $10^{-4}$ scale.  $k=22$ reproduces the pure-forward horizon test of Online Supplement \S\ref{OS-sec:S4_vix_lag22}.  Significance: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

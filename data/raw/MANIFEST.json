@@ -1,0 +1,391 @@
+{
+  "run_at": "2026-07-19T11:47:22.226868Z",
+  "start": "2000-01-01",
+  "end": "2024-12-31",
+  "group": "all",
+  "items": [
+    {
+      "path": "GSPC.csv",
+      "rows": 6288,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "477720dea3b88b64fdc4f270c207e1c7",
+      "bytes": 685823,
+      "source": "yahoo",
+      "ticker": "^GSPC",
+      "name": "S&P 500"
+    },
+    {
+      "path": "IXIC.csv",
+      "rows": 6288,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "fcdcda2e164f8430450e370a3f0168e1",
+      "bytes": 662348,
+      "source": "yahoo",
+      "ticker": "^IXIC",
+      "name": "NASDAQ Composite"
+    },
+    {
+      "path": "DJI.csv",
+      "rows": 6288,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "a911d47662f50ebd96041a107543dee0",
+      "bytes": 616896,
+      "source": "yahoo",
+      "ticker": "^DJI",
+      "name": "Dow Jones Industrial"
+    },
+    {
+      "path": "GC_F.csv",
+      "rows": 6105,
+      "first_date": "2000-08-30",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "d0a4006b950ba960205de37295952747",
+      "bytes": 560506,
+      "source": "yahoo",
+      "ticker": "GC=F",
+      "name": "Gold Futures"
+    },
+    {
+      "path": "CL_F.csv",
+      "rows": 6114,
+      "first_date": "2000-08-23",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "5dc029fcf7ed611654f6b93b2c4d83e0",
+      "bytes": 648180,
+      "source": "yahoo",
+      "ticker": "CL=F",
+      "name": "WTI Crude Oil Futures"
+    },
+    {
+      "path": "DX-Y_NYB.csv",
+      "rows": 6315,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "86ef97e915ed0e4e1b28e221e5b435f1",
+      "bytes": 644026,
+      "source": "yahoo",
+      "ticker": "DX-Y.NYB",
+      "name": "US Dollar Index"
+    },
+    {
+      "path": "TLT.csv",
+      "rows": 5644,
+      "first_date": "2002-07-30",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "4d357c8c017684124ffb25736d6ed887",
+      "bytes": 616644,
+      "source": "yahoo",
+      "ticker": "TLT",
+      "name": "iShares 20+ Year Treasury ETF"
+    },
+    {
+      "path": "GDAXI.csv",
+      "rows": 6348,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "f3c49e4916439c9eb70b2868b39df724",
+      "bytes": 637334,
+      "source": "yahoo",
+      "ticker": "^GDAXI",
+      "name": "DAX (Germany)"
+    },
+    {
+      "path": "FTSE.csv",
+      "rows": 6313,
+      "first_date": "2000-01-04",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "c426ad79914fe20fcd845359bf02e9a4",
+      "bytes": 603664,
+      "source": "yahoo",
+      "ticker": "^FTSE",
+      "name": "FTSE 100 (UK)"
+    },
+    {
+      "path": "FCHI.csv",
+      "rows": 6389,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "17c703b5b5711816ac105bda102ca746",
+      "bytes": 642476,
+      "source": "yahoo",
+      "ticker": "^FCHI",
+      "name": "CAC 40 (France)"
+    },
+    {
+      "path": "N225.csv",
+      "rows": 6126,
+      "first_date": "2000-01-04",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "6a91e71b66bde4298f38026c0592f4ab",
+      "bytes": 593517,
+      "source": "yahoo",
+      "ticker": "^N225",
+      "name": "Nikkei 225 (Japan)"
+    },
+    {
+      "path": "HSI.csv",
+      "rows": 6159,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "d4ff3d92e7066b54d2261e780acc8f40",
+      "bytes": 603029,
+      "source": "yahoo",
+      "ticker": "^HSI",
+      "name": "Hang Seng (HK)"
+    },
+    {
+      "path": "000001_SS.csv",
+      "rows": 6051,
+      "first_date": "2000-01-04",
+      "last_date": "2024-12-30",
+      "columns": [
+        "Adj Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "md5": "cfe4e7aab4d93a5533f7c464d4503d41",
+      "bytes": 630539,
+      "source": "yahoo",
+      "ticker": "000001.SS",
+      "name": "SSE Composite (China)"
+    },
+    {
+      "path": "VIXCLS.csv",
+      "rows": 6522,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-31",
+      "columns": [
+        "VIXCLS"
+      ],
+      "md5": "4fcb847f54621c023386cc92d72a94b9",
+      "bytes": 115669,
+      "source": "fred",
+      "series_id": "VIXCLS",
+      "subgroup": "sentiment",
+      "description": "CBOE VIX (daily close)"
+    },
+    {
+      "path": "DGS10.csv",
+      "rows": 6522,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-31",
+      "columns": [
+        "DGS10"
+      ],
+      "md5": "eaa8d914304a33846ed31b2efb6e9b03",
+      "bytes": 109196,
+      "source": "fred",
+      "series_id": "DGS10",
+      "subgroup": "rates",
+      "description": "10-Year Treasury Constant Maturity"
+    },
+    {
+      "path": "DGS2.csv",
+      "rows": 6522,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-31",
+      "columns": [
+        "DGS2"
+      ],
+      "md5": "7e7ef643d89e5a2343321876cd57956f",
+      "bytes": 109190,
+      "source": "fred",
+      "series_id": "DGS2",
+      "subgroup": "rates",
+      "description": "2-Year Treasury Constant Maturity"
+    },
+    {
+      "path": "T10Y2Y.csv",
+      "rows": 6522,
+      "first_date": "2000-01-03",
+      "last_date": "2024-12-31",
+      "columns": [
+        "T10Y2Y"
+      ],
+      "md5": "31b44bb984658d19ee6c364159ccbdb2",
+      "bytes": 110230,
+      "source": "fred",
+      "series_id": "T10Y2Y",
+      "subgroup": "rates",
+      "description": "Term spread 10Y - 2Y"
+    },
+    {
+      "path": "BAA.csv",
+      "rows": 300,
+      "first_date": "2000-01-01",
+      "last_date": "2024-12-01",
+      "columns": [
+        "BAA"
+      ],
+      "md5": "3e778091f61093fc2cb42164863db9c5",
+      "bytes": 5084,
+      "source": "fred",
+      "series_id": "BAA",
+      "subgroup": "credit",
+      "description": "Moody's Baa corporate bond yield"
+    },
+    {
+      "path": "AAA.csv",
+      "rows": 300,
+      "first_date": "2000-01-01",
+      "last_date": "2024-12-01",
+      "columns": [
+        "AAA"
+      ],
+      "md5": "a4acaaff02a53a791e7061552ca8920e",
+      "bytes": 5082,
+      "source": "fred",
+      "series_id": "AAA",
+      "subgroup": "credit",
+      "description": "Moody's Aaa corporate bond yield"
+    },
+    {
+      "path": "DFF.csv",
+      "rows": 9132,
+      "first_date": "2000-01-01",
+      "last_date": "2024-12-31",
+      "columns": [
+        "DFF"
+      ],
+      "md5": "fbc68f8c24a8ac0fb1ed409389b6b851",
+      "bytes": 154242,
+      "source": "fred",
+      "series_id": "DFF",
+      "subgroup": "policy",
+      "description": "Federal Funds Effective Rate (daily)"
+    },
+    {
+      "path": "CPIAUCSL.csv",
+      "rows": 300,
+      "first_date": "2000-01-01",
+      "last_date": "2024-12-01",
+      "columns": [
+        "CPIAUCSL"
+      ],
+      "md5": "c0a9008525ef9631e6be445fcd3f10dd",
+      "bytes": 5824,
+      "source": "fred",
+      "series_id": "CPIAUCSL",
+      "subgroup": "macro",
+      "description": "CPI-U All Items SA"
+    },
+    {
+      "path": "UNRATE.csv",
+      "rows": 300,
+      "first_date": "2000-01-01",
+      "last_date": "2024-12-01",
+      "columns": [
+        "UNRATE"
+      ],
+      "md5": "07656d231cb4bb13a0e2c2b12dc3db45",
+      "bytes": 4818,
+      "source": "fred",
+      "series_id": "UNRATE",
+      "subgroup": "macro",
+      "description": "Unemployment Rate"
+    }
+  ],
+  "errors": []
+}
